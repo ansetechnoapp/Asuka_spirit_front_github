@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+:root {
+  --color-encre: #222222;
+  --color-fond: #F8F8F8;
+  --color-encre-70: rgba(34, 34, 34, 0.7);
+  --color-encre-80: rgba(34, 34, 34, 0.8);
+  --color-surface: #E9E9E9;
+  --color-blanc: #FFFFFF;
+  --color-ligne: #D9D9D9;
+  --color-gris: #9B9B9B;
+  --color-bouton-survol: #4A4A4A;
+  --color-statut-info: #3D6FE0;
+  --color-statut-info-fond: #E6EDFC;
+  --color-statut-succes: #1E9E5A;
+  --color-rouge-panier: #F73030;
+  --color-placeholder-desktop: #8D8D8D;
+  --color-logo: #242424;
+
+  /* Ombres exactes exportees de Figma (figma-effects-animations.md) */
+  --shadow-figma-kpi: 0px 8px 24px 0px rgba(0, 0, 0, 0.06);
+  --shadow-figma-card: 0px 4px 24px 0px rgba(0, 0, 0, 0.06);
+  --shadow-figma-elevated: 0px 16px 48px 0px rgba(0, 0, 0, 0.12);
+  --shadow-figma-bar-top: 0px -8px 32px 0px rgba(0, 0, 0, 0.08);
+}
+
+@theme {
+  /* 75rem = 1200px — en rem pour respecter l'ordre de cascade apres md (48rem) et lg (64rem) */
+  --breakpoint-desktop: 75rem;
+}
+
+@theme inline {
+  --color-encre: var(--color-encre);
+  --color-fond: var(--color-fond);
+  --color-encre-70: var(--color-encre-70);
+  --color-encre-80: var(--color-encre-80);
+  --color-surface: var(--color-surface);
+  --color-blanc: var(--color-blanc);
+  --color-ligne: var(--color-ligne);
+  --color-gris: var(--color-gris);
+  --color-bouton-survol: var(--color-bouton-survol);
+  --color-rouge-panier: var(--color-rouge-panier);
+  --font-sans: var(--font-montserrat), "Montserrat", Arial, sans-serif;
+}
+
+html {
+  background-color: var(--color-fond);
+  color: var(--color-encre);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-fond);
+  color: var(--color-encre);
+  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif;
+  letter-spacing: 0;
+  overflow-x: hidden;
+}
+
+/* Focus accessible uniforme selon le design system */
+:focus-visible {
+  outline: 2px solid #222222;
+  outline-offset: 3px;
+}
+
+/* Masquer la scrollbar horizontale sur la barre de filtres mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Utilitaires ombres, degrades et animations issus de Figma */
+.shadow-figma-kpi {
+  box-shadow: var(--shadow-figma-kpi);
+}
+.shadow-figma-card {
+  box-shadow: var(--shadow-figma-card);
+}
+.shadow-figma-elevated {
+  box-shadow: var(--shadow-figma-elevated);
+}
+.shadow-figma-bar-top {
+  box-shadow: var(--shadow-figma-bar-top);
+}
+
+.bg-figma-reflet {
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+.bg-figma-dark-45 {
+  background: linear-gradient(45deg, #2b2b2b 0%, #111111 100%);
+}
+.bg-figma-dark-0 {
+  background: linear-gradient(0deg, #090909 0%, #211e1e 100%);
+}
+.bg-figma-voile-mobile {
+  background: linear-gradient(
+    0deg,
+    rgba(18, 18, 18, 0.85) 0%,
+    rgba(18, 18, 18, 0.1) 100%
+  );
+}
+.bg-figma-voile-desktop {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 18, 18, 0.82) 30%,
+    rgba(18, 18, 18, 0.15) 100%
+  );
+}
+.bg-figma-fade-bottom {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 248, 248, 0.8) 0%,
+    #f8f8f8 100%
+  );
+}
+
+@keyframes asukaDissolveIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes asukaFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes asukaSlideInLeft {
+  from {
+    opacity: 0.4;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes asukaSlideInRight {
+  from {
+    opacity: 0.4;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes asukaBannerGlow {
+  0% {
+    transform: translate3d(-6%, -8%, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-2%, 10%, 0) scale(1.04);
+    opacity: 0.4;
+  }
+}
+
+.animate-figma-dissolve {
+  animation: asukaDissolveIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-figma-fade {
+  animation: asukaFadeIn 200ms ease-out both;
+}
+
+.animate-figma-slide-left {
+  animation: asukaSlideInLeft 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-figma-slide-right {
+  animation: asukaSlideInRight 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-figma-banner-glow {
+  animation: asukaBannerGlow 6s linear infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

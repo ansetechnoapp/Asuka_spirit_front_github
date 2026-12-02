@@ -1,0 +1,42 @@
+{
+    "name":  "asuka-spirit-test",
+    "version":  "0.1.0",
+    "private":  true,
+    "packageManager":  "pnpm@10.25.0",
+    "scripts":  {
+                    "dev":  "next dev",
+                    "build":  "next build",
+                    "start":  "next start",
+                    "lint":  "eslint",
+                    "sync:gdrive":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-gdrive.ps1",
+                    "repomix":  "repomix",
+                    "repomix:md":  "repomix --style markdown -o repomix-output.md",
+                    "repomix:tree":  "repomix --token-count-tree 100",
+                    "repomix:watch":  "repomix --watch",
+                    "bridge:watch":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bridge-watch.ps1",
+                    "bridge:once":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bridge-watch.ps1 -Once",
+                    "bridge:rollback":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bridge-rollback.ps1",
+                    "bridge:clean":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bridge-watch.ps1 -CleanOnly",
+                    "figma:sync":  "node scripts/figma-sync.mjs",
+                    "assets:scan":  "node scripts/figma-sync.mjs --public-only",
+                    "figma:force":  "node scripts/figma-sync.mjs --force",
+                    "figma:capture":  "node scripts/figma-plugin-receiver.mjs"
+                },
+    "dependencies":  {
+                         "next":  "16.4.6",
+                         "react":  "19.3.0",
+                         "react-dom":  "19.3.0"
+                     },
+    "devDependencies":  {
+                            "@tailwindcss/turbopack":  "4.3.3",
+                            "@types/node":  "^20",
+                            "@types/react":  "^19",
+                            "@types/react-dom":  "^19",
+                            "babel-plugin-react-compiler":  "1.0.0",
+                            "eslint":  "^9",
+                            "eslint-config-next":  "16.4.6",
+                            "repomix":  "^1.19.0",
+                            "tailwindcss":  "4.3.3",
+                            "typescript":  "^5"
+                        }
+}

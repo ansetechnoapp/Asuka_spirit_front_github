@@ -1,7 +1,12 @@
 # Dépendances
 node_modules/
 .pnp
-.pnp.js
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
 # Builds & caches
 dist/
@@ -14,19 +19,21 @@ out/
 .vite/
 .turbo/
 coverage/
+.vercel
+*.tsbuildinfo
+next-env.d.ts
 
 # Variables d'environnement
-.env
-.env.local
-.env.*.local
+.env*
 !.env.example
 
-# Logs
+# Logs & certificats
 *.log
+*.pem
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
+.pnpm-debug.log*
 
 # OS & éditeurs
 .DS_Store
@@ -36,3 +43,29 @@ Thumbs.db
 !.vscode/extensions.json
 *.swp
 *.swo
+
+# Google Drive & Asuka auto-bridge (personnel / local uniquement)
+.gdrive-sync-state.json
+.gdriveignore
+.tmp.driveupload/
+scripts/sync-gdrive.ps1
+scripts/bridge-watch.ps1
+scripts/bridge-rollback.ps1
+scripts/figma-sync.mjs
+_versions/
+.bridge-backups/
+.bridge-state.json
+bridge-report.md
+.figma-sync-state.json
+
+# Outillage local (Repomix, Figma, agents IA)
+repomix-output*
+repomix.config.json
+.repomixignore
+.tmp-figma/
+tools/figma-bridge-plugin/
+scripts/figma-plugin-receiver.mjs
+.agents/
+.freebuff/
+figma.md
+design/
