@@ -28,7 +28,7 @@ const FOOTER_SECTIONS = [
       { label: "Dr. Asuka", href: "/services#docteur-asuka" },
       { label: "AS Pay", href: "/as-pay" },
       { label: "AS Assur", href: "/services#assuk-assur" },
-      { label: "AS Creativity", href: "/programmes" },
+      { label: "AS Créativity", href: "/programmes" },
     ],
   },
   {
@@ -38,7 +38,7 @@ const FOOTER_SECTIONS = [
       { label: "Connexion", href: "/connexion" },
       { label: "Contact", href: "/contact" },
       { label: "AS for business", href: "/programmes" },
-      { label: "Carrières", href: "/carrieres" },
+      { label: "AS tech for kids", href: "/programmes" },
     ],
   },
 ];
@@ -75,144 +75,146 @@ export function Footer() {
 
   return (
     <footer className="w-full">
-      {/* Footer Desktop (>= 1200px) */}
-      <div className="mx-auto hidden w-full max-w-[1512px] px-10 pb-[40px] pt-[32px] desktop:block xl:px-[98px]">
-        <div className="flex items-start justify-between gap-12 xl:gap-[100px]">
-          {/* Colonne Marque */}
-          <div className="flex w-[300px] shrink-0 flex-col gap-[24px]">
-            <Link href="/boutique" aria-label="ASUKA SPIRIT">
-              <AsukaLockup className="h-[50.134px]" />
-            </Link>
-            <p className="text-[16px] font-normal leading-[19.5px] text-encre">
-              Nous sommes fabricants de produits high-tech. Avec nous, votre
-              achat devient un engagement social, humain et environnemental.
-            </p>
-            <div className="flex items-center gap-[24px] text-encre">
-              <a
-                href="https://x.com/asukaspirit"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X (Twitter)"
-                className="transition-opacity hover:opacity-70"
-              >
-                <XTwitterIcon size={24} />
-              </a>
-              <a
-                href="https://instagram.com/asukaspirit"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="transition-opacity hover:opacity-70"
-              >
-                <InstagramIcon size={24} />
-              </a>
-              <a
-                href="https://linkedin.com/company/asuka-spirit"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="transition-opacity hover:opacity-70"
-              >
-                <LinkedInIcon size={24} />
-              </a>
-              <a
-                href="https://facebook.com/asukaspirit"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="transition-opacity hover:opacity-70"
-              >
-                <FacebookIcon size={24} />
-              </a>
-            </div>
-          </div>
-
-          {/* Zone droite : 3 colonnes de liens + Newsletter */}
-          <div className="flex flex-1 items-start justify-between gap-[14px]">
-            {FOOTER_SECTIONS.map((col) => (
-              <div
-                key={col.title}
-                className="flex min-w-0 flex-1 flex-col gap-[24px]"
-              >
-                <h3 className="text-[16px] font-bold leading-[19.5px] text-encre">
-                  {col.title}
-                </h3>
-                <ul className="flex flex-col gap-[8px]">
-                  {col.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-[14px] font-normal leading-[21px] text-encre-70 transition-colors hover:text-encre"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            {/* Newsletter Desktop */}
-            <div className="flex w-[260px] shrink-0 flex-col gap-[16px]">
-              <h3 className="text-[16px] font-bold leading-[19.5px] text-encre">
-                Newsletter
-              </h3>
-              <p className="text-[14px] font-normal leading-[21px] text-encre-70">
-                Des conseils, les nouveautés et nos bons plans, une fois par
-                mois.
-              </p>
-              <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-                <label htmlFor="footer-email-desktop" className="sr-only">
-                  Votre adresse e-mail
-                </label>
-                <div className="flex h-[48px] items-center gap-[8px] rounded-[10px] border border-ligne bg-blanc pl-[16px] pr-[10px] focus-within:border-encre">
-                  <input
-                    id="footer-email-desktop"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Votre adresse e-mail"
-                    className="w-full bg-transparent text-[14px] text-encre placeholder:text-[#8D8D8D] focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    aria-label="S'inscrire à la newsletter"
-                    className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[8px] text-encre transition-colors hover:bg-fond"
-                  >
-                    <ArrowRightIcon size={18} />
-                  </button>
-                </div>
-                {feedback && (
-                  <p
-                    role="status"
-                    className={`text-[12px] font-semibold ${
-                      feedback.type === "success"
-                        ? "text-[#1E9E5A]"
-                        : "text-[#F73030]"
-                    }`}
-                  >
-                    {feedback.message}
-                  </p>
-                )}
-              </form>
-            </div>
-          </div>
-        </div>
-
-        {/* Barre legale Desktop */}
-        <div className="mt-[48px] flex items-center justify-between border-t border-surface pt-[24px] text-[12px] text-encre-70">
-          <div className="flex items-center gap-[24px]">
-            {FOOTER_LEGAL.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="transition-colors hover:text-encre"
-              >
-                {link.label}
+      {/* Footer Desktop (>= 1200px) — Figma Footer (I72:15393;1:151) */}
+      <div className="mx-auto hidden w-full max-w-[1512px] px-10 pb-[40px] pt-0 desktop:block xl:px-[98px]">
+        <div className="flex flex-col gap-[36px]">
+          <div className="flex items-start justify-between gap-12 xl:gap-[100px]">
+            {/* Colonne Marque (300px) */}
+            <div className="flex w-[300px] shrink-0 flex-col gap-[24px]">
+              <Link href="/boutique" aria-label="ASUKA SPIRIT" className="w-fit">
+                <AsukaLockup className="h-[50px]" />
               </Link>
-            ))}
+              <p className="text-[16px] font-normal leading-[19.5px] text-encre">
+                Nous sommes fabricants de produits high-tech. Avec nous votre
+                achat devient un engagement social, humain et environnemental
+              </p>
+              <div className="flex items-center gap-[24px] text-encre">
+                <a
+                  href="https://x.com/asukaspirit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X (Twitter)"
+                  className="transition-opacity hover:opacity-70"
+                >
+                  <XTwitterIcon size={24} />
+                </a>
+                <a
+                  href="https://instagram.com/asukaspirit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="transition-opacity hover:opacity-70"
+                >
+                  <InstagramIcon size={24} />
+                </a>
+                <a
+                  href="https://linkedin.com/company/asuka-spirit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="transition-opacity hover:opacity-70"
+                >
+                  <LinkedInIcon size={24} />
+                </a>
+                <a
+                  href="https://facebook.com/asukaspirit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="transition-opacity hover:opacity-70"
+                >
+                  <FacebookIcon size={24} />
+                </a>
+              </div>
+            </div>
+
+            {/* Zone droite : 3 colonnes de liens + Newsletter (916px, gap:14px) */}
+            <div className="flex flex-1 items-start justify-between gap-[14px]">
+              {FOOTER_SECTIONS.map((col) => (
+                <div
+                  key={col.title}
+                  className="flex min-w-0 flex-1 flex-col gap-[24px]"
+                >
+                  <h3 className="text-[16px] font-bold leading-[19.5px] text-encre">
+                    {col.title}
+                  </h3>
+                  <ul className="flex flex-col gap-[8px]">
+                    {col.links.map((link) => (
+                      <li key={link.label}>
+                        <Link
+                          href={link.href}
+                          className="text-[14px] font-normal leading-[17.1px] text-encre-70 transition-colors hover:text-encre"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+
+              {/* Newsletter Desktop (300px) */}
+              <div className="flex w-[300px] shrink-0 flex-col gap-[24px]">
+                <h3 className="text-[16px] font-bold leading-[19.5px] text-encre">
+                  Newsletter
+                </h3>
+                <p className="text-[16px] font-normal leading-[19.5px] text-encre">
+                  Obtenez des conseils, des mises à jour produits et des
+                  informations pour travailler plus efficacement
+                </p>
+                <form onSubmit={handleSubmit} className="flex flex-col gap-2">
+                  <label htmlFor="footer-email-desktop" className="sr-only">
+                    E-mail
+                  </label>
+                  <div className="flex h-[45px] items-center justify-between gap-[8px] rounded-[12px] border border-encre bg-transparent px-[20px] py-[14px]">
+                    <input
+                      id="footer-email-desktop"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="E-mail"
+                      className="w-full bg-transparent text-[14px] leading-[17.1px] text-encre placeholder:text-[#8D8D8D] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      aria-label="S'inscrire à la newsletter"
+                      className="flex shrink-0 items-center justify-center text-encre transition-opacity hover:opacity-70"
+                    >
+                      <ArrowRightIcon size={16} />
+                    </button>
+                  </div>
+                  {feedback && (
+                    <p
+                      role="status"
+                      className={`text-[12px] font-semibold ${
+                        feedback.type === "success"
+                          ? "text-[#1E9E5A]"
+                          : "text-[#F73030]"
+                      }`}
+                    >
+                      {feedback.message}
+                    </p>
+                  )}
+                </form>
+              </div>
+            </div>
           </div>
-          <span>© 2026 ASUKA SPIRIT</span>
+
+          {/* Barre légale Desktop (1316x92, bg:#FFFFFF, r:24px, pad:36px) */}
+          <div className="flex h-[92px] items-center justify-between rounded-[24px] bg-blanc px-[36px] py-[36px] text-[16px] font-normal leading-[19.5px] text-encre">
+            <div className="flex items-center gap-[24px]">
+              {FOOTER_LEGAL.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="underline underline-offset-4 transition-opacity hover:opacity-70"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+            <span>© 2026 ASUKA SPIRIT</span>
+          </div>
         </div>
       </div>
 

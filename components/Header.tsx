@@ -84,7 +84,7 @@ export function Header({ sticky = false }: HeaderProps) {
         } z-40 hidden w-full desktop:block`}
       >
         <header
-          className={`relative z-20 h-[71px] w-full border-b border-[#E9E9E9] backdrop-blur-md transition-colors ${
+          className={`relative z-20 h-[71px] w-full border-b border-[#E9E9E9] backdrop-blur-[2px] backdrop-saturate-150 transition-colors ${
             activeMegaMenu ? "bg-blanc" : "bg-[#F8F8F8]/80"
           }`}
         >
@@ -147,17 +147,19 @@ export function Header({ sticky = false }: HeaderProps) {
                         className="inline-flex items-center gap-1 text-[14px] font-normal leading-[17.066px] text-encre-70 transition-colors duration-200 hover:text-encre"
                       >
                         <span>{item.label}</span>
-                        <ChevronDownIcon
-                          size={14}
-                          className={`transition-transform duration-200 ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
-                        />
+                        {item.hasChevron && (
+                          <ChevronDownIcon
+                            size={14}
+                            className={`transition-transform duration-200 ${
+                              isOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        )}
                       </button>
 
                       {isOpen && (
                         <div className="animate-figma-dissolve absolute left-0 top-full pt-3">
-                          <div className="shadow-figma-elevated min-w-[210px] rounded-[16px] border border-[#E9E9E9] bg-blanc/95 p-2 backdrop-blur-md">
+                          <div className="shadow-figma-elevated min-w-[210px] rounded-[16px] border border-[#E9E9E9] bg-blanc p-2">
                             {item.subItems.map((sub) => (
                               <Link
                                 key={sub.label}
@@ -238,7 +240,7 @@ export function Header({ sticky = false }: HeaderProps) {
 
                 {cartOpen && (
                   <div className="animate-figma-dissolve absolute right-0 top-full w-[398px] pt-[20px]">
-                    <div className="shadow-figma-elevated flex flex-col gap-[24px] rounded-b-[24px] border border-t-0 border-[#E9E9E9] bg-blanc/95 p-[24px] backdrop-blur-md">
+                    <div className="shadow-figma-elevated flex flex-col gap-[24px] rounded-b-[24px] border border-t-0 border-[#E9E9E9] bg-blanc p-[24px]">
                       {items.length > 0 ? (
                         <>
                           <div className="flex max-h-[340px] flex-col gap-[16px] overflow-y-auto pr-1">

@@ -67,10 +67,10 @@ export const PRODUCTS: Product[] = [
     description: "L’ordinateur de bureau réinventé",
     mobileSubtitle:
       "L’ordinateur de bureau réinventé, pour travailler grand et longtemps.",
-    priceFormatted: "500.000 XOF",
-    priceNumber: "500.000",
-    priceValue: 500000,
-    asPayMonthly6: "83.400 XOF",
+    priceFormatted: "750.000 XOF",
+    priceNumber: "750.000",
+    priceValue: 750000,
+    asPayMonthly6: "125.000 XOF",
     popularityRank: 1,
     category: "Ordinateurs",
     image: "/assets/products/revo-corp-5.png",
@@ -121,7 +121,7 @@ export const PRODUCTS: Product[] = [
     id: "fifa-r",
     slug: "fifa-r",
     name: "FIFA R",
-    displayNameDesktop: "Fifa R",
+    displayNameDesktop: "FIFA R",
     gammeLabel: "La gamme REVO",
     breadcrumbGamme: "Gamme REVO",
     description: "Le portable léger du quotidien",
@@ -164,16 +164,16 @@ export const PRODUCTS: Product[] = [
     id: "chango-r",
     slug: "chango-r",
     name: "CHANGO R",
-    displayNameDesktop: "Chango R",
+    displayNameDesktop: "CHANGO R",
     gammeLabel: "La gamme REVO",
     breadcrumbGamme: "Gamme REVO",
     description: "Puissance et autonomie pour les pros",
     mobileSubtitle:
       "Puissance et autonomie réunies pour les professionnels exigeants.",
-    priceFormatted: "260.000 XOF",
-    priceNumber: "260.000",
-    priceValue: 260000,
-    asPayMonthly6: "43.400 XOF",
+    priceFormatted: "550.000 XOF",
+    priceNumber: "550.000",
+    priceValue: 550000,
+    asPayMonthly6: "91.700 XOF",
     popularityRank: 3,
     category: "Ordinateurs",
     image: "/assets/products/chango-r.png",
@@ -299,10 +299,10 @@ export const PRODUCTS: Product[] = [
     description: "Élégance et précision au quotidien",
     mobileSubtitle:
       "Élégance et précision au quotidien, du bureau aux sorties.",
-    priceFormatted: "80.000 XOF",
-    priceNumber: "80.000",
-    priceValue: 80000,
-    asPayMonthly6: "13.400 XOF",
+    priceFormatted: "90.000 XOF",
+    priceNumber: "90.000",
+    priceValue: 90000,
+    asPayMonthly6: "15.000 XOF",
     popularityRank: 6,
     category: "Montres",
     image: "/assets/products/as-watch-2.png",
@@ -385,10 +385,13 @@ export function getAdjacentProducts(slug: string): {
   prev: Product;
   next: Product;
 } {
-  const index = PRODUCTS.findIndex((p) => p.slug === slug);
+  const current = getProductBySlug(slug) ?? PRODUCTS[0];
+  const categoryList = PRODUCTS.filter((p) => p.category === current.category);
+  const pool = categoryList.length >= 2 ? categoryList : PRODUCTS;
+  const index = pool.findIndex((p) => p.slug === current.slug);
   const safeIdx = index === -1 ? 0 : index;
-  const prev = PRODUCTS[(safeIdx - 1 + PRODUCTS.length) % PRODUCTS.length];
-  const next = PRODUCTS[(safeIdx + 1) % PRODUCTS.length];
+  const prev = pool[(safeIdx - 1 + pool.length) % pool.length];
+  const next = pool[(safeIdx + 1) % pool.length];
   return { prev, next };
 }
 
@@ -423,7 +426,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: "Services",
     href: "/services",
-    hasChevron: true,
+    hasChevron: false,
     subItems: [
       { label: "Tous nos services", href: "/services" },
       { label: "Dr. Asuka", href: "/services#docteur-asuka" },
@@ -434,7 +437,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: "Programmes",
     href: "/programmes",
-    hasChevron: true,
+    hasChevron: false,
     subItems: [
       { label: "Africa Connected", href: "/programmes" },
       { label: "AS for business", href: "/programmes" },

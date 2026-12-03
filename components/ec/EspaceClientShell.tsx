@@ -235,7 +235,7 @@ export function EspaceClientShell({ children }: { children: React.ReactNode }) {
                       key={item.href}
                       href={item.href}
                       onClick={onNavigate}
-                      className={`flex h-[41px] items-center gap-[12px] rounded-[10px] px-[14px] py-[10px] text-[14px] leading-[21px] transition-colors duration-150 ease-out ${
+                      className={`flex h-[41px] items-center gap-[10px] rounded-[10px] px-[12px] py-[10px] text-[13.5px] leading-[21px] transition-colors duration-150 ease-out ${
                         isActive
                           ? "bg-encre font-semibold text-blanc"
                           : "font-normal text-encre-70 hover:bg-surface hover:text-encre"
@@ -265,15 +265,15 @@ export function EspaceClientShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Carte utilisateur bas de sidebar */}
-        <div className="flex items-center gap-[12px] rounded-[14px] bg-fond p-[12px]">
-          <span className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-encre text-[14px] font-semibold text-blanc">
+        <div className="flex items-center gap-[10px] rounded-[14px] bg-fond p-[10px]">
+          <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-encre text-[13px] font-semibold text-blanc">
             KM
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-[2px]">
-            <span className="truncate text-[14px] font-semibold leading-[21px] text-encre">
+            <span className="truncate text-[13.5px] font-semibold leading-[20px] text-encre">
               Kofi Mensah
             </span>
-            <span className="truncate text-[12px] font-normal leading-[16.8px] text-encre-70">
+            <span className="text-[11.5px] font-normal leading-[16px] text-encre-70">
               Membre depuis 2024
             </span>
           </div>

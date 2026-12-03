@@ -23,7 +23,7 @@ const VALID_CATEGORIES: ReadonlySet<string> = new Set<ProductCategory>([
   "Accessoires",
 ]);
 
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -31,16 +31,15 @@ function ProductCard({ product }: { product: Product }) {
       href={`/boutique/${product.slug}`}
       className="group block focus-visible:rounded-[24px]"
     >
-      {/* Visuel produit (Reflet radial masque + ombre douce + interaction 3D 9 zones) */}
+      {/* Visuel produit (Reflet radial masque + interaction 3D 9 zones exacte Figma) */}
       <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[19px] bg-blanc transition-shadow duration-300 ease-out group-hover:shadow-figma-kpi md:rounded-[24px] desktop:aspect-[305/300] desktop:rounded-[33px]">
         {!imgError ? (
           <Product3DPreview
             src={product.image}
             alt={product.name}
-            sizes="(max-width: 767px) 169px, (max-width: 1199px) 216px, 305px"
-            className="h-full w-full"
-            imageWrapperClassName="h-[76%] w-[76%]"
-            shadowClassName="bottom-3 h-[14px] w-[58%] blur-[10px]"
+            priority={priority}
+            sizes="(max-width: 767px) 140px, (max-width: 1199px) 179px, 248px"
+            className="h-[82%] w-[82%]"
             onError={() => setImgError(true)}
           />
         ) : (
@@ -175,10 +174,12 @@ function BoutiqueCatalogInner() {
           >
             {FILTERS.map((filter) => {
               const isActive = activeFilter === filter.id;
-              const text =
+              const desktopText =
                 typeof filter.count === "number"
                   ? `${filter.label} (${filter.count})`
                   : filter.label;
+              const mobileText =
+                filter.id === "Tout" ? `Tout (${filter.count ?? 7})` : filter.id;
 
               return (
                 <button
@@ -194,7 +195,8 @@ function BoutiqueCatalogInner() {
                       : "border border-ligne bg-blanc px-[14px] py-[8px] text-encre hover:border-encre desktop:px-[18px] desktop:py-[10px]"
                   }`}
                 >
-                  {text}
+                  <span className="desktop:hidden">{mobileText}</span>
+                  <span className="hidden desktop:inline">{desktopText}</span>
                 </button>
               );
             })}
@@ -270,8 +272,12 @@ function BoutiqueCatalogInner() {
       {/* Grille produits : 2 col mobile, 3 col tablette, 4 col desktop */}
       {filteredProducts.length > 0 ? (
         <div className="grid grid-cols-2 gap-x-[12px] gap-y-[24px] md:grid-cols-3 md:gap-x-[20px] md:gap-y-[24px] desktop:grid-cols-4 desktop:gap-x-[32px] desktop:gap-y-[48px]">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {filteredProducts.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              priority={index < 4}
+            />
           ))}
         </div>
       ) : (

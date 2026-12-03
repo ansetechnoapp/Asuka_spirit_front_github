@@ -42,13 +42,13 @@ export function ProductDetailClient({
   const [activeThumb, setActiveThumb] = useState(0);
   const [added, setAdded] = useState(false);
 
-  // Accordéons Desktop (Public cible ouvert par défaut, Gamme fermé)
+  // Accordeons Desktop (Public cible ouvert par defaut, Gamme ferme)
   const [desktopAccordion, setDesktopAccordion] = useState<
     "public" | "gamme" | null
   >("public");
   const [showAllSpecs, setShowAllSpecs] = useState(false);
 
-  // Accordéons Mobile & Tablette (Pour qui ? ouvert par défaut)
+  // Accordeons Mobile & Tablette (Pour qui ? ouvert par defaut)
   const [mobileAccordions, setMobileAccordions] = useState<{
     pourQui: boolean;
     livraison: boolean;
@@ -67,9 +67,6 @@ export function ProductDetailClient({
 
   const qtyFormatted = String(quantity).padStart(2, "0");
   const hasMoreSpecs = product.desktopSpecs.length > 5;
-  const visibleDesktopSpecs = showAllSpecs
-    ? product.desktopSpecs
-    : product.desktopSpecs.slice(0, 5);
   const mobileSpecs =
     product.mobileSpecs.length > 0 ? product.mobileSpecs : product.desktopSpecs;
 
@@ -87,14 +84,15 @@ export function ProductDetailClient({
   return (
     <>
       {/* =====================================================================
-          DESKTOP (>= 1200px) — Frame Figma 1512 x 982 (3 colonnes + bande Subtract)
+          DESKTOP (>= 1200px) — Frame Figma 1512 x 982 (1:969)
+          Bande verticale Subtract traversant sous le Header translucide
          ===================================================================== */}
-      <div className="relative hidden min-h-[calc(100vh-71px)] w-full flex-col justify-between overflow-hidden bg-fond desktop:flex">
-        {/* Bande verticale dégradée signature derrière le produit (Subtract 267 x 1015) */}
+      <div className="relative hidden min-h-screen w-full flex-col justify-between overflow-hidden bg-fond desktop:-mt-[71px] desktop:flex desktop:pt-[71px]">
+        {/* Bande verticale degradee signature derriere le produit (Subtract 267 x 1015 @(623,-17)) */}
         {bandBg && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-1/2 z-0 w-[267px] -translate-x-1/2"
+            className="pointer-events-none absolute -bottom-[17px] -top-[17px] left-1/2 z-0 w-[267px] -translate-x-1/2"
           >
             <Image
               src={bandBg}
@@ -107,13 +105,13 @@ export function ProductDetailClient({
           </div>
         )}
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1512px] flex-1 flex-col justify-between px-10 pb-[56px] pt-[68px] xl:px-[114px]">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1512px] flex-1 flex-col justify-between px-10 pb-[48px] pt-[68px] xl:px-[114px]">
           {/* Grille 3 colonnes : 350px | Centre fluide | 350px */}
           <div className="grid grid-cols-[350px_minmax(0,1fr)_350px] items-start gap-8">
             {/* COLONNE GAUCHE (350px) */}
             <div className="flex flex-col gap-[36px]">
               <div className="flex flex-col gap-[24px]">
-                {/* Retour */}
+                {/* Retour (arrow-left + Retour 16px SemiBold) */}
                 <Link
                   href="/boutique"
                   className="inline-flex w-fit items-center gap-[8px] text-[16px] font-semibold leading-[19.5px] text-encre transition-opacity hover:opacity-70"
@@ -132,9 +130,9 @@ export function ProductDetailClient({
                   </h1>
                 </div>
 
-                {/* Accordéons Desktop */}
+                {/* Accordeons Desktop */}
                 <div className="flex flex-col gap-[10px]">
-                  {/* Accordéon 1 : Public cible */}
+                  {/* Accordeon 1 : Public cible */}
                   <div className="flex flex-col gap-[10px]">
                     <button
                       type="button"
@@ -147,7 +145,7 @@ export function ProductDetailClient({
                       className="flex w-full items-center justify-between gap-[24px] text-left"
                     >
                       <span
-                        className={`text-[16px] leading-[19.5px] ${
+                        className={`text-[16px] leading-[19.5px] transition-colors ${
                           desktopAccordion === "public"
                             ? "font-semibold text-encre"
                             : "font-normal text-encre-70"
@@ -165,7 +163,7 @@ export function ProductDetailClient({
                       )}
                     </button>
                     {desktopAccordion === "public" && (
-                      <p className="text-[16px] font-normal leading-[20.8px] text-encre">
+                      <p className="animate-figma-fade text-[16px] font-normal leading-[20.8px] text-encre">
                         {product.publicCibleDesktop}
                       </p>
                     )}
@@ -173,7 +171,7 @@ export function ProductDetailClient({
 
                   <hr className="border-t border-[#E9E9E9]" />
 
-                  {/* Accordéon 2 : La gamme */}
+                  {/* Accordeon 2 : La gamme */}
                   <div className="flex flex-col gap-[10px]">
                     <button
                       type="button"
@@ -186,7 +184,7 @@ export function ProductDetailClient({
                       className="flex w-full items-center justify-between gap-[24px] text-left"
                     >
                       <span
-                        className={`text-[16px] leading-[19.5px] ${
+                        className={`text-[16px] leading-[19.5px] transition-colors ${
                           desktopAccordion === "gamme"
                             ? "font-semibold text-encre"
                             : "font-normal text-encre-70"
@@ -204,7 +202,7 @@ export function ProductDetailClient({
                       )}
                     </button>
                     {desktopAccordion === "gamme" && (
-                      <p className="text-[16px] font-normal leading-[20.8px] text-encre">
+                      <p className="animate-figma-fade text-[16px] font-normal leading-[20.8px] text-encre">
                         {product.gammeDescription}
                       </p>
                     )}
@@ -217,25 +215,27 @@ export function ProductDetailClient({
                 <button
                   type="button"
                   onClick={handleOrderNow}
-                  className="inline-flex h-[48px] min-w-[231px] items-center justify-center rounded-[12px] bg-encre-80 px-[16px] py-[12px] text-[16px] font-semibold leading-[24px] text-blanc transition-colors duration-150 hover:bg-encre"
+                  className="inline-flex h-[48px] min-w-[231px] items-center justify-center rounded-[12px] bg-encre-80 px-[16px] py-[12px] text-[16px] font-semibold leading-[24px] text-blanc transition-colors duration-150 ease-out hover:bg-encre"
                 >
                   Commander maintenant
                 </button>
               </div>
             </div>
 
-            {/* COLONNE CENTRALE (Visuel 3D au-dessus de la bande Subtract) */}
+            {/* COLONNE CENTRALE (Produit 3D Figma 122:30038 500x503 -> instance 122:30039 530x530) */}
             <div className="flex flex-col items-center">
-              <Product3DPreview
+              <div
                 key={activeImageSrc}
-                src={activeImageSrc}
-                alt={`${product.name} — ${galleryThumbs[activeThumb]?.label ?? "Vue principale"}`}
-                priority
-                sizes="460px"
-                className="h-[480px] w-full max-w-[500px]"
-                imageWrapperClassName="h-[430px] w-[430px]"
-                shadowClassName="bottom-4 h-[26px] w-[280px] blur-[16px]"
-              />
+                className="animate-figma-fade flex h-[503px] w-full max-w-[500px] items-start justify-center overflow-visible"
+              >
+                <Product3DPreview
+                  src={activeImageSrc}
+                  alt={`${product.name} — ${galleryThumbs[activeThumb]?.label ?? "Vue principale"}`}
+                  priority
+                  sizes="460px"
+                  className="-mt-[13.5px] h-[530px] w-[530px] shrink-0"
+                />
+              </div>
             </div>
 
             {/* COLONNE DROITE (350px) */}
@@ -252,10 +252,16 @@ export function ProductDetailClient({
                   </div>
                 </div>
 
-                {/* Tableau des caractéristiques */}
+                {/* Tableau des caracteristiques (1:997 max-h 222px) + voile degrade Figma (1:1041) */}
                 <div className="relative flex flex-col">
-                  <div className="flex flex-col gap-[10px]">
-                    {visibleDesktopSpecs.map((spec, idx) => (
+                  <div
+                    className={`flex flex-col gap-[10px] overflow-hidden transition-[max-height] duration-300 ease-out ${
+                      hasMoreSpecs && !showAllSpecs
+                        ? "max-h-[222px]"
+                        : "max-h-[900px]"
+                    }`}
+                  >
+                    {product.desktopSpecs.map((spec, idx) => (
                       <React.Fragment key={spec.label}>
                         <div className="flex items-start justify-between gap-[24px] text-[14px] leading-[17.1px] text-encre">
                           <span className="shrink-0 font-normal">
@@ -265,19 +271,23 @@ export function ProductDetailClient({
                             {spec.value}
                           </span>
                         </div>
-                        {idx < visibleDesktopSpecs.length - 1 && (
+                        {idx < product.desktopSpecs.length - 1 && (
                           <hr className="border-t border-[#E9E9E9]" />
                         )}
                       </React.Fragment>
                     ))}
                   </div>
 
-                  {/* Voir Plus (si > 5 caractéristiques comme REVO CORP 5) */}
+                  {/* Voir Plus exact Figma (1:1041) : 350x60, y=207 (-15px), linear-gradient(180deg, rgba(248,248,248,0.8) 0%, #F8F8F8 100%) */}
                   {hasMoreSpecs && (
                     <button
                       type="button"
                       onClick={() => setShowAllSpecs((prev) => !prev)}
-                      className="mt-3 flex h-[44px] w-full items-center justify-between border-t border-[#E9E9E9] pt-2 text-[16px] font-semibold leading-[19.5px] text-encre transition-opacity hover:opacity-75"
+                      className={`relative z-10 flex w-full items-end justify-between text-[16px] font-semibold leading-[19.5px] text-encre transition-opacity hover:opacity-75 ${
+                        showAllSpecs
+                          ? "mt-3 h-[38px] border-t border-[#E9E9E9] pt-2"
+                          : "-mt-[15px] h-[60px] bg-[linear-gradient(180deg,rgba(248,248,248,0.8)_0%,#F8F8F8_100%)]"
+                      }`}
                     >
                       <span>{showAllSpecs ? "Voir Moins" : "Voir Plus"}</span>
                       <ChevronDownIcon
@@ -291,7 +301,7 @@ export function ProductDetailClient({
                 </div>
               </div>
 
-              {/* Quantité pilule + Ajouter au panier */}
+              {/* Quantite pilule + Ajouter au panier */}
               <div className="flex items-center gap-[16px]">
                 <div className="inline-flex h-[48px] items-center gap-[14px] rounded-full border border-ligne bg-fond/80 p-[5px]">
                   <button
@@ -318,7 +328,7 @@ export function ProductDetailClient({
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="inline-flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[12px] border border-encre bg-transparent px-[16px] py-[12px] text-[16px] font-semibold leading-[24px] text-encre transition-colors duration-150 hover:bg-surface"
+                  className="inline-flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[12px] border border-encre bg-transparent px-[16px] py-[12px] text-[16px] font-semibold leading-[24px] text-encre transition-colors duration-150 ease-out hover:bg-surface"
                 >
                   {added ? (
                     <>
@@ -333,19 +343,23 @@ export function ProductDetailClient({
             </div>
           </div>
 
-          {/* Barre basse Desktop : Précédent | 4 Vignettes 88x88 réelles | Suivant */}
-          <div className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-6">
+          {/* Barre basse Desktop : Precedent | 4 Vignettes 88x88 (Vignette 1 = Produit 3D interactif) | Suivant */}
+          <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-6">
             <Link
               href={`/boutique/${prevProduct.slug}`}
-              className="inline-flex w-fit items-center gap-[8px] text-[14px] font-normal text-encre-70 transition-colors hover:text-encre"
+              className="group inline-flex w-fit items-center gap-[10px] text-[16px] font-light leading-[19.5px] text-encre transition-opacity hover:opacity-75"
             >
-              <ChevronLeftIcon size={14} />
+              <ChevronLeftIcon
+                size={16}
+                className="transition-transform duration-200 group-hover:-translate-x-0.5"
+              />
               <span>{prevProduct.displayNameDesktop}</span>
             </Link>
 
             <div className="flex items-center gap-[24px]">
               {galleryThumbs.map((thumb, index) => {
                 const isActive = activeThumb === index;
+                const isPrimary3D = index === 0;
                 return (
                   <button
                     key={thumb.id}
@@ -353,21 +367,33 @@ export function ProductDetailClient({
                     onClick={() => setActiveThumb(index)}
                     aria-label={thumb.label}
                     aria-pressed={isActive}
-                    className={`shadow-figma-card relative flex h-[88px] w-[88px] items-center justify-center rounded-[16px] bg-blanc p-[14px] transition-all duration-200 hover:-translate-y-0.5 ${
-                      isActive
-                        ? "ring-2 ring-encre"
-                        : "ring-1 ring-black/5 hover:ring-encre/40"
+                    className={`shadow-figma-card relative flex h-[88px] w-[88px] items-center justify-center rounded-[16px] bg-blanc p-[14px] transition-all duration-200 ease-out hover:-translate-y-0.5 ${
+                      isActive && index !== 0
+                        ? "ring-1 ring-encre/60"
+                        : "hover:ring-1 hover:ring-encre/20"
                     }`}
                   >
-                    <div className="relative h-[60px] w-[60px]">
-                      <Image
-                        src={thumb.src}
-                        alt={`${product.name} — ${thumb.label}`}
-                        fill
-                        sizes="60px"
-                        className="object-contain"
-                      />
-                    </div>
+                    {isPrimary3D ? (
+                      <div className="relative h-[60px] w-[60px] overflow-visible">
+                        <Product3DPreview
+                          src={thumb.src}
+                          alt={`${product.name} — ${thumb.label}`}
+                          priority
+                          sizes="64px"
+                          className="-ml-[1.8px] -mt-[1.8px] h-[63.6px] w-[63.6px]"
+                        />
+                      </div>
+                    ) : (
+                      <div className="relative h-[60px] w-[60px]">
+                        <Image
+                          src={thumb.src}
+                          alt={`${product.name} — ${thumb.label}`}
+                          fill
+                          sizes="60px"
+                          className="object-contain"
+                        />
+                      </div>
+                    )}
                   </button>
                 );
               })}
@@ -375,10 +401,13 @@ export function ProductDetailClient({
 
             <Link
               href={`/boutique/${nextProduct.slug}`}
-              className="inline-flex w-fit items-center justify-self-end gap-[8px] text-[14px] font-normal text-encre-70 transition-colors hover:text-encre"
+              className="group inline-flex w-fit items-center justify-self-end gap-[10px] text-[16px] font-light leading-[19.5px] text-encre transition-opacity hover:opacity-75"
             >
               <span>{nextProduct.displayNameDesktop}</span>
-              <ChevronRightIcon size={14} />
+              <ChevronRightIcon
+                size={16}
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
           </div>
         </div>
@@ -399,10 +428,10 @@ export function ProductDetailClient({
           </Link>
         </div>
 
-        {/* Galerie principale + 4 miniatures réelles */}
+        {/* Galerie principale + 4 miniatures reelles */}
         <div className="mx-auto flex w-full max-w-[768px] flex-col items-center gap-[16px] px-[20px] pt-[16px] md:px-[40px]">
           <div className="relative flex aspect-square w-full max-w-[350px] items-center justify-center overflow-hidden rounded-[39px] bg-blanc p-[28px] md:max-w-[480px] md:rounded-[53px]">
-            {/* Bande colorée centrée */}
+            {/* Bande coloree centree */}
             {bandBg && (
               <div
                 aria-hidden="true"
@@ -429,7 +458,7 @@ export function ProductDetailClient({
             />
           </div>
 
-          {/* 4 vignettes réelles */}
+          {/* 4 vignettes reelles */}
           <div className="flex items-center justify-center gap-[12px] md:gap-[16px]">
             {galleryThumbs.map((thumb, index) => {
               const isActive = activeThumb === index;
@@ -441,7 +470,7 @@ export function ProductDetailClient({
                   aria-label={thumb.label}
                   aria-pressed={isActive}
                   className={`shadow-figma-card relative flex h-[68px] w-[68px] items-center justify-center rounded-[14px] bg-blanc p-[10px] transition-all md:h-[80px] md:w-[80px] md:rounded-[16px] ${
-                    isActive ? "ring-2 ring-encre" : "ring-1 ring-black/5"
+                    isActive ? "ring-1 ring-encre/60" : ""
                   }`}
                 >
                   <div className="relative h-full w-full">
@@ -490,7 +519,7 @@ export function ProductDetailClient({
             </Link>
           </div>
 
-          {/* Actions Tablette (masquées sur Mobile car barre fixe en bas) */}
+          {/* Actions Tablette (masquees sur Mobile car barre fixe en bas) */}
           <div className="hidden items-center gap-[12px] md:flex">
             <div className="inline-flex h-[48px] items-center gap-[12px] rounded-full border border-ligne bg-blanc p-[5px]">
               <button
@@ -530,7 +559,7 @@ export function ProductDetailClient({
             </button>
           </div>
 
-          {/* Caractéristiques techniques */}
+          {/* Caracteristiques techniques */}
           <div className="flex flex-col gap-[12px] rounded-[20px] bg-blanc p-[20px]">
             <h2 className="text-[16px] font-semibold text-encre">
               Caractéristiques techniques
@@ -552,7 +581,7 @@ export function ProductDetailClient({
             </div>
           </div>
 
-          {/* Accordéons Mobile & Tablette */}
+          {/* Accordeons Mobile & Tablette */}
           <div className="flex flex-col divide-y divide-[#E9E9E9] rounded-[20px] bg-blanc px-[20px]">
             <div className="py-[16px]">
               <button
@@ -587,7 +616,7 @@ export function ProductDetailClient({
                 }
                 className="flex w-full items-center justify-between text-left text-[15px] font-semibold text-encre"
               >
-                <span>Livraison & garantie</span>
+                <span>Livraison &amp; garantie</span>
                 {mobileAccordions.livraison ? (
                   <MinusIcon size={16} />
                 ) : (
@@ -629,7 +658,7 @@ export function ProductDetailClient({
             </div>
           </div>
 
-          {/* Navigation Précédent / Suivant */}
+          {/* Navigation Precedent / Suivant */}
           <div className="flex items-center justify-between pt-2 text-[14px]">
             <Link
               href={`/boutique/${prevProduct.slug}`}

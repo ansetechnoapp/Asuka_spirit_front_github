@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { Product3DPreview } from "@/components/Product3DPreview";
 import {
   GeoPinIcon,
   HeadsetIcon,
@@ -166,16 +166,14 @@ export function EcAppareilsClient() {
             className="flex flex-col justify-between gap-[16px] rounded-[20px] bg-blanc p-[20px]"
           >
             <div className="flex items-start gap-[16px]">
-              <div className="relative flex h-[96px] w-[96px] shrink-0 items-center justify-center rounded-[16px] bg-fond">
-                <div className="relative h-[78px] w-[78px]">
-                  <Image
-                    src={dev.image}
-                    alt={dev.name}
-                    fill
-                    sizes="78px"
-                    className="object-contain"
-                  />
-                </div>
+              <div className="relative flex h-[96px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-[16px] bg-fond">
+                <Product3DPreview
+                  src={dev.image}
+                  alt={dev.name}
+                  priority
+                  sizes="96px"
+                  className="h-[88%] w-[88%]"
+                />
               </div>
 
               <div className="flex min-w-0 flex-1 flex-col gap-[6px]">

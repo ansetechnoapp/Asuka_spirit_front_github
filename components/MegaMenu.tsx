@@ -196,7 +196,7 @@ export function MegaMenu({ category, onClose }: MegaMenuProps) {
       <div
         role="region"
         aria-label={`Méga-menu ${category}`}
-        className="animate-figma-dissolve shadow-figma-elevated absolute inset-x-0 top-full z-20 hidden border-b border-[#E9E9E9] bg-blanc/95 backdrop-blur-xl desktop:block"
+        className="animate-figma-dissolve shadow-figma-elevated absolute inset-x-0 top-full z-20 hidden border-b border-[#E9E9E9] bg-blanc desktop:block"
       >
         <div className="mx-auto flex min-h-[449px] w-full max-w-[1512px] items-start justify-between gap-[50px] px-12 py-[36px] xl:px-[228px]">
           {/* Colonnes de gammes à gauche */}
@@ -320,6 +320,7 @@ export function MegaMenu({ category, onClose }: MegaMenuProps) {
                   key={product.slug}
                   src={product.image}
                   alt={product.name}
+                  priority
                   sizes="290px"
                   className="h-[300px] w-[285px] shrink-0 translate-y-[18px]"
                   imageWrapperClassName="h-[250px] w-[250px]"

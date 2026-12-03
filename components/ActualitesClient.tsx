@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ARTICLES, type ArticleCategory } from "@/data/actualites";
 import { getArticleVisual } from "@/data/figma-assets";
 import { ArrowUpRightIcon } from "@/components/Icons";
+import { Product3DPreview } from "@/components/Product3DPreview";
 
 const AGENDA_EVENTS = [
   {
@@ -215,15 +216,12 @@ export function ActualitesClient() {
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                     />
                   ) : (
-                    <div className="relative h-[180px] w-[180px] transition-transform duration-300 group-hover:scale-[1.04]">
-                      <Image
-                        src={vis.src}
-                        alt={art.title}
-                        fill
-                        sizes="180px"
-                        className="object-contain"
-                      />
-                    </div>
+                    <Product3DPreview
+                      src={vis.src}
+                      alt={art.title}
+                      sizes="215px"
+                      className="h-[200px] w-[200px] desktop:h-[215px] desktop:w-[215px]"
+                    />
                   )}
                 </div>
 

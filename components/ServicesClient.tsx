@@ -37,7 +37,7 @@ export function ServicesClient() {
           fill
           priority
           sizes="(max-width: 1512px) 100vw, 1316px"
-          className="pointer-events-none object-cover"
+          className="pointer-events-none object-cover object-[center_20%]"
         />
         <div
           aria-hidden="true"
@@ -360,15 +360,16 @@ export function ServicesClient() {
           alt=""
           fill
           sizes="(max-width: 1512px) 100vw, 1316px"
-          className="pointer-events-none object-cover"
+          className="pointer-events-none object-cover object-[center_20%]"
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[#121212]/45"
         />
-        <div className="relative z-10 flex max-w-[680px] flex-col gap-[12px]">
+        <div className="relative z-10 flex max-w-[740px] flex-col gap-[12px]">
           <h2 className="text-[28px] font-light leading-[34px] text-blanc desktop:text-[44px] desktop:leading-[50px]">
-            Une question sur nos services ?
+            Une question sur nos{" "}
+            <span className="whitespace-nowrap">services ?</span>
           </h2>
           <p className="text-[15px] font-light leading-[24px] text-blanc/90 desktop:text-[20px] desktop:leading-[30px]">
             Notre équipe vous répond 7 j/7, de 8 h à 20 h, par téléphone ou

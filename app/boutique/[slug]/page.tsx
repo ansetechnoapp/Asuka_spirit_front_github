@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { notFound } from "next/navigation";
 import {
   getAdjacentProducts,
@@ -13,7 +13,7 @@ export function generateStaticParams() {
   return PRODUCTS.map((product) => ({ slug: product.slug }));
 }
 
-export default async function ProductPage({
+async function ProductContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -28,16 +28,28 @@ export default async function ProductPage({
   const { prev, next } = getAdjacentProducts(product.slug);
 
   return (
+    <ProductDetailClient
+      product={product}
+      prevProduct={prev}
+      nextProduct={next}
+    />
+  );
+}
+
+export default function ProductPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
     <div className="flex min-h-full flex-1 flex-col bg-fond text-encre">
       <Header />
       <main className="flex flex-1 flex-col">
-        <ProductDetailClient
-          product={product}
-          prevProduct={prev}
-          nextProduct={next}
-        />
+        <Suspense fallback={<div className="min-h-[calc(100vh-71px)] bg-fond" />}>
+          <ProductContent params={params} />
+        </Suspense>
       </main>
-      {/* Footer affiché sur Mobile & Tablette (la maquette Desktop 1512x982 est un showcase plein écran sans footer) */}
+      {/* Footer affiche sur Mobile & Tablette (la maquette Desktop 1512x982 est un showcase plein ecran sans footer) */}
       <div className="desktop:hidden">
         <Footer />
       </div>

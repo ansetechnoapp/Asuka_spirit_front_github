@@ -15,13 +15,13 @@ export default function BoutiquePage() {
           aria-labelledby="boutique-hero-title"
           className="flex flex-col items-start gap-[14px]"
         >
-          <span className="inline-flex h-[24px] items-center rounded-full bg-surface px-[14px] text-[12px] font-semibold leading-[14.628px] text-encre desktop:h-[26px]">
+          <span className="inline-flex h-[24px] items-center rounded-full bg-surface px-[12px] py-[5px] text-[12px] font-semibold leading-[14.4px] text-encre-70 desktop:h-[26px] desktop:px-[14px] desktop:py-[6px] desktop:text-encre">
             Boutique
           </span>
 
           <h1
             id="boutique-hero-title"
-            className="max-w-[900px] text-[32px] font-light leading-[39.008px] text-encre md:text-[48px] md:leading-[58.512px] desktop:text-[64px] desktop:leading-[78.016px]"
+            className="max-w-[900px] text-[32px] font-light leading-[35.2px] text-encre md:text-[48px] md:leading-[52.8px] desktop:text-[64px] desktop:leading-[67.2px]"
           >
             Toute la gamme, sans migraine
           </h1>

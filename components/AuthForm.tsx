@@ -374,7 +374,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             <button
               type="button"
               onClick={() => router.push("/verification")}
-              className="inline-flex h-[44px] items-center justify-center gap-[8px] rounded-[10px] border border-encre bg-blanc px-[12px] text-[14px] font-semibold leading-[14px] text-encre transition-colors hover:bg-surface"
+              className="inline-flex h-[44px] items-center justify-center gap-[8px] whitespace-nowrap rounded-[10px] border border-encre bg-blanc px-[10px] text-[13px] font-semibold leading-[14px] text-encre transition-colors hover:bg-surface xl:text-[14px]"
             >
               <GoogleIcon size={16} />
               <span className="hidden desktop:inline">
@@ -386,7 +386,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             <button
               type="button"
               onClick={() => router.push("/verification")}
-              className="inline-flex h-[44px] items-center justify-center gap-[8px] rounded-[10px] border border-encre bg-blanc px-[12px] text-[14px] font-semibold leading-[14px] text-encre transition-colors hover:bg-surface"
+              className="inline-flex h-[44px] items-center justify-center gap-[8px] whitespace-nowrap rounded-[10px] border border-encre bg-blanc px-[10px] text-[13px] font-semibold leading-[14px] text-encre transition-colors hover:bg-surface xl:text-[14px]"
             >
               <AppleIcon size={16} />
               <span className="hidden desktop:inline">

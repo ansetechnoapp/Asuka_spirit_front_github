@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/Icons";
+import { WalletIcon } from "@/components/Icons";
 import { CTA_BANNER_FRAMES } from "@/data/figma-assets";
 
 /**
@@ -27,12 +27,8 @@ export function AsPayBanner() {
   }, []);
 
   return (
-    <section
-      id="as-pay"
-      aria-labelledby="as-pay-heading"
-      className="mx-auto w-full max-w-[1512px] px-[20px] py-[40px] md:px-[40px] desktop:py-[64px] xl:px-[98px]"
-    >
-      <div className="shadow-figma-card relative overflow-hidden rounded-[24px] bg-encre px-[24px] py-[36px] text-blanc md:px-[40px] md:py-[48px] desktop:rounded-[32px] desktop:px-[64px] desktop:py-[64px]">
+    <section id="as-pay" aria-labelledby="as-pay-heading" className="w-full">
+      <div className="shadow-figma-card relative overflow-hidden rounded-[24px] bg-encre p-[24px] text-blanc desktop:rounded-[32px] desktop:p-[40px]">
         {/* Cycle des 3 fonds degrades exacts Figma (SMART_ANIMATE 300ms LINEAR) */}
         {CTA_BANNER_FRAMES.map((src, idx) => (
           <Image
@@ -53,29 +49,32 @@ export function AsPayBanner() {
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#111111]/75 via-[#111111]/45 to-[#111111]/25"
         />
 
-        <div className="relative z-10 flex flex-col items-start justify-between gap-[24px] desktop:flex-row desktop:items-end">
-          <div className="flex max-w-[660px] flex-col gap-[16px]">
-            <span className="hidden w-fit items-center rounded-full bg-blanc/15 px-[14px] py-[5px] text-[12px] font-semibold tracking-normal text-blanc backdrop-blur-sm desktop:inline-flex">
-              AS Pay · Paiement échelonné
+        <div className="relative z-10 flex flex-col items-start justify-between gap-[10px] desktop:flex-row desktop:items-center desktop:gap-[32px]">
+          <div className="flex max-w-[700px] flex-col gap-[10px]">
+            <span className="hidden h-[26px] w-fit items-center rounded-full bg-blanc/[0.18] px-[14px] py-[6px] text-[12px] font-semibold leading-[14.4px] text-blanc backdrop-blur-sm desktop:inline-flex">
+              AS Pay
             </span>
             <h2
               id="as-pay-heading"
-              className="text-[28px] font-light leading-[34px] text-blanc md:text-[36px] md:leading-[42px] desktop:text-[48px] desktop:leading-[54px]"
+              className="text-[24px] font-normal leading-[31.2px] text-blanc desktop:text-[32px] desktop:font-light desktop:leading-[35.2px]"
             >
-              Équipez-vous aujourd&apos;hui, payez à votre rythme.
+              Repartez aujourd&apos;hui, payez à votre rythme
             </h2>
-            <p className="text-[14px] font-normal leading-[21px] text-blanc/85 desktop:text-[16px] desktop:leading-[24px]">
-              Étalez votre achat en 3, 6 ou 12 mensualités sans mauvaise
-              surprise. Simulation instantanée avant validation.
+            <p className="text-[14px] font-normal leading-[21px] text-blanc desktop:hidden">
+              3, 6 ou 12 mois avec AS Pay.
+            </p>
+            <p className="hidden max-w-[640px] text-[20px] font-light leading-[30px] text-blanc desktop:block">
+              3, 6 ou 12 mois avec notre banque partenaire. Réponse en quelques
+              minutes.
             </p>
           </div>
 
           <Link
             href="/as-pay"
-            className="inline-flex h-[48px] shrink-0 items-center justify-center gap-[10px] rounded-[12px] bg-blanc px-[22px] text-[15px] font-semibold text-encre transition-all duration-150 ease-out hover:bg-surface desktop:h-[52px] desktop:px-[28px] desktop:text-[16px]"
+            className="inline-flex h-[44px] shrink-0 items-center justify-center gap-[8px] rounded-[10px] border border-encre bg-blanc px-[20px] py-[13px] text-[14px] font-semibold leading-[14px] text-encre transition-colors duration-150 ease-out hover:bg-surface"
           >
+            <WalletIcon size={16} />
             <span>Simuler mon paiement</span>
-            <ArrowRightIcon size={16} />
           </Link>
         </div>
       </div>

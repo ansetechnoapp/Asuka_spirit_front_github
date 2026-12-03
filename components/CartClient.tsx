@@ -152,7 +152,7 @@ export function CartClient() {
                           >
                             {item.name}
                           </Link>
-                          <span className="text-[14px] font-normal leading-[17.1px] text-encre">
+                          <span className="text-[14px] font-medium leading-[17.1px] text-encre">
                             {item.priceFormatted}
                           </span>
                         </div>
@@ -318,12 +318,12 @@ export function CartClient() {
                     onClick={() => router.push("/paiement?method=mtn")}
                     className="inline-flex h-[50px] items-center justify-center rounded-[12px] bg-blanc/90 px-[14px] transition-all hover:bg-blanc"
                   >
-                    <span className="relative h-[22px] w-[100px]">
+                    <span className="relative h-[28px] w-[112px]">
                       <Image
                         src={CART_PAYMENT_LOGOS.kkiapay}
                         alt="KkiaPay"
                         fill
-                        sizes="100px"
+                        sizes="112px"
                         className="object-contain"
                       />
                     </span>
