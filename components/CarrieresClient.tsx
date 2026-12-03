@@ -292,21 +292,14 @@ export function CarrieresClient() {
           sizes="(max-width: 1512px) 100vw, 1316px"
           className="pointer-events-none object-cover"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-blanc/35"
-        />
 
-        <div className="relative z-10 flex flex-col justify-center gap-[16px]">
-          <span className="inline-flex h-[26px] w-fit items-center rounded-full bg-blanc/80 px-[14px] text-[12px] font-semibold text-encre">
-            Candidature spontanée
-          </span>
-          <h2 className="text-[32px] font-light leading-[38px] text-encre desktop:text-[48px] desktop:leading-[52.8px]">
-            Vous ne voyez pas votre poste ?
+        <div className="relative z-10 flex flex-col justify-center gap-[12px]">
+          <h2 className="text-[32px] font-light leading-[35.2px] text-encre md:text-[48px] md:leading-[52.8px] desktop:text-[64px] desktop:leading-[67.2px]">
+            Votre profil n&apos;est pas dans la liste ?
           </h2>
-          <p className="max-w-[520px] text-[16px] font-normal leading-[24px] text-encre/85">
-            Présentez-nous votre parcours en deux minutes. On répond à chaque
-            candidature sous 7 jours ouvrés.
+          <p className="max-w-[440px] text-[16px] font-light leading-[24px] text-encre-80 desktop:text-[20px] desktop:leading-[30px]">
+            Envoyez-nous une candidature spontanée. On lit tout, et on revient
+            vers vous sous 15 jours.
           </p>
         </div>
 

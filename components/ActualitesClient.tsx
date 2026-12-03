@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ARTICLES, type ArticleCategory } from "@/data/actualites";
-import { getArticleVisual } from "@/data/figma-assets";
+import { getArticleVisual, FIGMA_GRADIENTS } from "@/data/figma-assets";
 import { ArrowUpRightIcon } from "@/components/Icons";
 import { Product3DPreview } from "@/components/Product3DPreview";
 
@@ -293,43 +293,49 @@ export function ActualitesClient() {
         </div>
       </section>
 
-      {/* Newsletter (r:32px, p:48px) */}
-      <section className="bg-figma-dark-45 shadow-figma-elevated flex flex-col items-start justify-between gap-[24px] rounded-[24px] p-[28px] text-blanc desktop:flex-row desktop:items-center desktop:rounded-[32px] desktop:p-[48px]">
-        <div className="flex max-w-[540px] flex-col gap-[10px]">
-          <h2 className="text-[28px] font-light leading-[34px] text-blanc desktop:text-[36px] desktop:leading-[42px]">
-            Restez dans la boucle
+      {/* Newsletter (Figma 72:16432) — Dégradé Ciel + texte sombre + barre blanche unifiée */}
+      <section className="relative flex flex-col items-start justify-between gap-[24px] overflow-hidden rounded-[24px] p-[24px] text-encre md:p-[40px] desktop:flex-row desktop:items-center desktop:gap-[32px] desktop:rounded-[32px] desktop:p-[48px]">
+        <Image
+          src={FIGMA_GRADIENTS.ciel}
+          alt=""
+          fill
+          sizes="(max-width: 1512px) 100vw, 1316px"
+          className="pointer-events-none object-cover"
+        />
+        <div className="relative z-10 flex max-w-[708px] flex-col gap-[8px]">
+          <h2 className="text-[28px] font-light leading-[33px] text-encre desktop:text-[32px] desktop:leading-[35.2px]">
+            Recevez l&apos;essentiel, une fois par mois
           </h2>
-          <p className="text-[14px] font-normal leading-[21px] text-blanc/80 desktop:text-[16px] desktop:leading-[24px]">
-            Une fois par mois : nos lancements produits, ateliers gratuits et
-            conseils pratiques. Zéro spam.
+          <p className="text-[16px] font-light leading-[24px] text-encre-80 desktop:text-[20px] desktop:leading-[30px]">
+            Nouveautés, conseils et invitations. Pas de spam, promis.
           </p>
         </div>
 
-        <div className="flex w-full max-w-[460px] flex-col gap-[8px]">
+        <div className="relative z-10 flex w-full max-w-[480px] flex-col gap-[8px]">
           <form
             onSubmit={handleNewsletter}
-            className="flex flex-col gap-[10px] sm:flex-row"
+            className="flex h-[60px] w-full items-center gap-[8px] rounded-[16px] bg-blanc p-[6px] pl-[20px]"
           >
             <label htmlFor="news-email" className="sr-only">
-              Votre adresse e-mail
+              Votre e-mail
             </label>
             <input
               id="news-email"
               type="email"
               value={newsletterEmail}
               onChange={(e) => setNewsletterEmail(e.target.value)}
-              placeholder="Votre adresse e-mail"
-              className="h-[46px] flex-1 rounded-[10px] bg-blanc px-[16px] text-[14px] text-encre placeholder:text-gris focus:outline-none"
+              placeholder="Votre e-mail"
+              className="w-full flex-1 bg-transparent text-[16px] leading-[24px] text-encre placeholder:text-[#9B9B9B] focus:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex h-[46px] shrink-0 items-center justify-center rounded-[10px] bg-blanc/15 px-[20px] text-[14px] font-semibold text-blanc transition-colors hover:bg-blanc hover:text-encre"
+              className="inline-flex h-[40px] shrink-0 items-center justify-center rounded-[10px] bg-encre px-[20px] text-[14px] font-semibold leading-[14px] text-blanc transition-colors hover:bg-bouton-survol"
             >
-              M&apos;inscrire
+              S&apos;abonner
             </button>
           </form>
           {newsletterFeedback && (
-            <p role="status" className="text-[12px] font-semibold text-[#8CE6B0]">
+            <p role="status" className="text-[12px] font-semibold text-[#1E9E5A]">
               {newsletterFeedback}
             </p>
           )}

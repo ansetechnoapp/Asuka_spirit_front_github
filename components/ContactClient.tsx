@@ -135,10 +135,6 @@ export function ContactClient() {
               sizes="(max-width: 1200px) 50vw, 314px"
               className="pointer-events-none object-cover"
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-blanc/45 transition-colors group-hover:bg-blanc/30"
-            />
             <span className="relative z-10 flex h-[48px] w-[48px] items-center justify-center rounded-[12px] bg-blanc text-encre">
               {card.icon}
             </span>
