@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatXof, NAV_ITEMS } from "@/data/boutique";
@@ -26,16 +26,24 @@ const MEGA_MENU_CATEGORIES: ReadonlySet<string> = new Set([
   "Montres",
 ]);
 
+// Cartes de déplacement PNG (raster, requises par Blink/Chromium dans <feImage> pour backdrop-filter)
+// Courbure optique Liquid Glass Figma : biseaux miroir lisses 1:1 haut/bas (~15px) + douce loupe centrale
+const LIQUID_GLASS_DESKTOP_MAP_PNG =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAABHCAYAAAAgPea8AAAA4klEQVR42o3TKzAGQBiF4RNkWZZlWVZVVRQZd6/7EEVVVWVZlmVZFo4/vjO7M4SnnPDt7tnd8EMtfFMLX9TCJ7XwQS28Uwtv1MIrtfBCLTxTC0/UwiO18EAtXFELp9TCAbWwR20S7FObzDikFo4X5Uo4oxagFi6phWtq4YbaJLil9p9gmDEsO2zsgtrkLMNph2sYCjqiNun072CYMQTDssPGzqlNTjsUNHR6Ry3cU5s83CEYZgzXcEJt8nB3qYUdamGbWtha/GgJm9TCBrWwTi2sLX60hFVqYYVaWKYWlhblyi945cR355vawwAAAABJRU5ErkJggg==";
+
+const LIQUID_GLASS_MOBILE_MAP_PNG =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAABACAYAAAA9ONYEAAAAyklEQVR42q3SKzAFUBSF4VV0Xdd1XZZlVcN4/57Dbaosy7qu67quLDf+M+fMEISvrLD3njU7fFMLX9TCJ7XwQS28Uwtv1MIrtfBCLTxTC0/UwiO1cE8tXFILJ9TCAbWwT20SHFILR9TCKbVwTm1y2DW1cEMt3FILd9T+Egwzhi1X1ALUwgW1cEZtUvLx8pVk0tjvwTBj2PIfrQ+NDS+1oDYJHqhNSh4OG15qj1rYpRZ2qIVtamGLWtikFjaohXVqYY1aWKUWVpavJD92YX6fHjVIMAAAAABJRU5ErkJggg==";
+
 export interface HeaderProps {
   /**
-   * Par défaut (false), la navbar défile naturellement vers le haut avec la page
-   * (conforme aux maquettes Figma Boutique, Fiches produits, Tunnel et Pages vitrine).
-   * Passer sticky={true} uniquement pour la page Accueil où la navbar reste fixée en haut.
+   * Par défaut (true), la navbar reste fixée en haut (sticky) avec effet Glass
+   * sur toutes les pages partageant le header de la maquette Accueil (Figma 1:231 / 1:4970).
+   * Passer sticky={false} uniquement si une page doit laisser défiler le header.
    */
   sticky?: boolean;
 }
 
-export function Header({ sticky = false }: HeaderProps) {
+export function Header({ sticky = true }: HeaderProps) {
   const { items, lineCount, totalAmount, updateQuantity } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -43,12 +51,26 @@ export function Header({ sticky = false }: HeaderProps) {
     useState<MegaMenuCategory | null>(null);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
+  const cartOpenTimerRef = useRef<number | null>(null);
+  const cartCloseTimerRef = useRef<number | null>(null);
 
   const badgeText = String(lineCount).padStart(2, "0");
+
+  function clearCartTimers() {
+    if (cartOpenTimerRef.current !== null) {
+      window.clearTimeout(cartOpenTimerRef.current);
+      cartOpenTimerRef.current = null;
+    }
+    if (cartCloseTimerRef.current !== null) {
+      window.clearTimeout(cartCloseTimerRef.current);
+      cartCloseTimerRef.current = null;
+    }
+  }
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        clearCartTimers();
         setMobileMenuOpen(false);
         setSearchOpen(false);
         setActiveMegaMenu(null);
@@ -57,10 +79,14 @@ export function Header({ sticky = false }: HeaderProps) {
       }
     }
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      clearCartTimers();
+    };
   }, []);
 
   function openSearch() {
+    clearCartTimers();
     setActiveMegaMenu(null);
     setOpenDropdown(null);
     setCartOpen(false);
@@ -69,23 +95,216 @@ export function Header({ sticky = false }: HeaderProps) {
   }
 
   function toggleMegaMenu(cat: MegaMenuCategory) {
+    clearCartTimers();
     setSearchOpen(false);
     setOpenDropdown(null);
     setCartOpen(false);
     setActiveMegaMenu((prev) => (prev === cat ? null : cat));
   }
 
+  function handleCartMouseEnter() {
+    if (cartCloseTimerRef.current !== null) {
+      window.clearTimeout(cartCloseTimerRef.current);
+      cartCloseTimerRef.current = null;
+    }
+    if (cartOpen) return;
+    if (cartOpenTimerRef.current !== null) {
+      window.clearTimeout(cartOpenTimerRef.current);
+    }
+    // Délai Figma exact avant ouverture Overlay / Mini-panier : 150ms (1:231)
+    cartOpenTimerRef.current = window.setTimeout(() => {
+      setActiveMegaMenu(null);
+      setOpenDropdown(null);
+      setCartOpen(true);
+      cartOpenTimerRef.current = null;
+    }, 150);
+  }
+
+  function handleCartMouseLeave() {
+    if (cartOpenTimerRef.current !== null) {
+      window.clearTimeout(cartOpenTimerRef.current);
+      cartOpenTimerRef.current = null;
+    }
+    cartCloseTimerRef.current = window.setTimeout(() => {
+      setCartOpen(false);
+      cartCloseTimerRef.current = null;
+    }, 120);
+  }
+
   return (
     <>
-      {/* Header Desktop (>= 1200px) — relative par défaut, sticky uniquement si sticky={true} (Accueil) */}
+      {/* Filtres SVG Liquid Glass Figma : réfraction optique par biseau miroir + dispersion chromatique RGB subtile */}
+      <svg
+        aria-hidden="true"
+        width="0"
+        height="0"
+        className="pointer-events-none fixed h-0 w-0 overflow-hidden"
+      >
+        <defs>
+          {/* Desktop (h = 71px) */}
+          <filter
+            id="asuka-liquid-glass"
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feGaussianBlur
+              in="SourceGraphic"
+              stdDeviation="1.1"
+              edgeMode="duplicate"
+              result="blurred"
+            />
+            <feImage
+              href={LIQUID_GLASS_DESKTOP_MAP_PNG}
+              x="0"
+              y="0"
+              width="4096"
+              height="71"
+              preserveAspectRatio="none"
+              result="dispMap"
+            />
+
+            {/* Canal Rouge (dispersion minimale) */}
+            <feDisplacementMap
+              in="blurred"
+              in2="dispMap"
+              scale="54"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispR"
+            />
+            <feColorMatrix
+              in="dispR"
+              type="matrix"
+              values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+              result="onlyR"
+            />
+
+            {/* Canal Vert (référence) */}
+            <feDisplacementMap
+              in="blurred"
+              in2="dispMap"
+              scale="62"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispG"
+            />
+            <feColorMatrix
+              in="dispG"
+              type="matrix"
+              values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+              result="onlyG"
+            />
+
+            {/* Canal Bleu (dispersion maximale) */}
+            <feDisplacementMap
+              in="blurred"
+              in2="dispMap"
+              scale="70"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispB"
+            />
+            <feColorMatrix
+              in="dispB"
+              type="matrix"
+              values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+              result="onlyB"
+            />
+
+            <feBlend in="onlyR" in2="onlyG" mode="screen" result="rg" />
+            <feBlend in="rg" in2="onlyB" mode="screen" />
+          </filter>
+
+          {/* Mobile (h = 64px) */}
+          <filter
+            id="asuka-liquid-glass-mobile"
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feGaussianBlur
+              in="SourceGraphic"
+              stdDeviation="1.1"
+              edgeMode="duplicate"
+              result="blurred"
+            />
+            <feImage
+              href={LIQUID_GLASS_MOBILE_MAP_PNG}
+              x="0"
+              y="0"
+              width="2048"
+              height="64"
+              preserveAspectRatio="none"
+              result="dispMap"
+            />
+
+            <feDisplacementMap
+              in="blurred"
+              in2="dispMap"
+              scale="49"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispR"
+            />
+            <feColorMatrix
+              in="dispR"
+              type="matrix"
+              values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+              result="onlyR"
+            />
+
+            <feDisplacementMap
+              in="blurred"
+              in2="dispMap"
+              scale="56"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispG"
+            />
+            <feColorMatrix
+              in="dispG"
+              type="matrix"
+              values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+              result="onlyG"
+            />
+
+            <feDisplacementMap
+              in="blurred"
+              in2="dispMap"
+              scale="63"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispB"
+            />
+            <feColorMatrix
+              in="dispB"
+              type="matrix"
+              values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+              result="onlyB"
+            />
+
+            <feBlend in="onlyR" in2="onlyG" mode="screen" result="rg" />
+            <feBlend in="rg" in2="onlyB" mode="screen" />
+          </filter>
+        </defs>
+      </svg>
+
+      {/* Header Desktop (>= 1200px) — Sticky + effet Liquid Glass Figma (1:4970 / 1:231) */}
       <div
         className={`${
           sticky ? "sticky top-0" : "relative"
         } z-40 hidden w-full desktop:block`}
       >
         <header
-          className={`relative z-20 h-[71px] w-full border-b border-[#E9E9E9] backdrop-blur-[2px] backdrop-saturate-150 transition-colors ${
-            activeMegaMenu ? "bg-blanc" : "bg-[#F8F8F8]/80"
+          className={`relative z-20 h-[71px] w-full border-b border-[#E9E9E9] transition-colors duration-200 ease-out ${
+            activeMegaMenu
+              ? "bg-blanc/95 backdrop-blur-md"
+              : "asuka-liquid-glass bg-[#F8F8F8]/75"
           }`}
         >
           <div className="mx-auto flex h-full w-full max-w-[1512px] items-center justify-between px-10 xl:px-[90px]">
@@ -93,7 +312,7 @@ export function Header({ sticky = false }: HeaderProps) {
               href="/boutique"
               onClick={() => setActiveMegaMenu(null)}
               aria-label="Accueil ASUKA SPIRIT"
-              className="flex shrink-0 items-center transition-opacity duration-300 hover:opacity-75"
+              className="flex shrink-0 items-center transition-opacity duration-300 ease-linear hover:opacity-75"
             >
               <AsukaSpadeIcon className="h-[25px] w-[22px]" />
             </Link>
@@ -113,7 +332,7 @@ export function Header({ sticky = false }: HeaderProps) {
                       type="button"
                       aria-expanded={isActive}
                       onClick={() => toggleMegaMenu(cat)}
-                      className={`text-[14px] leading-[17.066px] transition-colors duration-200 ${
+                      className={`text-[14px] leading-[17.066px] transition-colors duration-200 ease-out ${
                         isActive
                           ? "font-semibold text-encre"
                           : "font-normal text-encre-70 hover:text-encre"
@@ -144,7 +363,7 @@ export function Header({ sticky = false }: HeaderProps) {
                           setOpenDropdown(isOpen ? null : item.label);
                         }}
                         aria-expanded={isOpen}
-                        className="inline-flex items-center gap-1 text-[14px] font-normal leading-[17.066px] text-encre-70 transition-colors duration-200 hover:text-encre"
+                        className="inline-flex items-center gap-1 text-[14px] font-normal leading-[17.066px] text-encre-70 transition-colors duration-200 ease-out hover:text-encre"
                       >
                         <span>{item.label}</span>
                         {item.hasChevron && (
@@ -183,7 +402,7 @@ export function Header({ sticky = false }: HeaderProps) {
                     key={item.label}
                     href={item.href}
                     onClick={() => setActiveMegaMenu(null)}
-                    className="text-[14px] font-normal leading-[17.066px] text-encre-70 transition-colors duration-200 hover:text-encre"
+                    className="text-[14px] font-normal leading-[17.066px] text-encre-70 transition-colors duration-200 ease-out hover:text-encre"
                   >
                     {item.label}
                   </Link>
@@ -197,7 +416,7 @@ export function Header({ sticky = false }: HeaderProps) {
                 type="button"
                 onClick={openSearch}
                 aria-label="Ouvrir la recherche"
-                className="flex items-center justify-center text-encre transition-opacity hover:opacity-75"
+                className="flex items-center justify-center text-encre transition-opacity duration-200 ease-out hover:opacity-75"
               >
                 <SearchIcon size={18} />
               </button>
@@ -206,29 +425,28 @@ export function Header({ sticky = false }: HeaderProps) {
                 href="/connexion"
                 onClick={() => setActiveMegaMenu(null)}
                 aria-label="Mon compte"
-                className="flex items-center justify-center text-encre transition-opacity hover:opacity-75"
+                className="flex items-center justify-center text-encre transition-opacity duration-200 ease-out hover:opacity-75"
               >
                 <PersonIcon size={20} />
               </Link>
 
-              {/* Icône panier + Overlay / Mini-panier (Figma 1:4762, 398x524) */}
+              {/* Icône panier + Overlay / Mini-panier (Figma 1:4762, 398x524, MOUSE_ENTER delay 150ms + DISSOLVE 200ms EASE_OUT) */}
               <div
                 className="relative"
-                onMouseEnter={() => {
-                  setActiveMegaMenu(null);
-                  setCartOpen(true);
-                }}
-                onMouseLeave={() => setCartOpen(false)}
+                onMouseEnter={handleCartMouseEnter}
+                onMouseLeave={handleCartMouseLeave}
               >
                 <button
                   type="button"
                   onClick={() => {
+                    clearCartTimers();
                     setActiveMegaMenu(null);
+                    setOpenDropdown(null);
                     setCartOpen((prev) => !prev);
                   }}
                   aria-label={`Panier, ${lineCount} articles`}
                   aria-expanded={cartOpen}
-                  className="relative flex h-[31px] w-[30px] items-end justify-start text-encre transition-opacity hover:opacity-75"
+                  className="relative flex h-[31px] w-[30px] items-end justify-start text-encre transition-opacity duration-200 ease-out hover:opacity-75"
                 >
                   <CartIcon size={20} />
                   {lineCount > 0 && (
@@ -366,20 +584,21 @@ export function Header({ sticky = false }: HeaderProps) {
           </div>
         </header>
 
-        {/* Méga-menu Desktop (ancré exactement sous le header) */}
+        {/* Méga-menu Desktop (ancré exactement sous le header, key réinitialise l'état & rejoue l'animation Dissolve au changement d'onglet) */}
         {activeMegaMenu && (
           <MegaMenu
+            key={activeMegaMenu}
             category={activeMegaMenu}
             onClose={() => setActiveMegaMenu(null)}
           />
         )}
       </div>
 
-      {/* Header Mobile & Tablette (< 1200px) — Figma 66:10249 (h:64px, pad:0/16/0/20) */}
+      {/* Header Mobile & Tablette (< 1200px) — Figma 66:10249 (h:64px, pad:0/16/0/20, sticky + Liquid Glass comme Accueil) */}
       <header
         className={`${
           sticky ? "sticky top-0" : "relative"
-        } z-40 flex h-[64px] w-full items-center justify-between border-b border-[#D9D9D9] bg-[#F8F8F8]/80 pl-[20px] pr-[16px] backdrop-blur-md desktop:hidden`}
+        } asuka-liquid-glass-mobile z-40 flex h-[64px] w-full items-center justify-between border-b border-[#E9E9E9] bg-[#F8F8F8]/75 pl-[20px] pr-[16px] desktop:hidden`}
       >
         <Link
           href="/boutique"
