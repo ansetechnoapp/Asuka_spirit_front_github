@@ -165,10 +165,6 @@ export function EcPaiementsClient() {
             sizes="(max-width: 768px) 100vw, 371px"
             className="pointer-events-none object-cover"
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[#121212]/20"
-          />
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div className="flex items-center gap-[10px]">
               <PhoneIcon size={22} />

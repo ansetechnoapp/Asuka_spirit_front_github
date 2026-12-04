@@ -1,8 +1,10 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { formatXof } from "@/data/boutique";
+import { FIGMA_GRADIENTS } from "@/data/figma-assets";
 import { useCart } from "@/components/CartProvider";
 import {
   ArrowRightIcon,
@@ -40,21 +42,29 @@ export function ConfirmationClient() {
         )}
       </nav>
 
-      <section className="flex flex-col items-center gap-[18px] rounded-[24px] bg-gradient-to-br from-[#F3F3F3] via-blanc to-[#EAEAEA] px-[24px] py-[36px] text-center desktop:rounded-[32px] desktop:p-[48px]">
-        <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-encre text-blanc desktop:h-[88px] desktop:w-[88px]">
+      <section className="relative flex flex-col items-center gap-[18px] overflow-hidden rounded-[24px] px-[24px] py-[36px] text-center desktop:rounded-[32px] desktop:p-[48px]">
+        <Image
+          src={FIGMA_GRADIENTS.ciel}
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 1512px) 100vw, 1316px"
+          className="pointer-events-none object-cover"
+        />
+        <div className="relative z-10 flex h-[72px] w-[72px] items-center justify-center rounded-full bg-encre text-blanc desktop:h-[88px] desktop:w-[88px]">
           <CheckIcon size={36} />
         </div>
 
-        <h1 className="max-w-[1000px] text-[36px] font-light leading-[42px] text-encre md:text-[48px] md:leading-[54px] desktop:text-[64px] desktop:leading-[67.2px]">
+        <h1 className="relative z-10 max-w-[1000px] text-[36px] font-light leading-[42px] text-encre md:text-[48px] md:leading-[54px] desktop:text-[64px] desktop:leading-[67.2px]">
           Merci {lastOrder.customerFirstName}, c’est validé !
         </h1>
 
-        <p className="max-w-[760px] text-[16px] font-light leading-[26px] text-encre-80 desktop:text-[20px] desktop:leading-[30px]">
+        <p className="relative z-10 max-w-[760px] text-[16px] font-light leading-[26px] text-encre-80 desktop:text-[20px] desktop:leading-[30px]">
           Votre commande {lastOrder.orderNumber} est confirmée. Un récapitulatif
           vient de partir vers {lastOrder.customerEmail}.
         </p>
 
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-[12px]">
+        <div className="relative z-10 mt-2 flex flex-wrap items-center justify-center gap-[12px]">
           <Link
             href="/suivi"
             className="inline-flex h-[42px] items-center justify-center gap-[8px] rounded-[10px] bg-encre px-[20px] text-[14px] font-semibold text-blanc transition-colors hover:bg-bouton-survol"
@@ -98,7 +108,7 @@ export function ConfirmationClient() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[12px] rounded-[20px] bg-blanc p-[24px]">
+        <div className="shadow-figma-kpi flex flex-col gap-[12px] rounded-[20px] bg-blanc p-[24px]">
           <span className="flex h-[40px] w-[40px] items-center justify-center rounded-[12px] bg-fond text-encre">
             <ShieldCheckIcon size={18} />
           </span>

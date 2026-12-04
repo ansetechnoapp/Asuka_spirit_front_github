@@ -442,10 +442,6 @@ export function EcReclamationsClient() {
               sizes="(max-width: 1200px) 100vw, 440px"
               className="pointer-events-none object-cover"
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[#121212]/25"
-            />
             <span className="relative z-10 flex h-[40px] w-[40px] items-center justify-center rounded-[12px] bg-blanc text-encre">
               <ToolsIcon size={18} />
             </span>

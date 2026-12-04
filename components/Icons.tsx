@@ -21,19 +21,13 @@ export function AsukaSpadeIcon({ className = "h-[23px] w-[20px]" }: IconProps) {
 
 export function AsukaLockup({ className = "h-[50px] w-auto" }: IconProps) {
   return (
-    <div
-      className={`inline-flex items-center gap-2.5 select-none ${className}`}
-      aria-label="ASUKA SPIRIT"
-    >
-      <AsukaSpadeIcon className="h-[88%] w-auto" />
-      <Image
-        src="/assets/figma/logo-marque.svg"
-        alt="ASUKA SPIRIT"
-        width={100}
-        height={34}
-        className="h-[68%] w-auto shrink-0 object-contain"
-      />
-    </div>
+    <Image
+      src="/assets/figma/logo-marque.svg"
+      alt="ASUKA SPIRIT"
+      width={150}
+      height={50}
+      className={`shrink-0 select-none object-contain ${className}`}
+    />
   );
 }
 

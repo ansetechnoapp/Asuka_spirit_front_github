@@ -290,7 +290,7 @@ export function CarrieresClient() {
           alt=""
           fill
           sizes="(max-width: 1512px) 100vw, 1316px"
-          className="pointer-events-none object-cover"
+          className="pointer-events-none object-cover object-[20%_68%] brightness-[1.48] contrast-[0.84] saturate-[0.78]"
         />
 
         <div className="relative z-10 flex flex-col justify-center gap-[12px]">

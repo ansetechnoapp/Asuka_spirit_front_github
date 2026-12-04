@@ -84,7 +84,7 @@ export function CartClient() {
           className="pointer-events-none absolute inset-y-0 right-0 z-0 w-[37%] max-w-[560px]"
         >
           <Image
-            src={FIGMA_GRADIENTS.ciel}
+            src={FIGMA_GRADIENTS.magenta}
             alt=""
             fill
             sizes="560px"
@@ -316,15 +316,15 @@ export function CartClient() {
                     type="button"
                     aria-label="Payer avec KkiaPay"
                     onClick={() => router.push("/paiement?method=mtn")}
-                    className="inline-flex h-[50px] items-center justify-center rounded-[12px] bg-blanc/90 px-[14px] transition-all hover:bg-blanc"
+                    className="inline-flex h-[50px] items-center justify-center overflow-hidden rounded-[12px] bg-blanc/90 px-[12px] transition-all hover:bg-blanc"
                   >
-                    <span className="relative h-[28px] w-[112px]">
+                    <span className="relative h-[30px] w-[112px] overflow-hidden">
                       <Image
                         src={CART_PAYMENT_LOGOS.kkiapay}
                         alt="KkiaPay"
                         fill
                         sizes="112px"
-                        className="object-contain"
+                        className="scale-[1.7] object-contain"
                       />
                     </span>
                   </button>
@@ -339,7 +339,7 @@ export function CartClient() {
           MOBILE (< 768px) & TABLETTE (768px - 1199px)
           Frames Figma M · Panier (66:11749) & T · Panier (66:11589)
          ===================================================================== */}
-      <div className="flex flex-col bg-fond pb-[112px] md:pb-[56px] desktop:hidden">
+      <div className="flex flex-col bg-fond pb-[40px] md:pb-[56px] desktop:hidden">
         {/* En-tête */}
         <div className="flex flex-col gap-[6px] px-[20px] pb-[8px] pt-[24px] md:px-[40px]">
           <Link
@@ -349,12 +349,12 @@ export function CartClient() {
             <ArrowLeftIcon size={18} className="text-encre" />
             <span>Continuer mes achats</span>
           </Link>
-          <h1 className="text-[32px] font-light leading-[35.2px] text-encre md:text-[40px] md:leading-[46px]">
-            Votre panier
+          <h1 className="text-[32px] font-light leading-[35.2px] text-encre md:text-[48px] md:leading-[52.8px]">
+            Mon panier
           </h1>
-          <p className="text-[14px] text-encre-70">
-            {lineCount} article{lineCount > 1 ? "s" : ""} sélectionné
-            {lineCount > 1 ? "s" : ""}
+          <p className="text-[14px] font-normal leading-[21px] text-encre-70">
+            {lineCount} article{lineCount > 1 ? "s" : ""} · on vous les garde 7
+            jours
           </p>
         </div>
 
@@ -494,44 +494,55 @@ export function CartClient() {
               </span>
             </div>
 
-            <div className="hidden flex-col gap-[10px] pt-2 md:flex">
+            <div className="flex flex-col gap-[12px] pt-2">
               <button
                 type="button"
                 onClick={() => router.push("/paiement?method=as-pay")}
-                className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[12px] bg-blanc text-[15px] font-semibold text-encre"
+                className="inline-flex h-[44px] w-full items-center justify-center gap-[8px] rounded-[10px] border border-encre bg-blanc px-[20px] text-[14px] font-semibold leading-[14px] text-encre transition-colors hover:bg-surface"
               >
                 <WalletIcon size={16} />
                 <span>Payer avec AS Pay</span>
               </button>
-              <button
-                type="button"
-                onClick={() => router.push("/paiement")}
-                className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[12px] border border-blanc/40 text-[15px] font-semibold text-blanc"
-              >
-                <LockIcon size={15} />
-                <span>Passer au paiement</span>
-              </button>
+
+              <div className="flex items-center gap-[10px]">
+                <span className="h-px flex-1 bg-ligne/40" />
+                <span className="text-[12px] font-normal leading-[16.8px] text-blanc">
+                  Ou payer avec
+                </span>
+                <span className="h-px flex-1 bg-ligne/40" />
+              </div>
+
+              <div className="grid grid-cols-3 gap-[10px]">
+                <button
+                  type="button"
+                  onClick={() => router.push("/paiement?method=card")}
+                  className="inline-flex h-[45px] items-center justify-center rounded-[10px] bg-surface px-[8px] text-[13px] font-semibold leading-[21px] text-encre transition-colors hover:bg-blanc md:text-[14px]"
+                >
+                  FedaPay
+                </button>
+                <button
+                  type="button"
+                  onClick={() => router.push("/paiement?method=mtn")}
+                  className="inline-flex h-[45px] items-center justify-center rounded-[10px] bg-surface px-[8px] text-[13px] font-semibold leading-[21px] text-encre transition-colors hover:bg-blanc md:text-[14px]"
+                >
+                  KkiaPay
+                </button>
+                <button
+                  type="button"
+                  onClick={() => router.push("/paiement?method=moov")}
+                  className="inline-flex h-[45px] items-center justify-center whitespace-nowrap rounded-[10px] bg-surface px-[4px] text-[11px] font-semibold leading-[21px] text-encre transition-colors hover:bg-blanc sm:text-[13px] md:text-[14px]"
+                >
+                  Mobile Money
+                </button>
+              </div>
+
+              <div className="flex items-center gap-[8px] pt-1 text-[12px] font-normal leading-[16.8px] text-gris">
+                <LockIcon size={14} />
+                <span>Paiement 100 % sécurisé</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Barre d'action fixe Mobile (< 768px) */}
-      <div className="bg-figma-fade-bottom shadow-figma-bar-top fixed inset-x-0 bottom-0 z-40 flex h-[90px] items-center justify-between gap-[12px] border-t border-[#E9E9E9] px-[20px] pb-[22px] pt-[14px] backdrop-blur-md md:hidden">
-        <div className="flex flex-col">
-          <span className="text-[11px] text-encre-70">Total</span>
-          <span className="text-[16px] font-semibold text-encre">
-            {formatXof(finalTotal)}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={() => router.push("/paiement")}
-          className="inline-flex h-[44px] items-center justify-center gap-[8px] rounded-[10px] bg-encre px-[20px] text-[14px] font-semibold text-blanc"
-        >
-          <LockIcon size={15} />
-          <span>Commander</span>
-        </button>
       </div>
     </>
   );

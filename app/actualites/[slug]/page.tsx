@@ -9,6 +9,7 @@ import {
 } from "@/data/actualites";
 import { getArticleVisual } from "@/data/figma-assets";
 import { Header } from "@/components/Header";
+import { Product3DPreview } from "@/components/Product3DPreview";
 import { Footer } from "@/components/Footer";
 import {
   ArrowLeftIcon,
@@ -88,16 +89,13 @@ async function ArticleContent({
             className="object-cover"
           />
         ) : (
-          <div className="relative h-[220px] w-[220px] md:h-[340px] md:w-[340px] desktop:h-[440px] desktop:w-[440px]">
-            <Image
-              src={heroVisual.src}
-              alt={article.title}
-              fill
-              priority
-              sizes="440px"
-              className="object-contain"
-            />
-          </div>
+          <Product3DPreview
+            src={heroVisual.src}
+            alt={article.title}
+            priority
+            sizes="(max-width: 768px) 220px, 440px"
+            className="h-[220px] w-[220px] md:h-[340px] md:w-[340px] desktop:h-[440px] desktop:w-[440px]"
+          />
         )}
       </div>
 
@@ -201,15 +199,12 @@ async function ArticleContent({
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                     />
                   ) : (
-                    <div className="relative h-[160px] w-[160px] transition-transform duration-300 group-hover:scale-[1.04]">
-                      <Image
-                        src={vis.src}
-                        alt={item.title}
-                        fill
-                        sizes="160px"
-                        className="object-contain"
-                      />
-                    </div>
+                    <Product3DPreview
+                      src={vis.src}
+                      alt={item.title}
+                      sizes="215px"
+                      className="h-[180px] w-[180px] desktop:h-[215px] desktop:w-[215px]"
+                    />
                   )}
                 </div>
 

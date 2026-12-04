@@ -73,15 +73,39 @@ export function ActualitesClient() {
       {/* En-tête + Segments */}
       <section className="flex flex-col justify-between gap-[20px] desktop:flex-row desktop:items-end desktop:gap-[24px]">
         <div className="flex flex-col items-start gap-[14px]">
-          <span className="inline-flex h-[26px] items-center rounded-full bg-surface px-[14px] text-[12px] font-semibold leading-[14.4px] text-encre">
+          <span className="hidden h-[26px] items-center rounded-full bg-surface px-[14px] text-[12px] font-semibold leading-[14.4px] text-encre md:inline-flex">
             Actualités &amp; communauté
           </span>
-          <h1 className="max-w-[900px] text-[32px] font-light leading-[38px] text-encre md:text-[48px] md:leading-[52.8px] desktop:text-[64px] desktop:leading-[67.2px]">
+          <h1 className="max-w-[900px] text-[32px] font-light leading-[35.2px] text-encre md:text-[48px] md:leading-[52.8px] desktop:text-[64px] desktop:leading-[67.2px]">
             Ce qui se passe chez Asuka
           </h1>
         </div>
 
-        <div className="inline-flex w-full items-center gap-[4px] overflow-x-auto rounded-[12px] bg-surface p-[4px] sm:w-fit">
+        {/* Pilules rondes Mobile (M · Actualités 72:18116) */}
+        <div className="no-scrollbar flex items-center gap-[8px] overflow-x-auto md:hidden">
+          {(["Tout", "Événements", "Blog", "Lancements"] as const).map(
+            (tab) => {
+              const active = category === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setCategory(tab)}
+                  className={`shrink-0 whitespace-nowrap rounded-full px-[14px] py-[8px] text-[14px] font-semibold leading-[21px] transition-colors ${
+                    active
+                      ? "bg-encre text-blanc"
+                      : "border border-ligne bg-blanc text-encre hover:border-encre"
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            }
+          )}
+        </div>
+
+        {/* Segments Desktop & Tablette (72:16306) */}
+        <div className="hidden w-fit items-center gap-[4px] rounded-[12px] bg-surface p-[4px] md:inline-flex">
           {(["Tout", "Événements", "Blog", "Lancements"] as const).map(
             (tab) => {
               const active = category === tab;
@@ -106,13 +130,13 @@ export function ActualitesClient() {
 
       {/* À la une (visible quand filtre Tout) */}
       {category === "Tout" && (
-        <section className="grid grid-cols-1 items-start gap-[32px] desktop:grid-cols-[minmax(0,1fr)_444px]">
+        <section className="grid grid-cols-1 items-start gap-[28px] md:gap-[32px] desktop:grid-cols-[minmax(0,1fr)_444px]">
           {/* Article à la une — Photo / 17 Figma plein cadre */}
           <Link
             href={`/actualites/${featuredArticle.slug}`}
-            className="group flex flex-col gap-[16px]"
+            className="group flex flex-col gap-[12px] md:gap-[16px]"
           >
-            <div className="shadow-figma-card relative h-[280px] w-full overflow-hidden rounded-[24px] md:h-[380px] desktop:h-[480px] desktop:rounded-[32px]">
+            <div className="shadow-figma-card relative h-[260px] w-full overflow-hidden rounded-[20px] md:h-[380px] md:rounded-[24px] desktop:h-[480px] desktop:rounded-[32px]">
               <Image
                 src={featuredVisual.src}
                 alt={featuredArticle.title}
@@ -125,27 +149,30 @@ export function ActualitesClient() {
 
             <div className="flex flex-wrap items-center gap-[10px]">
               <span className="inline-flex h-[24px] items-center rounded-full bg-[#E6EDFC] px-[12px] text-[12px] font-semibold leading-[14.4px] text-[#3D6FE0]">
-                {featuredArticle.badge}
+                <span className="md:hidden">
+                  {featuredArticle.badge} · 25 oct.
+                </span>
+                <span className="hidden md:inline">{featuredArticle.badge}</span>
               </span>
-              <span className="text-[14px] font-normal leading-[21px] text-encre-70">
+              <span className="hidden text-[14px] font-normal leading-[21px] text-encre-70 md:inline">
                 {featuredArticle.date}
               </span>
             </div>
 
-            <h2 className="text-[24px] font-light leading-[30px] text-encre transition-opacity group-hover:opacity-75 desktop:text-[32px] desktop:leading-[35.2px]">
+            <h2 className="text-[24px] font-normal leading-[31.2px] text-encre transition-opacity group-hover:opacity-75 md:font-light desktop:text-[32px] desktop:leading-[35.2px]">
               {featuredArticle.title}
             </h2>
-            <p className="text-[16px] font-light leading-[24px] text-encre-70 desktop:text-[20px] desktop:leading-[30px]">
+            <p className="hidden text-[16px] font-light leading-[24px] text-encre-70 md:block desktop:text-[20px] desktop:leading-[30px]">
               {featuredArticle.excerpt}
             </p>
-            <span className="inline-flex items-center gap-[8px] text-[14px] font-semibold leading-[21px] text-encre">
+            <span className="hidden items-center gap-[8px] text-[14px] font-semibold leading-[21px] text-encre md:inline-flex">
               <span>Lire l&apos;article</span>
               <ArrowUpRightIcon size={16} />
             </span>
           </Link>
 
-          {/* 3 Autres titres à droite — Photos Figma 6, 0, 15 */}
-          <div className="flex flex-col gap-[20px]">
+          {/* 3 Autres titres à droite Tablette & Desktop — Photos Figma 6, 0, 15 */}
+          <div className="hidden flex-col gap-[20px] md:flex">
             {sidebarArticles.map((item, idx) => {
               const vis = getArticleVisual(item, idx);
               return (
@@ -185,8 +212,53 @@ export function ActualitesClient() {
         </section>
       )}
 
-      {/* Derniers articles (grille 3 colonnes) */}
-      <section className="flex flex-col gap-[28px] desktop:gap-[40px]">
+      {/* Liste compacte Mobile (< 768px) conforme M · Actualités (72:18130..18149) */}
+      <section className="flex flex-col gap-[24px] md:hidden">
+        {(category === "Tout"
+          ? [...sidebarArticles, ...gridBase].slice(0, 4)
+          : filteredGrid
+        ).map((item, idx) => {
+          const vis = getArticleVisual(item, idx);
+          const compactDate = item.dateShort.replace(/\s+\d{4}$/, "");
+          return (
+            <Link
+              key={`m-${item.slug}`}
+              href={`/actualites/${item.slug}`}
+              className="group flex items-start gap-[14px]"
+            >
+              <div className="relative flex h-[90px] w-[110px] shrink-0 items-center justify-center overflow-hidden rounded-[14px] bg-surface">
+                {vis.isPhoto ? (
+                  <Image
+                    src={vis.src}
+                    alt={item.title}
+                    fill
+                    sizes="110px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <Product3DPreview
+                    src={vis.src}
+                    alt={item.title}
+                    sizes="90px"
+                    className="h-[80px] w-[80px]"
+                  />
+                )}
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col gap-[6px]">
+                <span className="text-[12px] font-normal leading-[16.8px] text-encre-70">
+                  {item.badge} · {compactDate}
+                </span>
+                <h3 className="text-[14px] font-semibold leading-[21px] text-encre transition-opacity group-hover:opacity-75">
+                  {item.title}
+                </h3>
+              </div>
+            </Link>
+          );
+        })}
+      </section>
+
+      {/* Derniers articles (grille 3 colonnes Tablette & Desktop) */}
+      <section className="hidden flex-col gap-[28px] md:flex desktop:gap-[40px]">
         <h2 className="text-[32px] font-light leading-[38px] text-encre desktop:text-[48px] desktop:leading-[52.8px]">
           {category === "Tout" ? "Derniers articles" : category}
         </h2>
@@ -243,8 +315,8 @@ export function ActualitesClient() {
         </div>
       </section>
 
-      {/* Agenda (bg:#FFFFFF, r:32px, pad:32/40) */}
-      <section className="shadow-figma-card flex flex-col gap-[20px] rounded-[24px] bg-blanc p-[24px] desktop:rounded-[32px] desktop:px-[40px] desktop:py-[32px]">
+      {/* Agenda Tablette & Desktop (bg:#FFFFFF, r:32px, pad:32/40) */}
+      <section className="shadow-figma-card hidden flex-col gap-[20px] rounded-[24px] bg-blanc p-[24px] md:flex desktop:rounded-[32px] desktop:px-[40px] desktop:py-[32px]">
         <h2 className="text-[28px] font-light leading-[34px] text-encre desktop:text-[32px] desktop:leading-[38.4px]">
           Agenda
         </h2>
@@ -293,25 +365,25 @@ export function ActualitesClient() {
         </div>
       </section>
 
-      {/* Newsletter (Figma 72:16432) — Dégradé Ciel + texte sombre + barre blanche unifiée */}
-      <section className="relative flex flex-col items-start justify-between gap-[24px] overflow-hidden rounded-[24px] p-[24px] text-encre md:p-[40px] desktop:flex-row desktop:items-center desktop:gap-[32px] desktop:rounded-[32px] desktop:p-[48px]">
+      {/* Newsletter Desktop & Tablette (Figma 72:16432) — Dégradé Aurore + texte sombre + barre blanche unifiée */}
+      <section className="relative hidden flex-col items-start justify-between gap-[24px] overflow-hidden rounded-[24px] p-[24px] text-encre md:flex md:p-[40px] desktop:flex-row desktop:items-center desktop:gap-[32px] desktop:rounded-[32px] desktop:p-[48px]">
         <Image
-          src={FIGMA_GRADIENTS.ciel}
+          src={FIGMA_GRADIENTS.aurore}
           alt=""
           fill
           sizes="(max-width: 1512px) 100vw, 1316px"
           className="pointer-events-none object-cover"
         />
-        <div className="relative z-10 flex max-w-[708px] flex-col gap-[8px]">
-          <h2 className="text-[28px] font-light leading-[33px] text-encre desktop:text-[32px] desktop:leading-[35.2px]">
+        <div className="relative z-10 flex min-w-0 flex-1 flex-col gap-[8px]">
+          <h2 className="text-[26px] font-light leading-[33px] text-encre desktop:text-[28px] xl:whitespace-nowrap xl:text-[32px] xl:leading-[35.2px]">
             Recevez l&apos;essentiel, une fois par mois
           </h2>
-          <p className="text-[16px] font-light leading-[24px] text-encre-80 desktop:text-[20px] desktop:leading-[30px]">
+          <p className="text-[16px] font-light leading-[24px] text-encre-80 desktop:text-[18px] xl:text-[20px] xl:leading-[30px]">
             Nouveautés, conseils et invitations. Pas de spam, promis.
           </p>
         </div>
 
-        <div className="relative z-10 flex w-full max-w-[480px] flex-col gap-[8px]">
+        <div className="relative z-10 flex w-full shrink-0 flex-col gap-[8px] desktop:w-[390px] xl:w-[480px]">
           <form
             onSubmit={handleNewsletter}
             className="flex h-[60px] w-full items-center gap-[8px] rounded-[16px] bg-blanc p-[6px] pl-[20px]"

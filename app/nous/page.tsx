@@ -105,7 +105,7 @@ export default function NousPage() {
             <h1 className="text-[32px] font-light leading-[35.2px] text-blanc md:text-[48px] md:leading-[52.8px] desktop:text-[64px] desktop:leading-[67.2px]">
               Fabriquer la tech qui nous ressemble
             </h1>
-            <p className="max-w-[620px] text-[15px] font-light leading-[24px] text-blanc/90 desktop:text-[20px] desktop:leading-[30px]">
+            <p className="max-w-[620px] text-[15px] font-light leading-[24px] text-blanc/85 desktop:text-[20px] desktop:leading-[30px]">
               Asuka Spirit est la marque d&apos;AS World Tech. Nous concevons
               des appareils fiables, accessibles et pensés pour les réalités
               africaines.
@@ -161,7 +161,7 @@ export default function NousPage() {
               <span className="text-[32px] font-light leading-[35.2px] text-blanc desktop:text-[48px] desktop:leading-[52.8px]">
                 {stat.value}
               </span>
-              <span className="text-[12px] font-normal leading-[16.8px] text-blanc/85 desktop:text-[14px] desktop:leading-[21px]">
+              <span className="text-[12px] font-normal leading-[16.8px] text-blanc desktop:text-[14px] desktop:leading-[21px]">
                 {stat.label}
               </span>
             </div>
@@ -187,7 +187,7 @@ export default function NousPage() {
             <h2 className="text-[32px] font-light leading-[38px] text-encre desktop:text-[48px] desktop:leading-[52.8px]">
               Innover là où ça compte vraiment
             </h2>
-            <p className="text-[16px] font-light leading-[26px] text-encre-80 desktop:text-[20px] desktop:leading-[30px]">
+            <p className="text-[16px] font-light leading-[26px] text-encre-70 desktop:text-[20px] desktop:leading-[30px]">
               Autonomie pensée pour les coupures, écrans lisibles en plein
               soleil, protections contre les surtensions : chaque détail de nos
               produits part d&apos;un usage réel, observé sur le terrain.
@@ -210,7 +210,7 @@ export default function NousPage() {
             {values.map((val) => (
               <article
                 key={val.title}
-                className="relative flex flex-col items-start gap-[10px] overflow-hidden rounded-[18px] p-[18px] desktop:gap-[14px] desktop:rounded-[24px] desktop:p-[28px]"
+                className="relative flex flex-col items-start gap-[10px] overflow-hidden rounded-[18px] p-[18px] desktop:min-h-[205px] desktop:gap-[14px] desktop:rounded-[24px] desktop:p-[28px]"
               >
                 <Image
                   src={val.bgImage}
@@ -286,7 +286,7 @@ export default function NousPage() {
         </section>
 
         {/* Bannière CTA Desktop & Tablette (Figma 72:16146) — Dégradé Flamme centré sans voile */}
-        <section className="relative hidden flex-col items-center justify-center gap-[18px] overflow-hidden rounded-[32px] px-[48px] py-[64px] text-center text-blanc md:flex">
+        <section className="relative hidden flex-col items-center justify-center gap-[18px] overflow-hidden rounded-[32px] px-[48px] py-[64px] text-center text-blanc md:flex desktop:min-h-[348px]">
           <Image
             src={FIGMA_GRADIENTS.flamme}
             alt=""

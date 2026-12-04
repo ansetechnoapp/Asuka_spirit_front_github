@@ -126,7 +126,7 @@ export function ContactClient() {
             href={card.href}
             target={card.external ? "_blank" : undefined}
             rel={card.external ? "noopener noreferrer" : undefined}
-            className="group relative flex flex-col items-start gap-[12px] overflow-hidden rounded-[24px] p-[28px] transition-transform duration-200 hover:-translate-y-0.5"
+            className="group relative flex flex-col items-start gap-[12px] overflow-hidden rounded-[24px] p-[28px] transition-transform duration-200 hover:-translate-y-0.5 desktop:min-h-[208px]"
           >
             <Image
               src={card.bgImage}
@@ -144,7 +144,7 @@ export function ContactClient() {
             <p className="relative z-10 text-[14px] font-normal leading-[21px] text-encre-80">
               {card.desc}
             </p>
-            <span className="relative z-10 mt-1 inline-flex items-center gap-[8px] text-[14px] font-semibold leading-[21px] text-encre">
+            <span className="relative z-10 inline-flex items-center gap-[8px] text-[14px] font-semibold leading-[21px] text-encre">
               <span>{card.linkLabel}</span>
               <ArrowUpRightIcon size={16} />
             </span>
@@ -277,17 +277,17 @@ export function ContactClient() {
               Asuka Store Cotonou
             </h2>
 
-            <div className="flex items-start gap-[10px] text-[14px] leading-[21px] text-blanc/90">
+            <div className="flex items-start gap-[10px] text-[14px] leading-[21px] text-blanc">
               <GeoPinIcon size={16} className="mt-0.5 shrink-0" />
               <span>Boulevard de la Marina, Haie Vive, Cotonou</span>
             </div>
 
-            <div className="flex items-start gap-[10px] text-[14px] leading-[21px] text-blanc/90">
+            <div className="flex items-start gap-[10px] text-[14px] leading-[21px] text-blanc">
               <ClockHistoryIcon size={16} className="mt-0.5 shrink-0" />
               <span>Lun. au sam. 9 h à 20 h · dim. 10 h à 16 h</span>
             </div>
 
-            <div className="flex items-start gap-[10px] text-[14px] leading-[21px] text-blanc/90">
+            <div className="flex items-start gap-[10px] text-[14px] leading-[21px] text-blanc">
               <PhoneIcon size={16} className="mt-0.5 shrink-0" />
               <span>+229 21 30 00 00</span>
             </div>
