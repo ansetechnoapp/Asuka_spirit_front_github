@@ -148,7 +148,7 @@ export function CarrieresClient() {
           <h1 className="text-[32px] font-light leading-[35.2px] text-blanc md:text-[48px] md:leading-[52.8px] desktop:text-[64px] desktop:leading-[67.2px]">
             Construisez la tech africaine avec nous
           </h1>
-          <p className="max-w-[620px] text-[15px] font-light leading-[24px] text-blanc/90 desktop:text-[20px] desktop:leading-[30px]">
+          <p className="max-w-[620px] text-[15px] font-light leading-[24px] text-blanc/85 desktop:text-[20px] desktop:leading-[30px]">
             Ingénieurs, techniciens, vendeurs, designers : nous cherchons des
             personnes curieuses, exigeantes et bienveillantes.
           </p>
@@ -257,13 +257,16 @@ export function CarrieresClient() {
                 <h3 className="text-[18px] font-semibold leading-[24px] text-encre">
                   {offer.title}
                 </h3>
-                <div className="flex flex-wrap items-center gap-[8px] text-[13px] text-encre-70">
-                  <span className="rounded-full bg-fond px-[10px] py-[3px] font-semibold text-encre">
+                <div className="flex flex-wrap items-center gap-[8px] text-[12px] font-semibold leading-[14.4px] text-encre-70">
+                  <span className="inline-flex h-[24px] items-center rounded-full bg-surface px-[12px]">
                     {offer.department}
                   </span>
-                  <span>{offer.contract}</span>
-                  <span>·</span>
-                  <span>{offer.location}</span>
+                  <span className="inline-flex h-[24px] items-center rounded-full bg-surface px-[12px]">
+                    {offer.contract}
+                  </span>
+                  <span className="inline-flex h-[24px] items-center rounded-full bg-surface px-[12px]">
+                    {offer.location}
+                  </span>
                 </div>
               </div>
 
@@ -290,7 +293,7 @@ export function CarrieresClient() {
           alt=""
           fill
           sizes="(max-width: 1512px) 100vw, 1316px"
-          className="pointer-events-none object-cover object-[20%_68%] brightness-[1.48] contrast-[0.84] saturate-[0.78]"
+          className="pointer-events-none object-cover"
         />
 
         <div className="relative z-10 flex flex-col justify-center gap-[12px]">
@@ -364,10 +367,17 @@ export function CarrieresClient() {
             <span className="text-[13px] font-semibold text-encre">
               CV (PDF, max 5 Mo)
             </span>
-            <label className="flex cursor-pointer items-center gap-[10px] rounded-[10px] border border-dashed border-ligne bg-fond px-[14px] py-[12px] text-[13px] text-encre-70 transition-colors hover:border-encre">
-              <UploadIcon size={16} className="shrink-0 text-encre" />
-              <span className="truncate">
-                {cvName || "Importer mon CV au format PDF"}
+            <label className="flex cursor-pointer items-center gap-[12px] rounded-[12px] border border-dashed border-ligne bg-blanc p-[16px] transition-colors hover:border-encre">
+              <span className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[12px] bg-fond text-encre">
+                <UploadIcon size={16} />
+              </span>
+              <span className="flex min-w-0 flex-col gap-[2px]">
+                <span className="truncate text-[14px] font-semibold leading-[20px] text-encre">
+                  {cvName || "Importer mon CV au format PDF"}
+                </span>
+                <span className="text-[12px] font-normal leading-[16.8px] text-encre-70">
+                  PDF uniquement, 5 Mo maximum
+                </span>
               </span>
               <input
                 type="file"

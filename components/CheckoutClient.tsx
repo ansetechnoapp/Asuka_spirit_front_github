@@ -678,7 +678,7 @@ function CheckoutClientInner() {
                         <span className="truncate text-[14px] font-semibold leading-[21px] text-blanc">
                           {item.name}
                         </span>
-                        <span className="text-[12px] font-normal leading-[16.8px] text-blanc/75">
+                        <span className="text-[12px] font-normal leading-[16.8px] text-blanc/70">
                           × {item.quantity}
                         </span>
                       </div>
@@ -729,7 +729,7 @@ function CheckoutClientInner() {
                 <span>Payer {formatXof(finalTotal)}</span>
               </button>
 
-              <div className="flex items-start gap-[8px] text-[12px] leading-[16.8px] text-gris">
+              <div className="flex items-start gap-[8px] text-[12px] leading-[16.8px] text-blanc/60">
                 <ShieldCheckIcon size={14} className="mt-0.5 shrink-0" />
                 <span>
                   Paiement chiffré · Remboursé sous 14 jours si vous changez

@@ -44,7 +44,7 @@ export function ConfirmationClient() {
 
       <section className="relative flex flex-col items-center gap-[18px] overflow-hidden rounded-[24px] px-[24px] py-[36px] text-center desktop:rounded-[32px] desktop:p-[48px]">
         <Image
-          src={FIGMA_GRADIENTS.ciel}
+          src={FIGMA_GRADIENTS.aurore}
           alt=""
           fill
           priority
@@ -132,7 +132,7 @@ export function ConfirmationClient() {
             <h2 className="text-[16px] font-semibold leading-[24px] text-blanc">
               Tout se passe maintenant dans votre espace client
             </h2>
-            <p className="text-[14px] font-normal leading-[21px] text-blanc/80">
+            <p className="text-[14px] font-normal leading-[21px] text-blanc/70">
               Factures, garanties, localisation de vos appareils : on a tout
               rangé pour vous.
             </p>

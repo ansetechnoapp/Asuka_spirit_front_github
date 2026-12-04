@@ -448,7 +448,7 @@ export function EcReclamationsClient() {
             <h2 className="relative z-10 text-[20px] font-semibold leading-[26px] text-blanc">
               Votre appareil a besoin d&apos;une réparation ?
             </h2>
-            <p className="relative z-10 text-[14px] font-normal leading-[21px] text-blanc/95">
+            <p className="relative z-10 text-[14px] font-normal leading-[21px] text-blanc">
               Docteur Asuka répare toutes les marques, avec diagnostic gratuit
               et suivi en temps réel.
             </p>

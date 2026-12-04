@@ -162,7 +162,7 @@ export function EcSupportClient() {
         <h1 className="max-w-[900px] text-[32px] font-light leading-[38px] text-blanc desktop:text-[48px] desktop:leading-[52.8px]">
           Comment pouvons-nous vous aider, Kofi ?
         </h1>
-        <p className="max-w-[700px] text-[16px] font-light leading-[24px] text-blanc/90 desktop:text-[20px] desktop:leading-[30px]">
+        <p className="max-w-[700px] text-[16px] font-light leading-[24px] text-blanc/75 desktop:text-[20px] desktop:leading-[30px]">
           Une vraie équipe à Cotonou, disponible 7 j/7 de 8 h à 20 h.
         </p>
 
@@ -457,7 +457,7 @@ export function EcSupportClient() {
                 <span className="text-[14px] font-semibold leading-[21px] text-blanc">
                   WhatsApp
                 </span>
-                <span className="truncate text-[12px] font-normal leading-[16.8px] text-blanc/85">
+                <span className="truncate text-[12px] font-normal leading-[16.8px] text-blanc/70">
                   +229 01 90 00 00 00 · réponse en 5 min
                 </span>
               </div>
@@ -474,7 +474,7 @@ export function EcSupportClient() {
                 <span className="text-[14px] font-semibold leading-[21px] text-blanc">
                   Téléphone
                 </span>
-                <span className="truncate text-[12px] font-normal leading-[16.8px] text-blanc/85">
+                <span className="truncate text-[12px] font-normal leading-[16.8px] text-blanc/70">
                   +229 21 30 00 00 · 8 h à 20 h
                 </span>
               </div>
@@ -491,7 +491,7 @@ export function EcSupportClient() {
                 <span className="text-[14px] font-semibold leading-[21px] text-blanc">
                   E-mail
                 </span>
-                <span className="truncate text-[12px] font-normal leading-[16.8px] text-blanc/85">
+                <span className="truncate text-[12px] font-normal leading-[16.8px] text-blanc/70">
                   support@asukaspirit.com
                 </span>
               </div>

@@ -151,7 +151,7 @@ export function EcPaiementsClient() {
           <span className="text-[22px] font-normal leading-[31.2px] xl:text-[24px]">
             +229 01 97 •• •• 12
           </span>
-          <span className="text-[14px] font-normal leading-[21px] text-blanc/90">
+          <span className="text-[14px] font-normal leading-[21px] text-blanc/70">
             Kofi Mensah
           </span>
         </div>
@@ -181,7 +181,7 @@ export function EcPaiementsClient() {
           <span className="relative z-10 text-[22px] font-normal leading-[31.2px] xl:text-[24px]">
             +229 01 66 •• •• 03
           </span>
-          <span className="relative z-10 text-[14px] font-normal leading-[21px] text-blanc/95">
+          <span className="relative z-10 text-[14px] font-normal leading-[21px] text-blanc/75">
             Kofi Mensah
           </span>
         </div>
@@ -211,7 +211,7 @@ export function EcPaiementsClient() {
           <span className="relative z-10 text-[22px] font-normal leading-[31.2px] xl:text-[24px]">
             •••• •••• •••• 4821
           </span>
-          <span className="relative z-10 text-[14px] font-normal leading-[21px] text-encre/85">
+          <span className="relative z-10 text-[14px] font-normal leading-[21px] text-encre/75">
             Expire 08/28
           </span>
         </div>

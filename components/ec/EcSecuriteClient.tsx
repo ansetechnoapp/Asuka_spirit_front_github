@@ -138,7 +138,7 @@ export function EcSecuriteClient() {
       {/* Bandeau Score de sécurité (bg:#222222, r:20px, p:28px) */}
       <section className="flex flex-col items-start justify-between gap-[24px] rounded-[20px] bg-encre p-[24px] text-blanc desktop:flex-row desktop:items-center desktop:gap-[32px] desktop:p-[28px]">
         <div className="flex shrink-0 flex-col gap-[6px]">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-blanc/80">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-blanc/70">
             Niveau de protection
           </span>
           <span className="text-[44px] font-light leading-[52.8px] text-blanc desktop:text-[48px]">
@@ -158,7 +158,7 @@ export function EcSecuriteClient() {
               style={{ width: `${securityScore}%` }}
             />
           </div>
-          <p className="text-[14px] font-normal leading-[21px] text-blanc/90">
+          <p className="text-[14px] font-normal leading-[21px] text-blanc">
             Activez la double authentification : même si quelqu’un découvre
             votre mot de passe, il ne pourra pas entrer.
           </p>

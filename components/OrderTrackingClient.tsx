@@ -188,7 +188,7 @@ export function OrderTrackingClient() {
                 <h2 className="text-[16px] font-semibold leading-[24px] text-blanc">
                   Rodrigue, votre livreur
                 </h2>
-                <p className="text-[12px] font-normal leading-[16.8px] text-blanc/80">
+                <p className="text-[12px] font-normal leading-[16.8px] text-blanc/70">
                   4,9/5 · 1.200 livraisons
                 </p>
               </div>

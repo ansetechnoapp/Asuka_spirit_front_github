@@ -87,7 +87,7 @@ export default function ProgrammesPage() {
             <h1 className="text-[32px] font-light leading-[35.2px] text-blanc md:text-[48px] md:leading-[52.8px] desktop:text-[64px] desktop:leading-[67.2px]">
               Rapprocher la technologie de chaque communauté
             </h1>
-            <p className="max-w-[620px] text-[15px] font-light leading-[24px] text-blanc/90 desktop:text-[20px] desktop:leading-[30px]">
+            <p className="max-w-[620px] text-[15px] font-light leading-[24px] text-blanc/85 desktop:text-[20px] desktop:leading-[30px]">
               Nos programmes équipent les écoles, forment les jeunes et ouvrent
               des centres numériques là où on en a le plus besoin.
             </p>
@@ -150,7 +150,7 @@ export default function ProgrammesPage() {
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <span className="inline-flex h-[24px] w-fit items-center rounded-full bg-surface px-[12px] text-[12px] font-semibold leading-[14.4px] text-encre">
+                <span className="inline-flex h-[24px] w-fit items-center rounded-full bg-[#E6EDFC] px-[12px] text-[12px] font-semibold leading-[14.4px] text-[#3D6FE0]">
                   {prog.badge}
                 </span>
                 <h3 className="text-[22px] font-semibold leading-[28px] text-encre">
@@ -174,7 +174,7 @@ export default function ProgrammesPage() {
         {/* Comment ça marche (bg:#222222, r:32px, p:48px) */}
         <section className="flex flex-col gap-[32px] rounded-[24px] bg-encre p-[28px] text-blanc desktop:rounded-[32px] desktop:p-[48px]">
           <div className="flex flex-col items-start gap-[12px]">
-            <span className="inline-flex h-[26px] items-center rounded-full bg-blanc/15 px-[14px] text-[12px] font-semibold leading-[14.4px] text-blanc">
+            <span className="inline-flex h-[26px] items-center rounded-full bg-blanc/[0.18] px-[14px] text-[12px] font-semibold leading-[14.4px] text-blanc">
               Centres numériques
             </span>
             <h2 className="text-[28px] font-light leading-[34px] text-blanc desktop:text-[44px] desktop:leading-[50px]">
@@ -186,15 +186,15 @@ export default function ProgrammesPage() {
             {STEPS.map((step) => (
               <div
                 key={step.num}
-                className="flex flex-col gap-[10px] rounded-[20px] bg-blanc/[0.06] p-[22px]"
+                className="flex flex-col gap-[10px] rounded-[20px] bg-blanc/[0.12] p-[22px]"
               >
-                <span className="text-[28px] font-light text-blanc/60">
+                <span className="text-[28px] font-light text-blanc/50">
                   {step.num}
                 </span>
                 <h3 className="text-[18px] font-semibold leading-[24px] text-blanc">
                   {step.title}
                 </h3>
-                <p className="text-[14px] font-normal leading-[21px] text-blanc/80">
+                <p className="text-[14px] font-normal leading-[21px] text-blanc/70">
                   {step.desc}
                 </p>
               </div>
@@ -227,7 +227,7 @@ export default function ProgrammesPage() {
         </section>
 
         {/* Bannière CTA Desktop & Tablette (Figma 72:15909) — Dégradé Flamme centré sans voile */}
-        <section className="relative hidden flex-col items-center justify-center gap-[18px] overflow-hidden rounded-[32px] px-[48px] py-[64px] text-center text-blanc md:flex">
+        <section className="relative hidden flex-col items-center justify-center gap-[18px] overflow-hidden rounded-[32px] px-[48px] py-[64px] text-center text-blanc md:flex desktop:min-h-[378px]">
           <Image
             src={FIGMA_GRADIENTS.flamme}
             alt=""

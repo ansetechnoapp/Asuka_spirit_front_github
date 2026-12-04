@@ -171,7 +171,7 @@ export const FIGMA_GRADIENTS = {
   aurore: "/assets/figma/img-mega-menu-montres-subtract-571fe83f.png",
   flamme: "/assets/figma/img-degrades-signature-flamme-e6b30d02.png",
   lilasOrange: "/assets/figma/img-degrades-signature-lilas-orange-09fc5da6.png",
-  peche: "/assets/figma/img-mega-menu-montres-subtract-25cc37ef.png",
+  peche: "/assets/figma/img-degrades-signature-peche-5991ff8b.png",
   ciel: "/assets/figma/img-degrades-signature-ciel-aae1ded1.png",
   menthe: "/assets/figma/img-mega-menu-montres-subtract-4243d177.png",
   rosee: "/assets/figma/img-mega-menu-ordinateurs-subtract-c84900ec.png",

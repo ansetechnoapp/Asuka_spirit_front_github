@@ -399,7 +399,7 @@ export function EcAccueilClient() {
                 <span className="truncate text-[20px] font-semibold leading-[26px] text-blanc">
                   Kofi Mensah
                 </span>
-                <span className="truncate text-[14px] font-normal leading-[21px] text-blanc/80">
+                <span className="truncate text-[14px] font-normal leading-[21px] text-blanc">
                   kofi.mensah@gmail.com
                 </span>
               </div>

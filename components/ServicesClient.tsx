@@ -51,7 +51,7 @@ export function ServicesClient() {
           <h1 className="text-[32px] font-light leading-[35.2px] text-blanc md:text-[48px] md:leading-[52.8px] desktop:text-[64px] desktop:leading-[67.2px]">
             La tech, sans les tracas
           </h1>
-          <p className="max-w-[620px] text-[15px] font-light leading-[24px] text-blanc/90 desktop:text-[20px] desktop:leading-[30px]">
+          <p className="max-w-[620px] text-[15px] font-light leading-[24px] text-blanc/85 desktop:text-[20px] desktop:leading-[30px]">
             Payer en plusieurs fois, protéger vos appareils, les faire réparer
             vite et bien : on s&apos;occupe de tout ce qui vient après
             l&apos;achat.
@@ -281,13 +281,13 @@ export function ServicesClient() {
         </div>
       </section>
 
-      {/* Simulateur AS Pay en 10 secondes (Figma 72:15639) — Fond Dégradé Ciel */}
+      {/* Simulateur AS Pay en 10 secondes (Figma 72:15639) — Fond Dégradé Aurore */}
       <section
         id="simulateur-as-pay"
         className="relative flex scroll-mt-[96px] flex-col gap-[24px] overflow-hidden rounded-[24px] p-[24px] md:p-[40px] desktop:rounded-[32px] desktop:p-[48px]"
       >
         <Image
-          src={FIGMA_GRADIENTS.ciel}
+          src={FIGMA_GRADIENTS.aurore}
           alt=""
           fill
           sizes="(max-width: 1512px) 100vw, 1316px"
@@ -350,13 +350,13 @@ export function ServicesClient() {
           {/* Panneau droit sombre (#222222) */}
           <div className="flex flex-col justify-between gap-[16px] rounded-[24px] bg-encre p-[24px] text-blanc desktop:p-[28px]">
             <div className="flex flex-col gap-[10px]">
-              <span className="text-[11px] font-semibold uppercase tracking-normal text-blanc">
+              <span className="text-[11px] font-semibold uppercase tracking-normal text-blanc/70">
                 Vous payez
               </span>
               <span className="text-[28px] font-light leading-[33px] text-blanc desktop:text-[32px] desktop:leading-[35.2px]">
                 {formatXof(monthly)} / mois
               </span>
-              <p className="text-[14px] font-normal leading-[21px] text-blanc">
+              <p className="text-[14px] font-normal leading-[21px] text-blanc/75">
                 pendant {months} mois, apport de 0 XOF. Coût total du crédit
                 affiché avant signature.
               </p>
@@ -374,7 +374,7 @@ export function ServicesClient() {
       </section>
 
       {/* Bannière CTA Desktop & Tablette (Figma 72:15664) — Dégradé Flamme centré sans voile */}
-      <section className="relative hidden flex-col items-center justify-center gap-[18px] overflow-hidden rounded-[32px] px-[48px] py-[64px] text-center text-blanc md:flex">
+      <section className="relative hidden flex-col items-center justify-center gap-[18px] overflow-hidden rounded-[32px] px-[48px] py-[64px] text-center text-blanc md:flex desktop:min-h-[325px]">
         <Image
           src={FIGMA_GRADIENTS.flamme}
           alt=""
