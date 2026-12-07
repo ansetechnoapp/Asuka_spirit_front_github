@@ -1,0 +1,43 @@
+@keyframes gradientTwo {
+  0%,
+  20%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  28%,
+  52% {
+    opacity: 1;
+  }
+}
+
+@keyframes gradientThree {
+  0%,
+  52%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  60%,
+  84% {
+    opacity: 1;
+  }
+}
+
+.cta-bg-animated {
+  opacity: 0;
+}
+
+.cta-bg-two {
+  animation: gradientTwo 16s ease-in-out infinite;
+}
+
+.cta-bg-three {
+  animation: gradientThree 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-bg-animated {
+    animation: none;
+  }
+}

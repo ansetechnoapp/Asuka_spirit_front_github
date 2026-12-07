@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA,
+    U+02BD-02C5,
+    U+02C7-02CC,
+    U+02CE-02D7,
+    U+02DD-02FF,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+1D00-1DBF,
+    U+1E00-1E9F,
+    U+1EF2-1EFF,
+    U+2020,
+    U+20A0-20AB,
+    U+20AD-20C0,
+    U+2113,
+    U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF,
+    U+0131,
+    U+0152-0153,
+    U+02BB-02BC,
+    U+02C6,
+    U+02DA,
+    U+02DC,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+2000-206F,
+    U+20AC,
+    U+2122,
+    U+2191,
+    U+2193,
+    U+2212,
+    U+2215,
+    U+FEFF,
+    U+FFFD;
+}
+
+:root {
+  --asuka-color-encre: #222222;
+  --asuka-color-encre-70: rgb(34 34 34 / 70%);
+  --asuka-color-bouton-survol: #4a4a4a;
+  --asuka-color-gris: #9b9b9b;
+  --asuka-color-ligne: #d9d9d9;
+  --asuka-color-surface: #e9e9e9;
+  --asuka-color-fond: #f8f8f8;
+  --asuka-color-blanc: #ffffff;
+  --asuka-color-succes: #1e9e5a;
+  --asuka-color-attention: #e89a12;
+  --asuka-color-alerte: #f73030;
+  --asuka-color-info: #3d6fe0;
+  --asuka-color-succes-fond: #e3f5ea;
+  --asuka-color-attention-fond: #fcf1dc;
+  --asuka-color-alerte-fond: #fde8e8;
+  --asuka-color-info-fond: #e6edfc;
+
+  --asuka-font-primary: "Montserrat", Arial, Helvetica, sans-serif;
+  --asuka-font-weight-light: 300;
+  --asuka-font-weight-regular: 400;
+  --asuka-font-weight-semibold: 600;
+  --asuka-font-weight-bold: 700;
+
+  --asuka-text-display-xl: 96px;
+  --asuka-text-display-l: 64px;
+  --asuka-text-display-m: 48px;
+  --asuka-text-title-h1: 32px;
+  --asuka-text-title-h2: 24px;
+  --asuka-text-title-h3: 20px;
+  --asuka-text-body-large: 20px;
+  --asuka-text-body-base: 16px;
+  --asuka-text-body-base-strong: 16px;
+  --asuka-text-body-small: 14px;
+  --asuka-text-body-small-strong: 14px;
+  --asuka-text-caption: 12px;
+  --asuka-text-label-button: 16px;
+  --asuka-text-label-button-small: 14px;
+  --asuka-text-label-overline: 11px;
+  --asuka-text-label-badge: 12px;
+  --asuka-text-metric-kpi: 40px;
+  --asuka-text-metric-price: 48px;
+
+  --asuka-space-4: 4px;
+  --asuka-space-8: 8px;
+  --asuka-space-12: 12px;
+  --asuka-space-16: 16px;
+  --asuka-space-20: 20px;
+  --asuka-space-24: 24px;
+  --asuka-space-32: 32px;
+  --asuka-space-40: 40px;
+  --asuka-space-48: 48px;
+  --asuka-space-64: 64px;
+  --asuka-space-96: 96px;
+  --asuka-space-140: 140px;
+
+  --asuka-radius-xs: 6px;
+  --asuka-radius-s: 10px;
+  --asuka-radius-m: 12px;
+  --asuka-radius-l: 16px;
+  --asuka-radius-xl: 24px;
+  --asuka-radius-xxl: 36px;
+  --asuka-radius-pillule: 100px;
+
+  --background: var(--asuka-color-fond);
+  --foreground: var(--asuka-color-encre);
+}
+
+@theme inline {
+  --font-sans: var(--asuka-font-primary);
+  --font-asuka: var(--asuka-font-primary);
+  --font-weight-light: var(--asuka-font-weight-light);
+  --font-weight-normal: var(--asuka-font-weight-regular);
+  --font-weight-semibold: var(--asuka-font-weight-semibold);
+  --font-weight-bold: var(--asuka-font-weight-bold);
+
+  --color-asuka-encre: var(--asuka-color-encre);
+  --color-asuka-encre-70: var(--asuka-color-encre-70);
+  --color-asuka-bouton-survol: var(--asuka-color-bouton-survol);
+  --color-asuka-gris: var(--asuka-color-gris);
+  --color-asuka-ligne: var(--asuka-color-ligne);
+  --color-asuka-surface: var(--asuka-color-surface);
+  --color-asuka-fond: var(--asuka-color-fond);
+  --color-asuka-blanc: var(--asuka-color-blanc);
+  --color-asuka-succes: var(--asuka-color-succes);
+  --color-asuka-attention: var(--asuka-color-attention);
+  --color-asuka-alerte: var(--asuka-color-alerte);
+  --color-asuka-info: var(--asuka-color-info);
+  --color-asuka-succes-fond: var(--asuka-color-succes-fond);
+  --color-asuka-attention-fond: var(--asuka-color-attention-fond);
+  --color-asuka-alerte-fond: var(--asuka-color-alerte-fond);
+  --color-asuka-info-fond: var(--asuka-color-info-fond);
+
+  --text-asuka-display-xl: var(--asuka-text-display-xl);
+  --text-asuka-display-xl--line-height: inherit;
+  --text-asuka-display-l: var(--asuka-text-display-l);
+  --text-asuka-display-l--line-height: inherit;
+  --text-asuka-display-m: var(--asuka-text-display-m);
+  --text-asuka-display-m--line-height: inherit;
+  --text-asuka-title-h1: var(--asuka-text-title-h1);
+  --text-asuka-title-h1--line-height: inherit;
+  --text-asuka-title-h2: var(--asuka-text-title-h2);
+  --text-asuka-title-h2--line-height: inherit;
+  --text-asuka-title-h3: var(--asuka-text-title-h3);
+  --text-asuka-title-h3--line-height: inherit;
+  --text-asuka-body-large: var(--asuka-text-body-large);
+  --text-asuka-body-large--line-height: inherit;
+  --text-asuka-body-base: var(--asuka-text-body-base);
+  --text-asuka-body-base--line-height: inherit;
+  --text-asuka-body-base-strong: var(--asuka-text-body-base-strong);
+  --text-asuka-body-base-strong--line-height: inherit;
+  --text-asuka-body-small: var(--asuka-text-body-small);
+  --text-asuka-body-small--line-height: inherit;
+  --text-asuka-body-small-strong: var(--asuka-text-body-small-strong);
+  --text-asuka-body-small-strong--line-height: inherit;
+  --text-asuka-caption: var(--asuka-text-caption);
+  --text-asuka-caption--line-height: inherit;
+  --text-asuka-label-button: var(--asuka-text-label-button);
+  --text-asuka-label-button--line-height: inherit;
+  --text-asuka-label-button-small: var(--asuka-text-label-button-small);
+  --text-asuka-label-button-small--line-height: inherit;
+  --text-asuka-label-overline: var(--asuka-text-label-overline);
+  --text-asuka-label-overline--line-height: inherit;
+  --text-asuka-label-badge: var(--asuka-text-label-badge);
+  --text-asuka-label-badge--line-height: inherit;
+  --text-asuka-metric-kpi: var(--asuka-text-metric-kpi);
+  --text-asuka-metric-kpi--line-height: inherit;
+  --text-asuka-metric-price: var(--asuka-text-metric-price);
+  --text-asuka-metric-price--line-height: inherit;
+
+  --spacing-asuka-4: var(--asuka-space-4);
+  --spacing-asuka-8: var(--asuka-space-8);
+  --spacing-asuka-12: var(--asuka-space-12);
+  --spacing-asuka-16: var(--asuka-space-16);
+  --spacing-asuka-20: var(--asuka-space-20);
+  --spacing-asuka-24: var(--asuka-space-24);
+  --spacing-asuka-32: var(--asuka-space-32);
+  --spacing-asuka-40: var(--asuka-space-40);
+  --spacing-asuka-48: var(--asuka-space-48);
+  --spacing-asuka-64: var(--asuka-space-64);
+  --spacing-asuka-96: var(--asuka-space-96);
+  --spacing-asuka-140: var(--asuka-space-140);
+
+  --radius-asuka-xs: var(--asuka-radius-xs);
+  --radius-asuka-s: var(--asuka-radius-s);
+  --radius-asuka-m: var(--asuka-radius-m);
+  --radius-asuka-l: var(--asuka-radius-l);
+  --radius-asuka-xl: var(--asuka-radius-xl);
+  --radius-asuka-xxl: var(--asuka-radius-xxl);
+  --radius-asuka-pillule: var(--asuka-radius-pillule);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--asuka-font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.navbar-glass-surface {
+  background-color: rgb(255 255 255 / 60%);
+  -webkit-backdrop-filter: blur(7px) saturate(130%);
+  backdrop-filter: blur(7px) saturate(130%);
+}
+
+@supports (backdrop-filter: url(#asuka-glass-refraction)) {
+  .navbar-glass-surface {
+    -webkit-backdrop-filter: url(#asuka-glass-refraction) saturate(130%);
+    backdrop-filter: url(#asuka-glass-refraction) saturate(130%);
+  }
+}
+
+.asuka-grain {
+  background-image: url("/images/grain.svg");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+}
+
+@keyframes asukaPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.asuka-panel-in {
+  animation: asukaPanelIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asuka-panel-in {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+@layer base {
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .technology-laptop-profile {
+    left: 50%;
+    width: 125%;
+    max-width: none !important;
+    translate: -50% -50%;
+  }
+
+  .hero-tablet-frame {
+    clip-path: url("#hero-mobile-media-clip");
+    border-radius: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .hero-tablet-frame {
+    clip-path: url("#hero-tablet-media-clip");
+    border-radius: 0;
+  }
+}
