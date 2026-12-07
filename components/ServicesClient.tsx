@@ -6,7 +6,6 @@ import Link from "next/link";
 import { formatXof } from "@/data/boutique";
 import { FIGMA_GRADIENTS, VITRINE_PHOTOS } from "@/data/figma-assets";
 import {
-  ArrowRightIcon,
   ArrowUpRightIcon,
   CheckIcon,
   ShieldCheckIcon,
@@ -73,7 +72,7 @@ export function ServicesClient() {
         id="as-pay"
         className="grid grid-cols-1 items-center gap-[12px] md:gap-[28px] desktop:grid-cols-[620px_minmax(0,1fr)] desktop:gap-[48px]"
       >
-        <div className="relative h-[240px] w-full overflow-hidden rounded-[20px] md:h-[380px] md:rounded-[24px] desktop:h-[520px] desktop:rounded-[32px]">
+        <div className="relative h-[240px] w-full overflow-hidden rounded-[20px] md:shadow-figma-card md:h-[380px] md:rounded-[24px] desktop:h-[520px] desktop:rounded-[32px]">
           <Image
             src={VITRINE_PHOTOS.servicesAsPay}
             alt="AS Pay — paiement en 3, 6 ou 12 mois"
@@ -101,17 +100,19 @@ export function ServicesClient() {
             partenaire, remboursement en 3, 6 ou 12 mois.
           </p>
 
-          <ul className="hidden flex-col gap-[10px] pt-1 md:flex">
+          <ul className="hidden flex-col gap-[16px] pt-1 md:flex">
             {[
-              "3, 6 ou 12 mensualités adaptées à votre budget",
-              "Décision en quelques minutes, sans dossier lourd",
-              "Coût total affiché clairement avant signature",
+              "Réponse en quelques minutes",
+              "Sans frais en 3 fois",
+              "Suivi des échéances dans votre espace client",
             ].map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-[10px] text-[15px] leading-[22px] text-encre"
+                className="flex items-center gap-[12px] text-[16px] font-semibold leading-[24px] text-encre"
               >
-                <CheckIcon size={16} className="mt-1 shrink-0 text-encre" />
+                <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[12px] bg-blanc text-encre">
+                  <CheckIcon size={14} />
+                </span>
                 <span>{point}</span>
               </li>
             ))}
@@ -130,17 +131,16 @@ export function ServicesClient() {
           <div className="hidden flex-wrap items-center gap-[16px] pt-2 md:flex">
             <a
               href="#simulateur-as-pay"
-              className="inline-flex h-[44px] items-center gap-[8px] rounded-[10px] bg-encre px-[20px] text-[14px] font-semibold text-blanc transition-colors hover:bg-bouton-survol"
+              className="inline-flex h-[48px] items-center justify-center rounded-[12px] bg-encre-80 px-[16px] text-[16px] font-semibold leading-[24px] text-blanc transition-colors hover:bg-encre"
             >
-              <span>Simuler mon paiement</span>
-              <ArrowUpRightIcon size={16} />
+              Simuler mon paiement
             </a>
             <Link
               href="/as-pay"
-              className="inline-flex h-[44px] items-center gap-[6px] text-[14px] font-semibold text-encre hover:opacity-75"
+              className="inline-flex items-center gap-[8px] text-[14px] font-semibold leading-[21px] text-encre hover:opacity-75"
             >
               <span>En savoir plus</span>
-              <ArrowRightIcon size={15} />
+              <ArrowUpRightIcon size={16} />
             </Link>
           </div>
         </div>
@@ -174,17 +174,19 @@ export function ServicesClient() {
             appareil est réparé ou remplacé rapidement.
           </p>
 
-          <ul className="hidden flex-col gap-[10px] pt-1 md:flex">
+          <ul className="hidden flex-col gap-[16px] pt-1 md:flex">
             {[
-              "Casse accidentelle, vol caractérisé et surtensions électriques",
-              "Déclaration en 2 minutes depuis votre espace client",
-              "Réparation prioritaire ou remplacement à neuf",
+              "Casse, vol, dégâts, surtension",
+              "Réparation ou remplacement rapide",
+              "Dès 2.500 XOF par mois",
             ].map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-[10px] text-[15px] leading-[22px] text-encre"
+                className="flex items-center gap-[12px] text-[16px] font-semibold leading-[24px] text-encre"
               >
-                <CheckIcon size={16} className="mt-1 shrink-0 text-encre" />
+                <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[12px] bg-blanc text-encre">
+                  <CheckIcon size={14} />
+                </span>
                 <span>{point}</span>
               </li>
             ))}
@@ -203,22 +205,21 @@ export function ServicesClient() {
           <div className="hidden flex-wrap items-center gap-[16px] pt-2 md:flex">
             <Link
               href="/espace-client/assurances"
-              className="inline-flex h-[44px] items-center gap-[8px] rounded-[10px] bg-encre px-[20px] text-[14px] font-semibold text-blanc transition-colors hover:bg-bouton-survol"
+              className="inline-flex h-[48px] items-center justify-center rounded-[12px] bg-encre-80 px-[16px] text-[16px] font-semibold leading-[24px] text-blanc transition-colors hover:bg-encre"
             >
-              <span>Assurer mon appareil</span>
-              <ArrowUpRightIcon size={16} />
+              Assurer mon appareil
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-[44px] items-center gap-[6px] text-[14px] font-semibold text-encre hover:opacity-75"
+              className="inline-flex items-center gap-[8px] text-[14px] font-semibold leading-[21px] text-encre hover:opacity-75"
             >
               <span>En savoir plus</span>
-              <ArrowRightIcon size={15} />
+              <ArrowUpRightIcon size={16} />
             </Link>
           </div>
         </div>
 
-        <div className="relative order-1 h-[240px] w-full overflow-hidden rounded-[20px] md:h-[380px] md:rounded-[24px] desktop:order-2 desktop:h-[520px] desktop:rounded-[32px]">
+        <div className="relative order-1 h-[240px] w-full overflow-hidden rounded-[20px] md:shadow-figma-card md:h-[380px] md:rounded-[24px] desktop:order-2 desktop:h-[520px] desktop:rounded-[32px]">
           <Image
             src={VITRINE_PHOTOS.servicesAssur}
             alt="Assuk Assur — protection casse, vol et surtensions"
@@ -234,7 +235,7 @@ export function ServicesClient() {
         id="docteur-asuka"
         className="grid grid-cols-1 items-center gap-[12px] md:gap-[28px] desktop:grid-cols-[620px_minmax(0,1fr)] desktop:gap-[48px]"
       >
-        <div className="relative h-[240px] w-full overflow-hidden rounded-[20px] md:h-[380px] md:rounded-[24px] desktop:h-[520px] desktop:rounded-[32px]">
+        <div className="relative h-[240px] w-full overflow-hidden rounded-[20px] md:shadow-figma-card md:h-[380px] md:rounded-[24px] desktop:h-[520px] desktop:rounded-[32px]">
           <Image
             src={VITRINE_PHOTOS.servicesDocteur}
             alt="Docteur Asuka — réparation multimarque"
@@ -262,17 +263,19 @@ export function ServicesClient() {
             appareil.
           </p>
 
-          <ul className="hidden flex-col gap-[10px] pt-1 md:flex">
+          <ul className="hidden flex-col gap-[16px] pt-1 md:flex">
             {[
-              "Diagnostic transparent avant toute intervention",
-              "Pièces certifiées et garantie sur chaque réparation",
-              "Dépôt en atelier à Cotonou ou collecte à domicile",
+              "Diagnostic gratuit",
+              "Toutes marques, pièces garanties",
+              "À domicile ou en atelier à Cotonou",
             ].map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-[10px] text-[15px] leading-[22px] text-encre"
+                className="flex items-center gap-[12px] text-[16px] font-semibold leading-[24px] text-encre"
               >
-                <CheckIcon size={16} className="mt-1 shrink-0 text-encre" />
+                <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[12px] bg-blanc text-encre">
+                  <CheckIcon size={14} />
+                </span>
                 <span>{point}</span>
               </li>
             ))}
@@ -291,47 +294,51 @@ export function ServicesClient() {
           <div className="hidden flex-wrap items-center gap-[16px] pt-2 md:flex">
             <Link
               href="/contact"
-              className="inline-flex h-[44px] items-center gap-[8px] rounded-[10px] bg-encre px-[20px] text-[14px] font-semibold text-blanc transition-colors hover:bg-bouton-survol"
+              className="inline-flex h-[48px] items-center justify-center rounded-[12px] bg-encre-80 px-[16px] text-[16px] font-semibold leading-[24px] text-blanc transition-colors hover:bg-encre"
             >
-              <span>Prendre rendez-vous</span>
-              <ArrowUpRightIcon size={16} />
+              Prendre rendez-vous
             </Link>
             <Link
               href="/espace-client/reclamations"
-              className="inline-flex h-[44px] items-center gap-[6px] text-[14px] font-semibold text-encre hover:opacity-75"
+              className="inline-flex items-center gap-[8px] text-[14px] font-semibold leading-[21px] text-encre hover:opacity-75"
             >
               <span>En savoir plus</span>
-              <ArrowRightIcon size={15} />
+              <ArrowUpRightIcon size={16} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Simulateur AS Pay en 10 secondes (Desktop & Tablette — Figma 72:15639) */}
+      {/* Simulateur AS Pay en 10 secondes (Desktop & Tablette — Figma 72:15639) — Fond Dégradé Aurore */}
       <section
         id="simulateur-as-pay"
-        className="hidden scroll-mt-[96px] flex-col gap-[24px] md:flex"
+        className="relative hidden scroll-mt-[96px] flex-col gap-[24px] overflow-hidden rounded-[24px] p-[24px] md:flex md:p-[40px] desktop:rounded-[32px] desktop:p-[48px]"
       >
-        <h2 className="text-[32px] font-light leading-[38px] text-encre desktop:text-[48px] desktop:leading-[52.8px]">
+        <Image
+          src={FIGMA_GRADIENTS.aurore}
+          alt=""
+          fill
+          sizes="(max-width: 1512px) 100vw, 1316px"
+          className="pointer-events-none object-cover"
+        />
+        <h2 className="relative z-10 text-[28px] font-light leading-[33px] text-encre desktop:text-[32px] desktop:leading-[35.2px]">
           Simulez votre AS Pay en 10 secondes
         </h2>
 
-        <div className="grid grid-cols-1 gap-[20px] desktop:grid-cols-[minmax(0,1fr)_440px] desktop:gap-[24px]">
+        <div className="relative z-10 grid grid-cols-1 gap-[20px] desktop:grid-cols-[minmax(0,1fr)_420px] desktop:gap-[24px]">
           {/* Panneau gauche blanc */}
-          <div className="shadow-figma-card flex flex-col justify-between gap-[28px] rounded-[24px] bg-blanc p-[24px] desktop:rounded-[32px] desktop:p-[40px]">
-            <div className="flex flex-col gap-[16px]">
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-[14px] font-semibold text-encre-70">
-                  Montant de votre achat
-                </span>
-                <span className="text-[28px] font-light text-encre desktop:text-[36px]">
-                  {formatXof(amount)}
-                </span>
-              </div>
+          <div className="flex flex-col justify-between gap-[16px] rounded-[24px] bg-blanc p-[24px] desktop:p-[28px]">
+            <div className="flex flex-col gap-[14px]">
+              <span className="text-[14px] font-semibold leading-[21px] text-encre">
+                Montant de votre achat
+              </span>
+              <span className="text-[36px] font-light leading-[42px] text-encre desktop:text-[48px] desktop:leading-[55.2px]">
+                {formatXof(amount)}
+              </span>
 
-              <div className="relative h-[8px] w-full rounded-full bg-surface">
+              <div className="relative h-[6px] w-full rounded-[3px] bg-surface">
                 <div
-                  className="h-full rounded-full bg-encre"
+                  className="h-full rounded-[3px] bg-encre"
                   style={{ width: `${progressPct}%` }}
                 />
                 <input
@@ -345,49 +352,39 @@ export function ServicesClient() {
                   aria-label="Montant de votre achat"
                 />
               </div>
-
-              <div className="flex justify-between text-[12px] text-encre-70">
-                <span>50.000 XOF</span>
-                <span>1.000.000 XOF</span>
-              </div>
             </div>
 
-            <div className="flex flex-col gap-[10px]">
-              <span className="text-[14px] font-semibold text-encre-70">
-                Durée de remboursement
-              </span>
-              <div className="inline-flex w-fit items-center gap-[4px] rounded-[12px] bg-surface p-[4px]">
-                {DURATIONS.map((d) => {
-                  const active = months === d;
-                  return (
-                    <button
-                      key={d}
-                      type="button"
-                      onClick={() => setMonths(d)}
-                      className={`rounded-[8px] px-[16px] py-[8px] text-[14px] leading-[21px] transition-colors ${
-                        active
-                          ? "bg-blanc font-semibold text-encre"
-                          : "font-normal text-encre-70 hover:text-encre"
-                      }`}
-                    >
-                      {d} mois
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="inline-flex w-fit items-center gap-[4px] rounded-[12px] bg-surface p-[4px]">
+              {DURATIONS.map((d) => {
+                const active = months === d;
+                return (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => setMonths(d)}
+                    className={`rounded-[8px] px-[16px] py-[8px] text-[14px] leading-[21px] transition-colors ${
+                      active
+                        ? "bg-blanc font-semibold text-encre"
+                        : "font-normal text-encre-70 hover:text-encre"
+                    }`}
+                  >
+                    {d} mois
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Panneau droit sombre */}
-          <div className="bg-figma-dark-45 shadow-figma-elevated flex flex-col justify-between gap-[24px] rounded-[24px] p-[28px] text-blanc desktop:rounded-[32px] desktop:p-[40px]">
+          {/* Panneau droit sombre (#222222) */}
+          <div className="flex flex-col justify-between gap-[16px] rounded-[24px] bg-encre p-[24px] text-blanc desktop:p-[28px]">
             <div className="flex flex-col gap-[10px]">
-              <span className="text-[14px] font-normal text-blanc/75">
+              <span className="text-[11px] font-semibold uppercase tracking-normal text-blanc/70">
                 Vous payez
               </span>
-              <span className="text-[36px] font-light leading-[42px] text-blanc desktop:text-[44px] desktop:leading-[50px]">
+              <span className="text-[28px] font-light leading-[33px] text-blanc desktop:text-[32px] desktop:leading-[35.2px]">
                 {formatXof(monthly)} / mois
               </span>
-              <p className="text-[14px] font-normal leading-[21px] text-blanc/80">
+              <p className="text-[14px] font-normal leading-[21px] text-blanc/75">
                 pendant {months} mois, apport de 0 XOF. Coût total du crédit
                 affiché avant signature.
               </p>
@@ -395,7 +392,7 @@ export function ServicesClient() {
 
             <Link
               href="/as-pay"
-              className="inline-flex h-[48px] w-full items-center justify-center rounded-[12px] bg-blanc px-[20px] text-[15px] font-semibold text-encre transition-colors hover:bg-surface"
+              className="inline-flex h-[44px] w-full items-center justify-center rounded-[10px] border border-encre bg-blanc px-[20px] text-[14px] font-semibold leading-[14px] text-encre transition-colors hover:bg-surface"
             >
               Faire ma demande
             </Link>
@@ -403,8 +400,8 @@ export function ServicesClient() {
         </div>
       </section>
 
-      {/* Bannière CTA (Desktop & Tablette — Figma 72:15664) */}
-      <section className="relative hidden flex-col items-start justify-between gap-[24px] overflow-hidden rounded-[24px] bg-encre p-[28px] text-blanc md:flex md:flex-row md:items-center md:p-[40px] desktop:rounded-[32px] desktop:p-[56px]">
+      {/* Bannière CTA Desktop & Tablette (Figma 72:15664) — Dégradé Flamme centré sans voile */}
+      <section className="relative hidden flex-col items-center justify-center gap-[18px] overflow-hidden rounded-[32px] px-[48px] py-[64px] text-center text-blanc md:flex desktop:min-h-[325px]">
         <Image
           src={FIGMA_GRADIENTS.flamme}
           alt=""
@@ -412,22 +409,17 @@ export function ServicesClient() {
           sizes="(max-width: 1512px) 100vw, 1316px"
           className="pointer-events-none object-cover"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#121212]/45"
-        />
-        <div className="relative z-10 flex max-w-[680px] flex-col gap-[12px]">
-          <h2 className="text-[28px] font-light leading-[34px] text-blanc desktop:text-[44px] desktop:leading-[50px]">
-            Une question sur nos services ?
-          </h2>
-          <p className="text-[15px] font-light leading-[24px] text-blanc/90 desktop:text-[20px] desktop:leading-[30px]">
-            Notre équipe vous répond 7 j/7, de 8 h à 20 h, par téléphone ou
-            WhatsApp.
-          </p>
-        </div>
+        <h2 className="relative z-10 max-w-[900px] text-[40px] font-light leading-[46px] text-blanc desktop:text-[48px] desktop:leading-[52.8px]">
+          Une question sur nos{" "}
+          <span className="whitespace-nowrap">services ?</span>
+        </h2>
+        <p className="relative z-10 max-w-[700px] text-[18px] font-light leading-[28px] text-blanc desktop:text-[20px] desktop:leading-[30px]">
+          Notre équipe vous répond 7 j/7, de 8 h à 20 h, par téléphone ou
+          WhatsApp.
+        </p>
         <Link
           href="/contact"
-          className="relative z-10 inline-flex h-[48px] shrink-0 items-center justify-center rounded-[12px] bg-blanc px-[22px] text-[16px] font-semibold leading-[24px] text-encre transition-colors hover:bg-surface"
+          className="relative z-10 inline-flex h-[48px] items-center justify-center rounded-[12px] bg-encre-80 px-[16px] py-[12px] text-[16px] font-semibold leading-[24px] text-blanc transition-colors hover:bg-encre"
         >
           Nous contacter
         </Link>

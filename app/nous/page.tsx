@@ -105,7 +105,7 @@ export default function NousPage() {
 
       <main className="mx-auto flex w-full max-w-[1512px] flex-1 flex-col gap-[40px] px-[20px] pb-[48px] pt-[24px] md:gap-[56px] md:px-[40px] md:pb-[64px] desktop:gap-[96px] desktop:pb-[96px] desktop:pt-[40px] xl:px-[98px]">
         {/* Hero — Desktop (72:15997, 600px) & Mobile M · Nous (72:17979, 460px) */}
-        <section className="relative flex h-[460px] w-full flex-col justify-end overflow-hidden rounded-[24px] bg-encre p-[20px] text-blanc md:h-auto md:min-h-[460px] md:p-[40px] desktop:min-h-[600px] desktop:rounded-[32px] desktop:p-[64px]">
+        <section className="relative flex h-[460px] w-full flex-col justify-end overflow-hidden rounded-[24px] bg-encre p-[20px] text-blanc md:shadow-figma-elevated md:h-auto md:min-h-[460px] md:p-[40px] desktop:min-h-[600px] desktop:rounded-[32px] desktop:p-[64px]">
           <Image
             src={VITRINE_PHOTOS.nousHero}
             alt="AS World Tech — Fabriquer la tech qui nous ressemble"
@@ -241,7 +241,7 @@ export default function NousPage() {
             {values.map((val) => (
               <article
                 key={val.title}
-                className="relative flex flex-col items-start gap-[10px] overflow-hidden rounded-[18px] p-[18px] md:gap-[12px] md:rounded-[24px] md:p-[28px]"
+                className="relative flex flex-col items-start gap-[10px] overflow-hidden rounded-[18px] p-[18px] md:gap-[12px] md:rounded-[24px] md:p-[28px] desktop:min-h-[205px] desktop:gap-[14px]"
               >
                 <Image
                   src={val.bgImage}
@@ -253,10 +253,10 @@ export default function NousPage() {
                 <span className="relative z-10 flex h-[40px] w-[40px] items-center justify-center rounded-[12px] bg-blanc text-encre md:h-[48px] md:w-[48px]">
                   {val.icon}
                 </span>
-                <h3 className="relative z-10 text-[20px] font-semibold leading-[26px] text-encre">
+                <h3 className="relative z-10 text-[20px] font-semibold leading-[26px] text-encre desktop:text-[24px] desktop:font-normal desktop:leading-[31.2px]">
                   {val.title}
                 </h3>
-                <p className="relative z-10 hidden text-[14px] font-normal leading-[21px] text-encre/85 md:block">
+                <p className="relative z-10 hidden text-[14px] font-normal leading-[21px] text-encre-80 md:block">
                   {val.desc}
                 </p>
               </article>
@@ -316,8 +316,8 @@ export default function NousPage() {
           ))}
         </section>
 
-        {/* Bannière CTA (Desktop & Tablette — Figma 72:16146) */}
-        <section className="relative hidden flex-col items-start justify-between gap-[24px] overflow-hidden rounded-[24px] bg-encre p-[28px] text-blanc md:flex md:flex-row md:items-center md:p-[40px] desktop:rounded-[32px] desktop:p-[56px]">
+        {/* Bannière CTA Desktop & Tablette (Figma 72:16146) — Dégradé Flamme centré sans voile */}
+        <section className="relative hidden flex-col items-center justify-center gap-[18px] overflow-hidden rounded-[32px] px-[48px] py-[64px] text-center text-blanc md:flex desktop:min-h-[348px]">
           <Image
             src={FIGMA_GRADIENTS.flamme}
             alt=""
@@ -325,21 +325,15 @@ export default function NousPage() {
             sizes="(max-width: 1512px) 100vw, 1316px"
             className="pointer-events-none object-cover"
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[#121212]/45"
-          />
-          <div className="relative z-10 flex max-w-[680px] flex-col gap-[12px]">
-            <h2 className="text-[28px] font-light leading-[34px] text-blanc desktop:text-[44px] desktop:leading-[50px]">
-              Envie de construire la suite avec nous ?
-            </h2>
-            <p className="text-[15px] font-light leading-[24px] text-blanc/85 desktop:text-[20px] desktop:leading-[30px]">
-              Nous recrutons des talents curieux et passionnés à Cotonou.
-            </p>
-          </div>
+          <h2 className="relative z-10 max-w-[900px] text-[40px] font-light leading-[46px] text-blanc desktop:text-[48px] desktop:leading-[52.8px]">
+            Envie de construire la suite avec nous ?
+          </h2>
+          <p className="relative z-10 max-w-[700px] text-[18px] font-light leading-[28px] text-blanc desktop:text-[20px] desktop:leading-[30px]">
+            Nous recrutons des talents curieux et passionnés à Cotonou.
+          </p>
           <Link
             href="/carrieres"
-            className="relative z-10 inline-flex h-[48px] shrink-0 items-center justify-center rounded-[12px] bg-blanc px-[22px] text-[16px] font-semibold leading-[24px] text-encre transition-colors hover:bg-surface"
+            className="relative z-10 inline-flex h-[48px] items-center justify-center rounded-[12px] bg-encre-80 px-[16px] py-[12px] text-[16px] font-semibold leading-[24px] text-blanc transition-colors hover:bg-encre"
           >
             Voir les offres
           </Link>

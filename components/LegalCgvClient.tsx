@@ -155,7 +155,7 @@ export function LegalCgvClient() {
       {/* Mise en page 2 colonnes : Sommaire 320px | Texte — Figma 72:17423 */}
       <div className="grid grid-cols-1 items-start gap-[32px] desktop:grid-cols-[320px_minmax(0,1fr)] desktop:gap-[64px]">
         {/* Sommaire — Figma 72:17424 (Sommaire: SemiBold 11px uppercase ls:12%) */}
-        <aside className="flex flex-col gap-[4px] rounded-[24px] bg-blanc p-[24px] desktop:sticky desktop:top-[32px]">
+        <aside className="flex flex-col gap-[4px] rounded-[24px] bg-blanc p-[24px] desktop:sticky desktop:top-[96px]">
           <span className="mb-1 px-[12px] text-[11px] font-semibold uppercase leading-[13.2px] tracking-[0.12em] text-encre-70">
             Sommaire
           </span>
@@ -184,7 +184,7 @@ export function LegalCgvClient() {
             <section
               key={sec.id}
               id={sec.id}
-              className="flex scroll-mt-[40px] flex-col gap-[12px]"
+              className="flex scroll-mt-[96px] flex-col gap-[12px]"
             >
               <h2 className="text-[22px] font-normal leading-[31.2px] text-encre desktop:text-[24px]">
                 {sec.title}

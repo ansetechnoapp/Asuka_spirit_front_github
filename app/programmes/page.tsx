@@ -181,7 +181,7 @@ export default function ProgrammesPage() {
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <span className="inline-flex h-[26px] w-fit items-center rounded-full bg-surface px-[14px] text-[12px] font-semibold leading-[14.4px] text-encre md:h-[24px] md:px-[12px]">
+                <span className="inline-flex h-[26px] w-fit items-center rounded-full bg-surface px-[14px] text-[12px] font-semibold leading-[14.4px] text-encre md:h-[24px] md:bg-[#E6EDFC] md:px-[12px] md:text-[#3D6FE0]">
                   {prog.badge}
                 </span>
                 <h3 className="text-[32px] font-light leading-[35.2px] text-encre md:text-[22px] md:font-semibold md:leading-[28px]">
@@ -209,7 +209,7 @@ export default function ProgrammesPage() {
         {/* Comment ça marche (Desktop & Tablette) */}
         <section className="hidden flex-col gap-[32px] rounded-[24px] bg-encre p-[28px] text-blanc md:flex desktop:rounded-[32px] desktop:p-[48px]">
           <div className="flex flex-col items-start gap-[12px]">
-            <span className="inline-flex h-[26px] items-center rounded-full bg-blanc/15 px-[14px] text-[12px] font-semibold leading-[14.4px] text-blanc">
+            <span className="inline-flex h-[26px] items-center rounded-full bg-blanc/[0.18] px-[14px] text-[12px] font-semibold leading-[14.4px] text-blanc">
               Centres numériques
             </span>
             <h2 className="text-[28px] font-light leading-[34px] text-blanc desktop:text-[44px] desktop:leading-[50px]">
@@ -221,15 +221,15 @@ export default function ProgrammesPage() {
             {STEPS.map((step) => (
               <div
                 key={step.num}
-                className="flex flex-col gap-[10px] rounded-[20px] bg-blanc/[0.06] p-[22px]"
+                className="flex flex-col gap-[10px] rounded-[20px] bg-blanc/[0.12] p-[22px]"
               >
-                <span className="text-[28px] font-light text-blanc/60">
+                <span className="text-[28px] font-light text-blanc/50">
                   {step.num}
                 </span>
                 <h3 className="text-[18px] font-semibold leading-[24px] text-blanc">
                   {step.title}
                 </h3>
-                <p className="text-[14px] font-normal leading-[21px] text-blanc/80">
+                <p className="text-[14px] font-normal leading-[21px] text-blanc/70">
                   {step.desc}
                 </p>
               </div>
@@ -261,8 +261,8 @@ export default function ProgrammesPage() {
           </blockquote>
         </section>
 
-        {/* Bannière CTA (Desktop & Tablette — Figma 72:15909) */}
-        <section className="relative hidden flex-col items-start justify-between gap-[24px] overflow-hidden rounded-[24px] bg-encre p-[28px] text-blanc md:flex md:flex-row md:items-center md:p-[40px] desktop:rounded-[32px] desktop:p-[56px]">
+        {/* Bannière CTA Desktop & Tablette (Figma 72:15909) — Dégradé Flamme centré sans voile */}
+        <section className="relative hidden flex-col items-center justify-center gap-[18px] overflow-hidden rounded-[32px] px-[48px] py-[64px] text-center text-blanc md:flex desktop:min-h-[378px]">
           <Image
             src={FIGMA_GRADIENTS.flamme}
             alt=""
@@ -270,22 +270,16 @@ export default function ProgrammesPage() {
             sizes="(max-width: 1512px) 100vw, 1316px"
             className="pointer-events-none object-cover"
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[#121212]/45"
-          />
-          <div className="relative z-10 flex max-w-[680px] flex-col gap-[12px]">
-            <h2 className="text-[28px] font-light leading-[34px] text-blanc desktop:text-[44px] desktop:leading-[50px]">
-              Portez un centre dans votre commune
-            </h2>
-            <p className="text-[15px] font-light leading-[24px] text-blanc/85 desktop:text-[20px] desktop:leading-[30px]">
-              Collectivités, entreprises, ONG : construisons ensemble le
-              prochain centre numérique.
-            </p>
-          </div>
+          <h2 className="relative z-10 max-w-[900px] text-[40px] font-light leading-[46px] text-blanc desktop:text-[48px] desktop:leading-[52.8px]">
+            Portez un centre dans votre commune
+          </h2>
+          <p className="relative z-10 max-w-[700px] text-[18px] font-light leading-[28px] text-blanc desktop:text-[20px] desktop:leading-[30px]">
+            Collectivités, entreprises, ONG : construisons ensemble le prochain
+            centre numérique.
+          </p>
           <Link
             href="/contact"
-            className="relative z-10 mt-1 inline-flex h-[48px] shrink-0 items-center justify-center rounded-[12px] bg-blanc px-[22px] text-[16px] font-semibold leading-[24px] text-encre transition-colors hover:bg-surface"
+            className="relative z-10 inline-flex h-[48px] items-center justify-center rounded-[12px] bg-encre-80 px-[16px] py-[12px] text-[16px] font-semibold leading-[24px] text-blanc transition-colors hover:bg-encre"
           >
             Devenir partenaire
           </Link>
