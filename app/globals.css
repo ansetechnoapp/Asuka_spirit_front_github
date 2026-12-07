@@ -229,3 +229,19 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Texture grain et ajustement visuel profil laptop pour la page d'accueil */
+.asuka-grain {
+  background-image: url("/images/grain.svg");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+}
+
+@media (max-width: 767.98px) {
+  .technology-laptop-profile {
+    left: 50%;
+    width: 125%;
+    max-width: none !important;
+    translate: -50% -50%;
+  }
+}

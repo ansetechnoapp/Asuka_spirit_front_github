@@ -81,7 +81,7 @@ export function Footer() {
           <div className="flex items-start justify-between gap-12 xl:gap-[100px]">
             {/* Colonne Marque (300px) */}
             <div className="flex w-[300px] shrink-0 flex-col gap-[24px]">
-              <Link href="/boutique" aria-label="ASUKA SPIRIT" className="w-fit">
+              <Link href="/" aria-label="ASUKA SPIRIT" className="w-fit">
                 <AsukaLockup className="h-[50px]" />
               </Link>
               <p className="text-[16px] font-normal leading-[19.5px] text-encre">
@@ -221,7 +221,7 @@ export function Footer() {
       {/* Footer Mobile & Tablette (< 1200px) — Figma Footer / Mobile (66:10354) */}
       <div className="flex flex-col gap-[28px] bg-blanc px-[24px] pb-[32px] pt-[40px] md:px-[40px] desktop:hidden">
         <div className="flex flex-col gap-[16px]">
-          <Link href="/boutique" aria-label="ASUKA SPIRIT" className="w-fit">
+          <Link href="/" aria-label="ASUKA SPIRIT" className="w-fit">
             <AsukaLockup className="h-[33px]" />
           </Link>
           <p className="text-[14px] font-normal leading-[21px] text-encre-70">

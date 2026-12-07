@@ -309,7 +309,7 @@ export function Header({ sticky = true }: HeaderProps) {
         >
           <div className="mx-auto flex h-full w-full max-w-[1512px] items-center justify-between px-10 xl:px-[90px]">
             <Link
-              href="/boutique"
+              href="/"
               onClick={() => setActiveMegaMenu(null)}
               aria-label="Accueil ASUKA SPIRIT"
               className="flex shrink-0 items-center transition-opacity duration-300 ease-linear hover:opacity-75"
@@ -601,7 +601,7 @@ export function Header({ sticky = true }: HeaderProps) {
         } asuka-liquid-glass-mobile z-40 flex h-[64px] w-full items-center justify-between border-b border-[#E9E9E9] bg-[#F8F8F8]/75 pl-[20px] pr-[16px] desktop:hidden`}
       >
         <Link
-          href="/boutique"
+          href="/"
           aria-label="Accueil ASUKA SPIRIT"
           className="flex shrink-0 items-center"
         >

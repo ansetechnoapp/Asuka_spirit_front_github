@@ -5,13 +5,13 @@ import "./globals.css";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-montserrat",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "ASUKA SPIRIT — Boutique",
+  title: "ASUKA SPIRIT — L’innovation pour tous.",
   description:
     "Ordinateurs, lunettes, montres et moniteurs pensés pour durer. Livrés en 48 h à Cotonou, payables en plusieurs fois.",
 };

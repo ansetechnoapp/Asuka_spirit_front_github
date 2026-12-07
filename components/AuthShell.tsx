@@ -29,7 +29,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         />
 
         <Link
-          href="/boutique"
+          href="/"
           aria-label="ASUKA SPIRIT — Accueil"
           className="relative z-10 inline-flex w-fit items-center transition-opacity hover:opacity-75"
         >
@@ -97,7 +97,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
 
         {/* Logo Marque (140 x 47) */}
         <Link
-          href="/boutique"
+          href="/"
           aria-label="ASUKA SPIRIT — Accueil"
           className="relative z-10 inline-flex w-fit items-center transition-opacity hover:opacity-75"
         >

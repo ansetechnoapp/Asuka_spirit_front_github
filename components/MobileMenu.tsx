@@ -254,7 +254,7 @@ export function MobileMenu({ open, lineCount, onClose }: MobileMenuProps) {
             {/* En-tete menu (64px) */}
             <div className="flex h-[64px] shrink-0 items-center justify-between pl-[20px] pr-[16px]">
               <Link
-                href="/boutique"
+                href="/"
                 onClick={handleClose}
                 aria-label="Accueil ASUKA SPIRIT"
                 className="flex items-center"
