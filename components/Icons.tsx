@@ -19,13 +19,16 @@ export function AsukaSpadeIcon({ className = "h-[23px] w-[20px]" }: IconProps) {
   );
 }
 
+/**
+ * Logo / Marque exact Figma (72:15082 — 100x33, wordmark ASUKA SPIRIT seul).
+ */
 export function AsukaLockup({ className = "h-[50px] w-auto" }: IconProps) {
   return (
     <Image
       src="/assets/figma/logo-marque.svg"
       alt="ASUKA SPIRIT"
-      width={150}
-      height={50}
+      width={100}
+      height={34}
       className={`shrink-0 select-none object-contain ${className}`}
     />
   );

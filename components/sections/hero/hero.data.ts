@@ -5,7 +5,7 @@ export const HERO_DATA: HeroData = {
     desktopPrefix: "Édition ",
     desktopYear: "2026",
     desktopSuffix: " : La Puissance Maîtrisée",
-    tablet: "Nouveau - Shango R pro",
+    tablet: "Nouveau · Shango R pro",
     mobile: "Nouveau · Shango R pro",
   },
   title: {
@@ -30,7 +30,9 @@ export const HERO_DATA: HeroData = {
     bicepsSrc: "/images/hero/biceps.gif",
   },
   product: {
+    productId: "chango-r",
     title: "Shango R pro",
+    desktopDescription: "Conçue pour les professionnels",
     description:
       "Conçue pour les professionnels qui ne transigent pas sur la puissance.",
     actionLabel: "Découvrir le Shango R pro",

@@ -9,7 +9,6 @@ import {
 } from "@/data/actualites";
 import { getArticleVisual } from "@/data/figma-assets";
 import { Header } from "@/components/Header";
-import { Product3DPreview } from "@/components/Product3DPreview";
 import { Footer } from "@/components/Footer";
 import {
   ArrowLeftIcon,
@@ -40,7 +39,7 @@ async function ArticleContent({
 
   return (
     <main className="mx-auto flex w-full max-w-[1512px] flex-1 flex-col items-center gap-[32px] px-[20px] pb-[64px] pt-[24px] md:px-[40px] desktop:gap-[40px] desktop:pb-[96px] desktop:pt-[40px] xl:px-[98px]">
-      {/* En-tete article (860px centre) */}
+      {/* En-tete article (860px centre — Figma 72:16592) */}
       <header className="flex w-full max-w-[860px] flex-col items-center gap-[18px] text-center">
         <Link
           href="/actualites"
@@ -73,9 +72,9 @@ async function ArticleContent({
         </div>
       </header>
 
-      {/* Visuel principal (1316 x 620, r:32px) — Photo editoriale Figma plein cadre */}
+      {/* Visuel principal (1316 x 620, r:32px — Figma 72:16606, sans ombre) */}
       <div
-        className={`shadow-figma-card relative flex h-[280px] w-full items-center justify-center overflow-hidden rounded-[24px] md:h-[420px] desktop:h-[620px] desktop:rounded-[32px] ${
+        className={`relative flex h-[280px] w-full items-center justify-center overflow-hidden rounded-[24px] md:h-[420px] desktop:h-[620px] desktop:rounded-[32px] ${
           heroVisual.isPhoto ? "bg-surface" : "bg-blanc p-[32px]"
         }`}
       >
@@ -89,17 +88,20 @@ async function ArticleContent({
             className="object-cover"
           />
         ) : (
-          <Product3DPreview
-            src={heroVisual.src}
-            alt={article.title}
-            priority
-            sizes="(max-width: 768px) 220px, 440px"
-            className="h-[220px] w-[220px] md:h-[340px] md:w-[340px] desktop:h-[440px] desktop:w-[440px]"
-          />
+          <div className="relative h-[220px] w-[220px] md:h-[340px] md:w-[340px] desktop:h-[440px] desktop:w-[440px]">
+            <Image
+              src={heroVisual.src}
+              alt={article.title}
+              fill
+              priority
+              sizes="440px"
+              className="object-contain"
+            />
+          </div>
         )}
       </div>
 
-      {/* Contenu article (760px centre) */}
+      {/* Contenu article (760px centre — Figma 72:16607) */}
       <article className="flex w-full max-w-[760px] flex-col gap-[22px]">
         {article.introParagraphs.map((para, idx) => (
           <p
@@ -125,8 +127,8 @@ async function ArticleContent({
           ))}
         </ul>
 
-        {/* Citation encadree */}
-        <blockquote className="my-2 flex flex-col gap-[12px] border-l-2 border-encre bg-blanc/60 px-[24px] py-[24px] desktop:px-[32px]">
+        {/* Citation — Figma 72:16623 (border-left 3px #222222, pad:24/32, fond transparent) */}
+        <blockquote className="flex flex-col gap-[12px] border-l-[3px] border-encre px-[24px] py-[24px] desktop:px-[32px]">
           <p className="text-[20px] font-normal leading-[28px] text-encre desktop:text-[24px] desktop:leading-[31.2px]">
             {article.quote}
           </p>
@@ -139,20 +141,24 @@ async function ArticleContent({
           {article.closingParagraph}
         </p>
 
-        {/* Partager */}
+        {/* Partager — Figma 72:16627 */}
         <div className="flex items-center gap-[12px] pt-2">
           <span className="text-[14px] font-semibold leading-[21px] text-encre">
             Partager
           </span>
           <a
-            href="#facebook"
+            href="https://facebook.com/asukaspirit"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Partager sur Facebook"
             className="flex h-[36px] w-[36px] items-center justify-center rounded-[12px] bg-blanc text-encre transition-colors hover:bg-surface"
           >
             <FacebookIcon size={16} />
           </a>
           <a
-            href="#linkedin"
+            href="https://linkedin.com/company/asuka-spirit"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Partager sur LinkedIn"
             className="flex h-[36px] w-[36px] items-center justify-center rounded-[12px] bg-blanc text-encre transition-colors hover:bg-surface"
           >
@@ -170,7 +176,7 @@ async function ArticleContent({
         </div>
       </article>
 
-      {/* A lire aussi */}
+      {/* A lire aussi — Figma 72:16638 */}
       <section className="mt-4 flex w-full flex-col gap-[24px]">
         <h2 className="text-[28px] font-light leading-[34px] text-encre desktop:text-[32px] desktop:leading-[38.4px]">
           À lire aussi
@@ -186,7 +192,7 @@ async function ArticleContent({
                 className="group flex flex-col gap-[14px]"
               >
                 <div
-                  className={`shadow-figma-card relative flex h-[220px] w-full items-center justify-center overflow-hidden rounded-[24px] desktop:h-[260px] ${
+                  className={`relative flex h-[220px] w-full items-center justify-center overflow-hidden rounded-[24px] desktop:h-[260px] ${
                     vis.isPhoto ? "bg-surface" : "bg-blanc p-[24px]"
                   }`}
                 >
@@ -199,12 +205,15 @@ async function ArticleContent({
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                     />
                   ) : (
-                    <Product3DPreview
-                      src={vis.src}
-                      alt={item.title}
-                      sizes="215px"
-                      className="h-[180px] w-[180px] desktop:h-[215px] desktop:w-[215px]"
-                    />
+                    <div className="relative h-[160px] w-[160px] transition-transform duration-300 group-hover:scale-[1.04]">
+                      <Image
+                        src={vis.src}
+                        alt={item.title}
+                        fill
+                        sizes="160px"
+                        className="object-contain"
+                      />
+                    </div>
                   )}
                 </div>
 

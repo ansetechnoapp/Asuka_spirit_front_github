@@ -40,7 +40,7 @@ export function ProductsSection() {
             </svg>
             <div className="absolute inset-0" style={{ clipPath: "url(#as-watch-background-clip)" }}>
               <Image
-                src="/images/gradients/Pêche.svg"
+                src="/assets/figma/img-mega-menu-montres-subtract-25cc37ef.png"
                 alt=""
                 fill
                 sizes="(max-width: 1024px) 90vw, 668px"
@@ -77,9 +77,14 @@ export function ProductsSection() {
               <br className="hidden xl:block" />
               créent le futur.
             </p>
-            <div className="mt-[28px] flex flex-wrap items-center gap-x-1 gap-y-2 md:max-xl:mt-[20px] md:max-xl:gap-x-[20px] xl:mt-[38px]">
-              <AddToCartButton productId="as-watch-3" className="min-w-[200px] md:max-xl:h-[48px] md:max-xl:min-w-[172px] md:max-xl:rounded-[10px] md:max-xl:px-4 md:max-xl:text-[13px]" />
-              <TextArrowLink href="/boutique/as-watch-3" className="md:hidden xl:hidden md:max-xl:!inline-flex"><span className="md:hidden">Voir la montre</span><span className="hidden md:inline xl:hidden">Voir la montre</span></TextArrowLink>
+            <div className="mt-[28px] flex flex-wrap items-center gap-x-5 gap-y-2 md:max-xl:mt-[20px] md:max-xl:gap-x-[20px] xl:mt-[38px]">
+              <AddToCartButton
+                productId="as-watch-3"
+                className="min-w-[200px] max-md:!h-[48px] max-md:!min-w-[172px] max-md:!rounded-[12px] max-md:!px-4 max-md:!text-[14px] md:max-xl:h-[48px] md:max-xl:min-w-[172px] md:max-xl:rounded-[10px] md:max-xl:px-4 md:max-xl:text-[13px]"
+              />
+              <TextArrowLink href="/boutique/as-watch-3" className="max-md:!text-[14px] xl:hidden">
+                Voir la montre
+              </TextArrowLink>
             </div>
           </div>
         </article>

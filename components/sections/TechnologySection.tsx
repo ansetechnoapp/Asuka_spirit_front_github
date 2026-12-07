@@ -25,10 +25,10 @@ export function TechnologySection() {
             <p className="mt-[28px] max-w-[460px] text-[15px] font-normal leading-[1.42] text-[#222222] sm:text-[17px] md:mt-[40px] md:text-[20px] md:max-xl:!max-w-none md:max-xl:!mt-[26px] md:max-xl:!text-[24px] md:max-xl:!leading-[1.5] md:max-xl:!text-[#737373]">
               Conçu au cœur de l’innovation, Asuka Spirit fusionne puissance brute et design raffiné pour créer les outils de demain, accessibles dès aujourd’hui.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-1 gap-y-2 md:hidden md:max-xl:!mt-[25px] md:max-xl:!flex md:max-xl:!gap-x-[24px]">
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 md:hidden md:max-xl:!mt-[25px] md:max-xl:!flex md:max-xl:!gap-x-[24px]">
               <PrimaryButton
                 href="/boutique"
-                className="h-[56px] min-w-[190px] !px-2 !text-[13px] md:max-xl:!h-[60px] md:max-xl:!min-w-[245px] md:max-xl:!rounded-[14px] md:max-xl:!px-6 md:max-xl:!text-[16px]"
+                className="h-[48px] min-w-[190px] !rounded-[12px] !px-4 !text-[14px] md:max-xl:!h-[60px] md:max-xl:!min-w-[245px] md:max-xl:!rounded-[14px] md:max-xl:!px-6 md:max-xl:!text-[16px]"
               >
                 Découvrir la gamme
               </PrimaryButton>

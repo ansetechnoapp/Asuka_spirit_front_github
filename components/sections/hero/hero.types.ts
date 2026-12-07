@@ -26,7 +26,9 @@ export interface HeroData {
     bicepsSrc: string;
   };
   product: {
+    productId: string;
     title: string;
+    desktopDescription: string;
     description: string;
     actionLabel: string;
     actionHref: string;

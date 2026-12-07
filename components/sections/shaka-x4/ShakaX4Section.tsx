@@ -25,7 +25,7 @@ export function ShakaX4Section() {
           <ShakaX4Desktop />
         </div>
 
-        <div className="mt-[28px] flex flex-wrap items-center gap-x-1 gap-y-2 max-md:ml-1 max-md:gap-x-2 md:max-xl:mt-[24px] md:max-xl:gap-x-5 xl:mt-[38px]">
+        <div className="mt-[28px] flex flex-wrap items-center gap-x-5 gap-y-2 max-md:ml-1 md:max-xl:mt-[24px] md:max-xl:gap-x-5 xl:mt-[38px]">
           <AddToCartButton
             productId={SHAKA_X4_DATA.productId}
             className="min-w-[200px] max-md:!h-[48px] max-md:!min-w-[172px] max-md:!rounded-[12px] max-md:!px-4 max-md:!text-[14px] md:max-xl:h-[48px] md:max-xl:min-w-[172px] md:max-xl:rounded-[10px] md:max-xl:px-4 md:max-xl:text-[13px] xl:min-w-[200px]"

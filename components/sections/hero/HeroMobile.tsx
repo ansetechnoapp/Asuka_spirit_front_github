@@ -100,19 +100,17 @@ export function HeroMobile({ data }: HeroPresentationProps) {
             />
           </div>
 
-          <div className="relative mt-5 rounded-[24px] bg-white p-6 text-left">
-            <div>
-              <h2 className="text-[32px] font-light leading-[1.06] text-[#222222]">
-                {data.product.title}
-              </h2>
-              <p className="mt-3 text-[16px] font-normal leading-[1.35] text-[#222222]">
-                {data.product.description}
-              </p>
-              <div className="mt-5">
-                <TextArrowLink href={data.product.actionHref}>
-                  {data.product.actionLabel}
-                </TextArrowLink>
-              </div>
+          <div className="relative mt-5 text-left">
+            <h2 className="text-[32px] font-light leading-[1.1] text-[#222222]">
+              {data.product.title}
+            </h2>
+            <p className="mt-3 text-[16px] font-normal leading-[1.5] text-[#222222]/70">
+              {data.product.description}
+            </p>
+            <div className="mt-3">
+              <TextArrowLink href={data.product.actionHref}>
+                {data.product.actionLabel}
+              </TextArrowLink>
             </div>
           </div>
         </div>

@@ -5,25 +5,21 @@ import { useState } from "react";
 const faq = [
   {
     question: "Quels sont les délais de livraison ?",
-    closedIcon: "plus" as const,
     answer:
       "Les commandes sont préparées sous 24 à 48 heures ouvrées et livrées sous 2 à 5 jours ouvrés selon votre zone.",
   },
   {
     question: "Les ordinateurs sont-ils garantis ?",
-    closedIcon: "plus" as const,
     answer:
-      "Oui, tous nos produits bénéficient d'une garantie constructeur de 1 an pièces et main d'œuvre. Nous proposons également des extensions de garantie jusqu'à 3 ans.",
+      "Oui, tous nos produits bénéficient d'une garantie constructeur de 2 ans pièces et main d'œuvre. Nous proposons également des extensions de garantie jusqu'à 3 ans.",
   },
   {
     question: "Puis-je tester les produits avant d'acheter ?",
-    closedIcon: "chevron" as const,
     answer:
       "Oui, vous pouvez découvrir et essayer nos gammes directement dans notre showroom ASUKA sur rendez-vous.",
   },
   {
     question: "Est-ce que Windows est déjà installé ?",
-    closedIcon: "chevron" as const,
     answer:
       "Oui, nos ordinateurs portables et stations de bureau sont livrés prêts à l’emploi avec un système d’exploitation préinstallé et activé.",
   },
@@ -73,10 +69,6 @@ export function FAQSection() {
                     {isOpen ? (
                       <svg viewBox="0 0 20 20" className="h-[16px] w-[16px]" fill="none" stroke="currentColor" strokeWidth="1.7">
                         <path d="M4 10h12" strokeLinecap="round" />
-                      </svg>
-                    ) : item.closedIcon === "chevron" ? (
-                      <svg viewBox="0 0 20 20" className="h-[16px] w-[16px]" fill="none" stroke="currentColor" strokeWidth="1.7">
-                        <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     ) : (
                       <svg viewBox="0 0 20 20" className="h-[16px] w-[16px]" fill="none" stroke="currentColor" strokeWidth="1.7">

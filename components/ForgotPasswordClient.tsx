@@ -55,7 +55,7 @@ export function ForgotPasswordClient() {
 
         <button
           type="submit"
-          className="inline-flex h-[42px] w-full items-center justify-center gap-[8px] rounded-[10px] bg-encre px-[20px] text-[14px] font-semibold leading-[14px] text-blanc transition-colors hover:bg-bouton-survol"
+          className="inline-flex h-[42px] w-full items-center justify-center gap-[8px] rounded-[10px] bg-encre px-[20px] text-[14px] font-semibold leading-[14px] text-blanc transition-colors duration-150 ease-out hover:bg-bouton-survol"
         >
           <SendIcon size={16} />
           <span>Recevoir le lien</span>
@@ -65,11 +65,11 @@ export function ForgotPasswordClient() {
       {sent && (
         <div
           role="status"
-          className="flex items-start gap-[12px] rounded-[14px] bg-[#E3F5EA] p-[16px]"
+          className="flex items-center gap-[12px] rounded-[14px] bg-[#E3F5EA] p-[16px]"
         >
           <CheckCircleIcon
             size={18}
-            className="mt-0.5 shrink-0 text-[#1E9E5A]"
+            className="shrink-0 text-[#1E9E5A]"
           />
           <p className="text-[14px] font-normal leading-[21px] text-encre-80">
             C’est parti ! Si un compte existe, le lien arrive dans quelques

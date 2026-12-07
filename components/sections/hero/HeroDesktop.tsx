@@ -1,8 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
+  AddToCartButton,
   CategoryPill,
   PrimaryButton,
-  TextArrowLink,
 } from "@/components/ui/AsukaUI";
 import { HeroVideo } from "./HeroVideo";
 import { pixelSnappedCenterStyle } from "./hero.utils";
@@ -109,16 +110,22 @@ export function HeroDesktop({ data }: HeroPresentationProps) {
             />
 
             <div className="flex w-[230px] flex-col gap-[23px]">
-              <h2 className="text-[48px] font-light leading-[1.06] text-[#222222]">
-                {data.product.title}
+              <h2 className="text-[48px] font-light uppercase leading-[1.06] text-[#222222]">
+                <Link
+                  href={data.product.actionHref}
+                  className="transition-opacity hover:opacity-75"
+                >
+                  {data.product.title}
+                </Link>
               </h2>
-              <p className="mt-0 text-[20px] font-normal leading-[1.35] text-[#222222]">
-                {data.product.description}
+              <p className="mt-0 text-[24px] font-normal leading-[1.22] text-[#222222]/80">
+                {data.product.desktopDescription}
               </p>
               <div className="mt-0">
-                <TextArrowLink href={data.product.actionHref}>
-                  {data.product.actionLabel}
-                </TextArrowLink>
+                <AddToCartButton
+                  productId={data.product.productId}
+                  className="min-w-[200px]"
+                />
               </div>
             </div>
           </div>
