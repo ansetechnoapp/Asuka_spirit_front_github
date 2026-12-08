@@ -12,7 +12,7 @@ export function ShakaX4Section() {
   return (
     <article
       id="lunettes"
-      className="relative flex flex-col gap-[18px] py-[48px] xl:grid xl:grid-cols-[560px_1fr] xl:items-center xl:gap-[64px] xl:py-0"
+      className="relative flex flex-col gap-[18px] py-[48px] xl:grid xl:grid-cols-[560px_1fr] xl:items-start xl:gap-[64px] xl:py-0"
     >
       <div className="relative order-2 flex flex-col items-start gap-[18px] xl:order-1 xl:h-[730px] xl:justify-start xl:gap-0 xl:pt-[117px]">
         <div className="md:hidden">
@@ -39,9 +39,9 @@ export function ShakaX4Section() {
         </div>
       </div>
 
-      {/* Visuel SHAKA X4 — Mobile (342x384.2 r:20) / Tablette (688x772.9 r:28) / Desktop (668x730) */}
-      <div className="relative order-1 aspect-[342/384.2] w-full overflow-hidden rounded-[20px] md:rounded-[28px] xl:order-2 xl:mx-auto xl:aspect-auto xl:h-[730px] xl:max-w-[668px] xl:overflow-visible xl:rounded-none">
-        {/* Forme Subtract exacte Figma (Mobile & Tablette : w 95.7%, h 93.23%, right 0, top 1.28%) */}
+      {/* Visuel SHAKA X4 — Mobile (342x384.2) / Tablette (688x772.9) / Desktop (697x783 Frame 1597886715) */}
+      <div className="relative order-1 aspect-[697/783] w-full overflow-hidden rounded-[18px] md:rounded-[36px] xl:order-2 xl:-mt-[10px] xl:ml-auto xl:max-w-[697px]">
+        {/* Forme Subtract exacte Figma (w 95.7%, h 93.23%, right 0, top 1.28%) */}
         <div className="pointer-events-none absolute right-0 top-[1.28%] h-[93.23%] w-[95.7%] xl:hidden">
           <Image
             src="/assets/figma/subtract-t-accueil-66-10830.png"
@@ -52,21 +52,7 @@ export function ShakaX4Section() {
           />
         </div>
 
-        {/* Lunettes SHAKA X4 — geometrie exacte Figma Mobile & Tablette (66:11061 / 66:10836) */}
-        <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-[20px] md:rounded-[28px] xl:hidden">
-          <div className="relative left-[17.43%] top-[-11.45%] h-[102.55%] w-[124.68%] origin-top-left rotate-[12.18deg]">
-            <Image
-              src={SHAKA_X4_DATA.imageSrc}
-              alt={SHAKA_X4_DATA.imageAlt}
-              fill
-              loading="eager"
-              sizes="(max-width: 767px) 100vw, 900px"
-              className="object-contain"
-            />
-          </div>
-        </div>
-
-        {/* Visuel Desktop (>= 1280px, inchange) */}
+        {/* Forme Subtract Desktop (>= 1280px) */}
         <svg aria-hidden="true" className="hidden h-0 w-0 xl:absolute xl:block">
           <defs>
             <clipPath
@@ -79,7 +65,7 @@ export function ShakaX4Section() {
         </svg>
 
         <div
-          className="absolute inset-0 hidden overflow-hidden xl:block"
+          className="pointer-events-none absolute right-0 top-[1.28%] hidden h-[93.23%] w-[95.7%] overflow-hidden xl:block"
           style={{ clipPath: "url(#shaka-background-clip)" }}
         >
           <Image
@@ -92,15 +78,20 @@ export function ShakaX4Section() {
           />
         </div>
 
-        <div className="relative z-10 hidden h-full w-full [clip-path:inset(0_0_0_-2%)] xl:block">
-          <Image
-            src={SHAKA_X4_DATA.imageSrc}
-            alt={SHAKA_X4_DATA.imageAlt}
-            fill
-            loading="eager"
-            sizes="1200px"
-            className="origin-[40%_53%] translate-x-[4%] translate-y-0 rotate-[12deg] scale-[1.16] object-contain object-right"
-          />
+        {/* Lunettes SHAKA X4 — geometrie exacte Figma Mobile, Tablette et Desktop */}
+        <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-[18px] md:rounded-[36px]">
+          <div className="relative left-[17.43%] top-[-11.45%] h-[102.55%] w-[124.68%] origin-top-left rotate-[12.18deg] overflow-hidden">
+            <div className="relative left-0 top-[-6.23%] h-[108.22%] w-full">
+              <Image
+                src={SHAKA_X4_DATA.imageSrc}
+                alt={SHAKA_X4_DATA.imageAlt}
+                fill
+                loading="eager"
+                sizes="(max-width: 767px) 115vw, (max-width: 1279px) 900px, 870px"
+                className="object-fill"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </article>
