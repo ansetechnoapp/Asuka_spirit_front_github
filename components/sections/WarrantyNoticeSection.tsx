@@ -2,9 +2,9 @@ export function WarrantyNoticeSection() {
   return (
     <section
       aria-label="Informations sur la garantie"
-      className="bg-[#F8F8F8] px-5 pb-[44px] pt-0 text-[#222222] md:px-8 md:pb-[56px] md:max-xl:px-[40px] desktop:px-10 desktop:pb-[64px] xl:px-0"
+      className="bg-[#F8F8F8] px-[24px] pb-[24px] pt-[8px] text-[#222222] md:px-[40px] md:pb-[24px] md:pt-[8px] xl:px-0 xl:pb-[64px] xl:pt-0"
     >
-      <div className="mx-auto max-w-[1316px] space-y-[20px] border-b border-[#D9D9D9] pb-[44px] text-[13.5px] font-normal leading-[1.45] text-[#222222] md:space-y-[22px] md:pb-[40px] md:text-[16px] md:max-xl:!space-y-[12px] md:max-xl:!text-[12.5px]">
+      <div className="mx-auto w-full max-w-[520px] space-y-[8px] text-[12px] font-normal leading-[1.4] text-[#222222]/70 md:max-w-[740px] xl:max-w-[1316px] xl:space-y-[22px] xl:border-b xl:border-[#222222]/30 xl:pb-[40px] xl:text-[16px] xl:leading-[1.45] xl:text-[#222222]">
         <p>
           Tout Client qui acquiert nos produits bénéficie de plein droit d&apos;une garantie de deux (2) années. Elle prend effet à compter du jour de l&apos;acquisition ou de livraison du produit et prend fin à compter du lendemain des deux (2) années couvertes par ladite garantie.
         </p>

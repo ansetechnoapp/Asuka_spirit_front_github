@@ -5,66 +5,64 @@ import {
   TextArrowLink,
 } from "@/components/ui/AsukaUI";
 import { HeroVideo } from "./HeroVideo";
-import { pixelSnappedCenterStyle } from "./hero.utils";
 import type { HeroPresentationProps } from "./hero.types";
 
 export function HeroTablet({ data }: HeroPresentationProps) {
   return (
-    <section className="relative overflow-hidden bg-[#F8F8F8] px-[40px] pb-16 pt-[70px]">
-      <div
-        className="relative mx-auto max-w-[1512px] text-center"
-        style={pixelSnappedCenterStyle(1512)}
-      >
-        <div className="pointer-events-none absolute left-[10%] top-[-44px] h-[64px] w-[64px]">
+    <section className="relative overflow-hidden bg-[#F8F8F8]">
+      {/* Bloc Hero — Figma T · Accueil (97:11330 / 66:10777 : pad 64/40/48/40, gap 20) */}
+      <div className="relative mx-auto w-full max-w-[820px] px-[40px] pb-[48px] pt-[64px] text-center">
+        {/* Heart-eyes (97:11331 : 69.1x69.1, rotate +30deg) */}
+        <div className="pointer-events-none absolute left-[13.2%] top-[23px] h-[69px] w-[69px]">
           <Image
             src={data.decorations.heartSrc}
             alt=""
             width={512}
             height={512}
             unoptimized
-            className="h-full w-full rotate-[15deg] object-contain"
+            className="h-full w-full rotate-[30deg] object-contain"
           />
         </div>
 
-        <div className="pointer-events-none absolute -right-[24px] top-[332px] h-[72px] w-[66px]">
+        {/* Muscle (97:11332 : 78.8x78.8, rotate -30deg) */}
+        <div className="pointer-events-none absolute right-[10.6%] top-[374px] h-[79px] w-[79px]">
           <Image
             src={data.decorations.bicepsSrc}
             alt=""
             width={512}
             height={512}
             unoptimized
-            className="h-full w-full -rotate-[15deg] object-contain"
+            className="h-full w-full -rotate-[30deg] object-contain"
           />
         </div>
 
-        <CategoryPill className="!h-[26px] !px-4 !text-[12px]">
-          {data.badges.tablet}
-        </CategoryPill>
+        <div className="relative z-10 flex flex-col items-center gap-[20px]">
+          <CategoryPill className="!h-[26px] !px-[14px] !text-[12px] !font-semibold !leading-[1.2]">
+            {data.badges.tablet}
+          </CategoryPill>
 
-        <h1 className="mx-auto mt-[24px] max-w-[900px] text-[clamp(60px,7.8vw,72px)] font-light leading-[1.03] tracking-[-0.01em] text-[#222222]">
-          {data.title.firstLine}{" "}
-          {data.title.connector}{" "}
-          <br />
-          {data.title.ending}
-        </h1>
+          <h1 className="w-full text-[64px] font-light leading-[1.05] tracking-normal text-[#222222]">
+            {data.title.firstLine} {data.title.connector}
+            <br />
+            {data.title.ending}
+          </h1>
 
-        <p className="mx-auto mt-[16px] max-w-[680px] text-[20px] font-normal leading-[1.42] text-[#222222]">
-          {data.description}
-        </p>
+          <p className="w-full text-[20px] font-light leading-[1.5] text-[#222222]/70">
+            {data.description}
+          </p>
 
-        <div className="mt-[19px]">
           <PrimaryButton
             href={data.primaryAction.href}
-            className="!h-[48px] !min-w-[208px] !rounded-[10px] !px-4 !text-[13px]"
+            className="!h-[48px] !min-w-[208px] !rounded-[12px] !bg-[#222222]/80 !px-[16px] !text-[16px] !font-semibold !leading-[24px] !tracking-[-0.02em] hover:!bg-[#222222]"
           >
             {data.primaryAction.label}
           </PrimaryButton>
         </div>
+      </div>
 
-        <div
-          className="relative mx-auto mt-[58px] max-w-[1344px]"
-          style={pixelSnappedCenterStyle(1344)}
-        >
+      {/* Bloc Shango R pro — Figma T · Accueil (66:10786 : pad 8/40/48/40, gap 20) */}
+      <div className="mx-auto flex w-full max-w-[820px] flex-col gap-[20px] px-[40px] pb-[48px] pt-[8px] text-left">
+        <div className="relative aspect-[688/489] w-full overflow-hidden rounded-[28px]">
           <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0">
             <defs>
               <clipPath
@@ -76,11 +74,8 @@ export function HeroTablet({ data }: HeroPresentationProps) {
             </defs>
           </svg>
           <div
-            className="relative h-[489px] overflow-hidden bg-[#1D1B1A]"
-            style={{
-              clipPath: "url(#hero-tablet-media-clip)",
-              borderRadius: 0,
-            }}
+            className="relative h-full w-full overflow-hidden bg-[#1D1B1A]"
+            style={{ clipPath: "url(#hero-tablet-media-clip)" }}
           >
             <HeroVideo
               src={data.video.src}
@@ -96,29 +91,27 @@ export function HeroTablet({ data }: HeroPresentationProps) {
               src={data.placeholderImageSrc}
               alt=""
               fill
-              sizes="(max-width: 1344px) 100vw, 1344px"
+              sizes="(max-width: 1279px) 740px, 688px"
               className="pointer-events-none object-cover object-left opacity-0 mix-blend-multiply"
             />
           </div>
+        </div>
 
-          <div className="relative -mx-[12px] mt-0 h-auto w-[calc(100%+24px)] bg-[#F8F8F8] pt-[28px] text-left">
-            <div>
-              <h2 className="text-[56px] font-light leading-[1.12] text-[#222222]">
-                {data.product.title}
-              </h2>
-              <p className="mt-[24px] text-[25px] font-light leading-[1.5] text-[#737373]">
-                {data.product.description}
-              </p>
-              <div className="mt-[28px]">
-                <TextArrowLink
-                  href={data.product.actionHref}
-                  className="!text-[18px]"
-                >
-                  {data.product.actionLabel}
-                </TextArrowLink>
-              </div>
-            </div>
-          </div>
+        <h2 className="text-[48px] font-light leading-[1.1] tracking-normal text-[#222222]">
+          {data.product.title}
+        </h2>
+
+        <p className="text-[20px] font-light leading-[1.5] text-[#222222]/70">
+          {data.product.description}
+        </p>
+
+        <div>
+          <TextArrowLink
+            href={data.product.actionHref}
+            className="!min-h-0 !text-[14px] !font-semibold !leading-[1.5] [&>svg]:h-[16px] [&>svg]:w-[16px]"
+          >
+            {data.product.actionLabel}
+          </TextArrowLink>
         </div>
       </div>
     </section>

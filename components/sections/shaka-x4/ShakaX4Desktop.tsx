@@ -16,7 +16,7 @@ export function ShakaX4Desktop() {
         <br />
         {SHAKA_X4_DATA.desktopTitle[1]}
       </h2>
-      <p className="mt-[34px] text-[40px] font-light leading-[1.2] text-[#222222]">
+      <p className="mt-[32px] text-[48px] font-normal leading-[1.2] text-[#222222]">
         {SHAKA_X4_DATA.desktopDescriptionLines[0]}
         <br />
         {SHAKA_X4_DATA.desktopDescriptionLines[1]}

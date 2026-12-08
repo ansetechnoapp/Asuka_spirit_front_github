@@ -28,10 +28,11 @@ function CtaGradientLayer({
 
 export function FinalCTASection() {
   return (
-    <section id="cta" className="bg-[#F8F8F8] px-5 pb-[72px] pt-[84px] md:pb-[96px] md:pt-[112px] md:max-xl:px-[40px] md:max-xl:pt-[32px] md:max-xl:pb-[40px] xl:px-0 xl:pb-[110px] xl:pt-[150px]">
-      <div
-        className="relative mx-auto flex min-h-[420px] max-w-[1316px] flex-col items-center justify-center overflow-hidden rounded-[24px] px-5 py-[56px] text-center md:min-h-[520px] md:px-6 md:py-[76px] md:max-xl:!h-[314px] md:max-xl:!min-h-0 md:max-xl:!px-[24px] md:max-xl:!py-[24px] lg:h-[642px]"
-      >
+    <section
+      id="cta"
+      className="bg-[#F8F8F8] px-[24px] py-[48px] md:px-[40px] md:py-[48px] xl:px-0 xl:pb-[110px] xl:pt-[150px]"
+    >
+      <div className="relative mx-auto flex w-full max-w-[520px] flex-col items-center justify-center overflow-hidden rounded-[24px] px-[24px] py-[40px] text-center md:max-w-[740px] md:px-[24px] md:py-[56px] xl:h-[642px] xl:max-w-[1316px] xl:rounded-[36px] xl:px-6 xl:py-[76px]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <CtaGradientLayer className="absolute inset-0 h-full w-full" asset="cta-1.svg" />
           <CtaGradientLayer
@@ -44,23 +45,28 @@ export function FinalCTASection() {
           />
         </div>
 
-        <div className="relative z-10 flex flex-col items-center">
-          <CategoryPill className="bg-[#F2F2F2] md:max-xl:!h-[24px] md:max-xl:!px-3 md:max-xl:!text-[11px]">Prêt à passer</CategoryPill>
+        <div className="relative z-10 flex w-full flex-col items-center gap-[18px] xl:gap-0">
+          <CategoryPill className="!h-[26px] !bg-white !px-[12px] !text-[12px] !font-semibold !leading-[1.2] xl:!h-[32px] xl:!bg-[#E9E9E9] xl:!px-[18px] xl:!text-[16px] xl:!font-normal">
+            Prêt à passer
+          </CategoryPill>
 
-          <h2 className="mt-[24px] text-[clamp(38px,6.35vw,96px)] font-light leading-[1.03] tracking-[-0.01em] text-white md:mt-[30px] md:max-xl:!mt-[14px] md:max-xl:!text-[clamp(44px,6.35vw,52px)]">
+          <h2 className="w-full text-[32px] font-light leading-[1.1] tracking-normal text-white md:text-[48px] xl:mt-[30px] xl:text-[clamp(38px,6.35vw,96px)] xl:leading-[1.03] xl:tracking-[-0.01em]">
             AU NIVEAU
             <br className="md:hidden xl:block" />
-            SUPÉRIEUR ?
+            {" "}SUPÉRIEUR ?
           </h2>
 
-          <p className="mt-[22px] max-w-[520px] text-[14px] font-normal leading-[1.4] text-white md:mt-[28px] md:text-[20px] md:max-xl:!mt-[12px] md:max-xl:!max-w-full md:max-xl:!text-[14px]">
+          <p className="w-full text-[14px] font-normal leading-[1.5] text-white xl:mt-[28px] xl:max-w-[520px] xl:text-[20px] xl:leading-[1.4]">
             Ne vous contentez pas de suivre le progrès.
-            <br className="hidden sm:block md:hidden xl:block" />
-            Soyez celui qui le crée avec Asuka Spirit.
+            <br className="hidden xl:block" />
+            {" "}Soyez celui qui le crée avec Asuka Spirit.
           </p>
 
-          <div className="mt-[26px] md:mt-[34px] md:max-xl:!mt-[14px]">
-            <PrimaryButton href="/contact" className="min-w-[180px] md:max-xl:!h-[48px] md:max-xl:!text-[13px]">
+          <div className="xl:mt-[34px]">
+            <PrimaryButton
+              href="/contact"
+              className="!h-[48px] !min-w-[154px] !rounded-[12px] !bg-[#222222]/80 !px-[16px] !text-[16px] !font-semibold !leading-[24px] !tracking-[-0.02em] hover:!bg-[#222222] xl:!h-[64px] xl:!min-w-[184px] xl:!rounded-[16px] xl:!px-[22px] xl:!text-[18px] xl:!tracking-normal"
+            >
               Nous contacter
             </PrimaryButton>
           </div>

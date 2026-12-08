@@ -7,7 +7,7 @@ export const SHAKA_X4_DATA = {
   desktopDescriptionLines: ["L’avenir se porte", "sur le nez"],
   actionHref: "/boutique/shaka-x4",
   actionLabel: "Voir les lunettes",
-  backgroundSrc: "/images/gradients/lilas-orange.png",
+  backgroundSrc: "/assets/figma/img-degrades-signature-lilas-orange-09fc5da6.png",
   imageSrc: "/images/products/lunettes.png",
   imageAlt: "Lunettes connectées SHAKA X4",
 } as const;

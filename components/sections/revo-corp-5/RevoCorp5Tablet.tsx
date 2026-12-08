@@ -6,19 +6,22 @@ import { REVO_CORP_5_DATA } from "./revo-corp-5.data";
 
 export function RevoCorp5Tablet() {
   return (
-    <div className="mt-[104px] px-[14px] pt-[8px]">
-      <h2 className="whitespace-nowrap text-[70px] font-light leading-[1.08] tracking-[-0.01em] text-[#222222]">
+    <div className="flex flex-col gap-[18px]">
+      <h2 className="text-[64px] font-light leading-[1.05] tracking-normal text-[#222222]">
         {REVO_CORP_5_DATA.title}
       </h2>
-      <p className="mt-[23px] text-[21.5px] font-light leading-[1.2] text-[#777777]">
+      <p className="text-[20px] font-light leading-[1.5] text-[#222222]/70">
         {REVO_CORP_5_DATA.description}
       </p>
-      <div className="mt-[20px] flex flex-wrap items-center gap-x-5 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-[20px] gap-y-2">
         <AddToCartButton
           productId={REVO_CORP_5_DATA.productId}
-          className="!h-[52px] !min-w-[183px] !rounded-[12px] !px-4 !text-[16px]"
+          className="!h-[48px] !min-w-[171px] !rounded-[12px] !bg-[#222222]/80 !px-[16px] !text-[16px] !font-semibold !leading-[24px] !tracking-[-0.02em] hover:!bg-[#222222]"
         />
-        <TextArrowLink href={REVO_CORP_5_DATA.actionHref} className="!text-[15px]">
+        <TextArrowLink
+          href={REVO_CORP_5_DATA.actionHref}
+          className="!min-h-0 !text-[14px] !font-semibold !leading-[1.5] [&>svg]:h-[16px] [&>svg]:w-[16px]"
+        >
           {REVO_CORP_5_DATA.actionLabel}
         </TextArrowLink>
       </div>

@@ -3,95 +3,13 @@ import Link from "next/link";
 
 export function BrandSection() {
   return (
-    <section id="services" className="relative overflow-hidden bg-[#F8F8F8] pt-0 md:h-[760px] md:pt-0 lg:h-[840px] md:max-xl:!h-auto xl:h-[940px]">
-      <div className="relative mx-auto flex h-full w-full flex-col md:block md:max-xl:flex md:max-xl:h-auto md:max-xl:w-full md:max-xl:max-w-[1324px]">
-        {/* Mobile text panel follows the photo; Tablet/Desktop copy overlays its upper fade */}
-        <div className="relative z-10 order-2 mx-auto w-full max-w-[1324px] bg-[#0A0A0A] px-5 pb-8 pt-7 text-white md:order-none md:flex md:h-full md:flex-col md:justify-between md:bg-transparent md:px-8 md:pb-[64px] md:pt-[56px] md:text-[#222222] md:max-xl:!-mt-px md:max-xl:!order-2 md:max-xl:!h-auto md:max-xl:!max-w-none md:max-xl:!bg-[#0A0A0A] md:max-xl:!px-[80px] md:max-xl:!pb-[40px] md:max-xl:!pt-[36px] md:max-xl:!text-white xl:px-0 xl:pb-[74px] xl:pt-[78px]">
-          <div className="max-w-[380px] md:ml-[80px] lg:ml-[180px] md:max-xl:!ml-0 md:max-xl:max-w-none xl:ml-[298px]">
-            <h2 className="text-[clamp(40px,9.8vw,48px)] font-light leading-[1.03] tracking-[-0.01em] text-white md:text-[#222222] md:max-xl:!text-[48px] md:max-xl:!text-white xl:text-[clamp(40px,6.35vw,96px)]">
-              DR<span className="text-[#F73030]">.</span>{" "}
-              <br className="hidden xl:block" />
-              ASUKA
-            </h2>
-            <p className="mt-[22px] text-[15px] font-normal leading-[1.42] text-white sm:text-[17px] md:mt-[32px] md:text-[20px] md:text-[#222222] md:max-xl:!mt-[20px] md:max-xl:!text-[17px] md:max-xl:!text-white">
-              Spécialiste en réparation d’appareils électroniques. Un service professionnel, rapide et de confiance pour tous vos appareils.
-            </p>
-
-            <div className="mt-6 flex items-center gap-4 rounded-[16px] bg-white px-4 py-[18px] text-[#222222] md:hidden md:max-xl:!mt-[24px] md:max-xl:!flex md:max-xl:rounded-[14px] md:max-xl:!px-4 md:max-xl:!py-[14px]">
-              <Image
-                src="/images/brand/kaspersky-logo.png"
-                alt="Kaspersky"
-                width={1280}
-                height={265}
-                loading="eager"
-                className="h-[20px] w-[100px] shrink-0 object-contain object-left"
-              />
-              <p className="text-[13px] font-medium leading-[1.35]">
-                Antivirus inclus dans votre abonnement Dr. Asuka
-              </p>
-            </div>
-
-            <Link
-              href="/services#docteur-asuka"
-              className="mt-[20px] inline-flex items-center gap-2 text-[14px] font-medium text-white transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:hidden md:max-xl:!inline-flex"
-            >
-              <span>Prendre rendez-vous</span>
-              <svg
-                viewBox="0 0 24 24"
-                className="h-[14px] w-[14px]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M6 18 18 6" />
-                <path d="M8 6h10v10" />
-              </svg>
-            </Link>
-          </div>
-
-          {/* Tablet/Desktop Kaspersky card bottom-right */}
-          <div className="hidden flex-col items-end md:flex md:max-xl:!hidden">
-            <div className="w-[171px] rounded-[16px] bg-white/95 p-[18px] text-[#222222] shadow-[0_12px_32px_rgba(0,0,0,0.18)] backdrop-blur-md">
-              <Image
-                src="/images/brand/kaspersky-logo.png"
-                alt="Kaspersky"
-                width={1280}
-                height={265}
-                loading="eager"
-                className="h-[19px] w-auto object-contain object-left"
-              />
-              <p className="mt-[14px] text-[13.5px] font-medium leading-[1.35] text-[#222222]">
-                Antivirus inclus dans votre abonnement Dr. Asuka
-              </p>
-            </div>
-
-            <Link
-              href="/services#docteur-asuka"
-              className="mt-[24px] inline-flex items-center gap-2 text-[14px] font-normal text-white transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              <span>Prendre rendez-vous</span>
-              <svg
-                viewBox="0 0 24 24"
-                className="h-[14px] w-[14px]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M6 18 18 6" />
-                <path d="M8 6h10v10" />
-              </svg>
-            </Link>
-          </div>
-        </div>
-
-        {/* Full-width photo on mobile; full backdrop behind the content on md+ */}
-        <div className="relative order-1 h-[360px] sm:h-[420px] md:order-none md:pointer-events-none md:absolute md:left-1/2 md:bottom-0 md:top-[150px] md:h-auto md:w-full md:-translate-x-1/2 md:max-xl:!relative md:max-xl:!order-1 md:max-xl:!left-auto md:max-xl:!bottom-auto md:max-xl:!top-auto md:max-xl:!h-auto md:max-xl:!min-h-[450px] md:max-xl:!aspect-[1.58] md:max-xl:!w-full md:max-xl:!translate-x-0 xl:top-[160px]">
+    <section
+      id="services"
+      className="relative overflow-hidden bg-[#F8F8F8] xl:h-[940px]"
+    >
+      <div className="relative mx-auto flex w-full flex-col xl:block xl:h-full">
+        {/* Photo pleine largeur : Mobile 390x215 (66:11088) / Tablette 768x431 (66:10863) / Desktop backdrop */}
+        <div className="relative order-1 aspect-[390/215] w-full overflow-hidden md:aspect-[768/431] xl:pointer-events-none xl:absolute xl:bottom-0 xl:left-1/2 xl:top-[160px] xl:order-none xl:aspect-auto xl:h-auto xl:w-full xl:-translate-x-1/2">
           <Image
             src="/images/services/repair-service.png"
             alt="Réparation de précision d’un appareil électronique par Dr. Asuka"
@@ -102,12 +20,99 @@ export function BrandSection() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0"
+            className="absolute inset-0 hidden xl:block"
             style={{
               background:
-                "linear-gradient(180deg, #F8F8F8 0%, rgba(248,248,248,0.85) 8%, rgba(248,248,248,0) 24%, rgba(10,10,10,0) 68%, #0A0A0A 100%)",
+                "linear-gradient(180deg, #F8F8F8 0%, rgba(248,248,248,0.85) 8%, rgba(248,248,248,0) 24%, rgba(9,9,9,0) 68%, #090909 100%)",
             }}
           />
+        </div>
+
+        {/* Panneau Dr. Asuka — Mobile (66:11087: pad 48/24) / Tablette (66:10862: pad 64/40) / Desktop overlay */}
+        <div className="relative z-10 order-2 -mt-px w-full bg-[#090909] px-[24px] py-[48px] text-white md:px-[40px] md:py-[64px] xl:order-none xl:mx-auto xl:mt-0 xl:flex xl:h-full xl:max-w-[1324px] xl:flex-col xl:justify-between xl:bg-transparent xl:px-0 xl:pb-[74px] xl:pt-[78px] xl:text-[#222222]">
+          <div className="mx-auto flex w-full max-w-[520px] flex-col gap-[20px] md:max-w-[740px] xl:ml-[298px] xl:mr-0 xl:block xl:max-w-[380px]">
+            <h2 className="text-[40px] font-light leading-[1.05] tracking-normal text-white md:text-[64px] xl:text-[clamp(40px,6.35vw,96px)] xl:leading-[1.03] xl:tracking-[-0.01em] xl:text-[#222222]">
+              DR<span className="xl:text-[#F73030]">.</span>{" "}
+              <br className="hidden xl:block" />
+              ASUKA
+            </h2>
+
+            <p className="text-[16px] font-normal leading-[1.5] text-white md:text-[20px] md:font-light xl:mt-[32px] xl:text-[20px] xl:font-normal xl:leading-[1.42] xl:text-[#222222]">
+              Spécialiste en réparation d’appareils électroniques. Un service professionnel, rapide et de confiance pour tous vos appareils.
+            </p>
+
+            {/* Carte Kaspersky Mobile & Tablette — Figma 66:11092 / 66:10867 (r:16, p:16, gap:12) */}
+            <div className="flex items-center gap-[12px] rounded-[16px] bg-white p-[16px] text-[#222222] xl:hidden">
+              <Image
+                src="/images/brand/kaspersky-logo.png"
+                alt="Kaspersky"
+                width={1280}
+                height={265}
+                loading="eager"
+                className="h-[18.3px] w-[96px] shrink-0 object-contain object-left"
+              />
+              <p className="text-[14px] font-semibold leading-[1.5]">
+                Antivirus inclus dans votre abonnement Dr. Asuka
+              </p>
+            </div>
+
+            <Link
+              href="/services#docteur-asuka"
+              className="inline-flex w-fit items-center gap-[8px] text-[14px] font-semibold leading-[1.5] text-white transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white xl:hidden"
+            >
+              <span>Prendre rendez-vous</span>
+              <svg
+                viewBox="0 0 24 24"
+                className="h-[16px] w-[16px]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6" />
+                <path d="M8 6h10v10" />
+              </svg>
+            </Link>
+          </div>
+
+          {/* Carte Kaspersky Desktop (>= 1280px, Figma 1:89) */}
+          <div className="hidden flex-col items-end xl:flex">
+            <div className="w-[171px] rounded-[16px] bg-white p-[16px] text-[#222222] shadow-[0_12px_32px_rgba(0,0,0,0.18)]">
+              <Image
+                src="/images/brand/kaspersky-logo.png"
+                alt="Kaspersky"
+                width={1280}
+                height={265}
+                loading="eager"
+                className="h-[18.3px] w-[96px] object-contain object-left"
+              />
+              <p className="mt-[12px] text-[14px] font-semibold leading-[1.5] text-[#222222]">
+                Antivirus inclus dans votre abonnement Dr. Asuka
+              </p>
+            </div>
+
+            <Link
+              href="/services#docteur-asuka"
+              className="mt-[32px] inline-flex items-center gap-[8px] text-[14px] font-semibold leading-[1.5] text-white transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <span>Prendre rendez-vous</span>
+              <svg
+                viewBox="0 0 24 24"
+                className="h-[16px] w-[16px]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6" />
+                <path d="M8 6h10v10" />
+              </svg>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

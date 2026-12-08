@@ -41,7 +41,7 @@ export function HeroDesktop({ data }: HeroPresentationProps) {
         <CategoryPill>
           <span>
             {data.badges.desktopPrefix}
-            <span className="text-[#F88131]">{data.badges.desktopYear}</span>
+            <span className="text-[#F78030]">{data.badges.desktopYear}</span>
             {data.badges.desktopSuffix}
           </span>
         </CategoryPill>
@@ -54,7 +54,7 @@ export function HeroDesktop({ data }: HeroPresentationProps) {
           {data.title.ending}
         </h1>
 
-        <p className="mx-auto mt-[46px] max-w-[680px] text-[20px] font-normal leading-[1.42] text-[#222222]">
+        <p className="mx-auto mt-[46px] max-w-[708px] text-[20px] font-normal leading-[1.42] text-[#222222]">
           {data.description}
         </p>
 

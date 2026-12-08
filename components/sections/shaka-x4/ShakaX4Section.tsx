@@ -12,10 +12,10 @@ export function ShakaX4Section() {
   return (
     <article
       id="lunettes"
-      className="relative grid grid-cols-1 items-center gap-[6px] md:items-stretch md:max-xl:gap-[110px] xl:grid-cols-[560px_1fr] xl:gap-[64px]"
+      className="relative flex flex-col gap-[18px] py-[48px] xl:grid xl:grid-cols-[560px_1fr] xl:items-center xl:gap-[64px] xl:py-0"
     >
-      <div className="relative order-2 flex flex-col items-start xl:order-1 xl:justify-center xl:pt-[50px]">
-        <div className="max-md:ml-1 md:hidden">
+      <div className="relative order-2 flex flex-col items-start gap-[18px] xl:order-1 xl:h-[730px] xl:justify-start xl:gap-0 xl:pt-[117px]">
+        <div className="md:hidden">
           <ShakaX4Mobile />
         </div>
         <div className="hidden md:block xl:hidden">
@@ -25,22 +25,49 @@ export function ShakaX4Section() {
           <ShakaX4Desktop />
         </div>
 
-        <div className="mt-[28px] flex flex-wrap items-center gap-x-5 gap-y-2 max-md:ml-1 md:max-xl:mt-[24px] md:max-xl:gap-x-5 xl:mt-[38px]">
+        <div className="flex flex-wrap items-center gap-x-[20px] gap-y-2 xl:mt-[38px]">
           <AddToCartButton
             productId={SHAKA_X4_DATA.productId}
-            className="min-w-[200px] max-md:!h-[48px] max-md:!min-w-[172px] max-md:!rounded-[12px] max-md:!px-4 max-md:!text-[14px] md:max-xl:h-[48px] md:max-xl:min-w-[172px] md:max-xl:rounded-[10px] md:max-xl:px-4 md:max-xl:text-[13px] xl:min-w-[200px]"
+            className="max-xl:!h-[48px] max-xl:!min-w-[171px] max-xl:!rounded-[12px] max-xl:!bg-[#222222]/80 max-xl:!px-[16px] max-xl:!text-[16px] max-xl:!font-semibold max-xl:!leading-[24px] max-xl:!tracking-[-0.02em] max-xl:hover:!bg-[#222222] xl:min-w-[200px]"
           />
           <TextArrowLink
             href={SHAKA_X4_DATA.actionHref}
-            className="max-md:!text-[14px] md:max-xl:!text-[15px] xl:hidden"
+            className="!min-h-0 !text-[14px] !font-semibold !leading-[1.5] [&>svg]:h-[16px] [&>svg]:w-[16px] xl:hidden"
           >
             {SHAKA_X4_DATA.actionLabel}
           </TextArrowLink>
         </div>
       </div>
 
-      <div className="relative order-1 mx-auto h-auto aspect-[0.89] w-full max-w-[520px] max-md:ml-[18px] max-md:mr-0 max-md:w-[calc(100%-18px)] md:max-xl:h-[583px] md:max-xl:max-w-[688px] xl:order-2 xl:aspect-auto xl:h-[730px] xl:max-w-[668px]">
-        <svg aria-hidden="true" className="absolute h-0 w-0">
+      {/* Visuel SHAKA X4 — Mobile (342x384.2 r:20) / Tablette (688x772.9 r:28) / Desktop (668x730) */}
+      <div className="relative order-1 aspect-[342/384.2] w-full overflow-hidden rounded-[20px] md:rounded-[28px] xl:order-2 xl:mx-auto xl:aspect-auto xl:h-[730px] xl:max-w-[668px] xl:overflow-visible xl:rounded-none">
+        {/* Forme Subtract exacte Figma (Mobile & Tablette : w 95.7%, h 93.23%, right 0, top 1.28%) */}
+        <div className="pointer-events-none absolute right-0 top-[1.28%] h-[93.23%] w-[95.7%] xl:hidden">
+          <Image
+            src="/assets/figma/subtract-t-accueil-66-10830.png"
+            alt=""
+            fill
+            sizes="(max-width: 767px) 92vw, 740px"
+            className="object-fill"
+          />
+        </div>
+
+        {/* Lunettes SHAKA X4 — geometrie exacte Figma Mobile & Tablette (66:11061 / 66:10836) */}
+        <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-[20px] md:rounded-[28px] xl:hidden">
+          <div className="relative left-[17.43%] top-[-11.45%] h-[102.55%] w-[124.68%] origin-top-left rotate-[12.18deg]">
+            <Image
+              src={SHAKA_X4_DATA.imageSrc}
+              alt={SHAKA_X4_DATA.imageAlt}
+              fill
+              loading="eager"
+              sizes="(max-width: 767px) 100vw, 900px"
+              className="object-contain"
+            />
+          </div>
+        </div>
+
+        {/* Visuel Desktop (>= 1280px, inchange) */}
+        <svg aria-hidden="true" className="hidden h-0 w-0 xl:absolute xl:block">
           <defs>
             <clipPath
               id="shaka-background-clip"
@@ -52,7 +79,7 @@ export function ShakaX4Section() {
         </svg>
 
         <div
-          className="absolute inset-0 overflow-hidden"
+          className="absolute inset-0 hidden overflow-hidden xl:block"
           style={{ clipPath: "url(#shaka-background-clip)" }}
         >
           <Image
@@ -60,25 +87,19 @@ export function ShakaX4Section() {
             alt=""
             fill
             loading="eager"
-            sizes="(max-width: 1024px) 90vw, 668px"
+            sizes="668px"
             className="scale-x-[-1] object-cover"
           />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0"
-            style={{ backgroundColor: "rgb(255 255 255 / 20%)" }}
-          />
-          <div className="asuka-grain absolute inset-0" />
         </div>
 
-        <div className="relative z-10 h-full w-full [clip-path:inset(0_0_0_-2%)] md:max-xl:[clip-path:inset(0_0_-15%_-2%)]">
+        <div className="relative z-10 hidden h-full w-full [clip-path:inset(0_0_0_-2%)] xl:block">
           <Image
             src={SHAKA_X4_DATA.imageSrc}
             alt={SHAKA_X4_DATA.imageAlt}
             fill
             loading="eager"
-            sizes="(max-width: 1024px) 90vw, 1200px"
-            className="object-contain object-right max-md:origin-center max-md:scale-x-[1.44] max-md:scale-y-[1.08] max-md:rotate-[4deg] max-md:translate-x-[15%] max-md:translate-y-[-2%] max-md:object-center md:max-xl:origin-[40%_53%] md:max-xl:scale-[1.32] md:max-xl:rotate-[12deg] md:max-xl:translate-x-[6%] md:max-xl:translate-y-[4%] xl:origin-[40%_53%] xl:scale-[1.16] xl:rotate-[12deg] xl:translate-x-[4%] xl:translate-y-0"
+            sizes="1200px"
+            className="origin-[40%_53%] translate-x-[4%] translate-y-0 rotate-[12deg] scale-[1.16] object-contain object-right"
           />
         </div>
       </div>
