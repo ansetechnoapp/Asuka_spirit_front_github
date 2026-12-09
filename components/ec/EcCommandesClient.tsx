@@ -13,7 +13,7 @@ import {
   SearchIcon,
   TruckIcon,
 } from "@/components/Icons";
-import { DownloadIcon } from "@/components/ec/EcIcons";
+import { FileEarmarkArrowDownIcon } from "@/components/ec/EcIcons";
 
 type OrderTab = "toutes" | "en-cours" | "livrees" | "annulees";
 
@@ -87,7 +87,7 @@ export function EcCommandesClient() {
           }
           className="inline-flex h-[44px] items-center gap-[8px] rounded-[10px] border border-encre bg-blanc px-[20px] text-[14px] font-semibold leading-[14px] text-encre transition-colors hover:bg-surface"
         >
-          <DownloadIcon size={16} />
+          <FileEarmarkArrowDownIcon size={16} />
           <span>Exporter</span>
         </button>
       </div>
@@ -365,7 +365,7 @@ export function EcCommandesClient() {
                       }
                       className="inline-flex items-center gap-[6px] font-semibold text-encre hover:opacity-70"
                     >
-                      <DownloadIcon size={14} />
+                      <FileEarmarkArrowDownIcon size={14} />
                       <span>Facture</span>
                     </button>
                   </td>

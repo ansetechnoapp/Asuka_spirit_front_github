@@ -7,7 +7,7 @@ import {
   ToolsIcon,
   WalletIcon,
 } from "@/components/Icons";
-import { DownloadIcon, WifiIcon } from "@/components/ec/EcIcons";
+import { FileEarmarkArrowDownIcon, WifiIcon } from "@/components/ec/EcIcons";
 
 interface ServiceCardItem {
   id: string;
@@ -291,7 +291,7 @@ export function EcServicesClient() {
                       }
                       className="inline-flex items-center gap-[6px] font-semibold text-encre hover:opacity-70"
                     >
-                      <DownloadIcon size={14} />
+                      <FileEarmarkArrowDownIcon size={14} />
                       <span>PDF</span>
                     </button>
                   </td>

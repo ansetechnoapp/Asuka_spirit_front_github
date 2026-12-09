@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRightIcon } from "@/components/Icons";
 
 export function BrandSection() {
   return (
@@ -61,19 +62,7 @@ export function BrandSection() {
               className="inline-flex w-fit items-center gap-[8px] text-[14px] font-semibold leading-[1.5] text-white transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white xl:hidden"
             >
               <span>Prendre rendez-vous</span>
-              <svg
-                viewBox="0 0 24 24"
-                className="h-[16px] w-[16px]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M6 18 18 6" />
-                <path d="M8 6h10v10" />
-              </svg>
+              <ArrowUpRightIcon size={16} />
             </Link>
           </div>
 
@@ -98,19 +87,7 @@ export function BrandSection() {
               className="mt-[32px] inline-flex items-center gap-[8px] text-[14px] font-semibold leading-[1.5] text-white transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <span>Prendre rendez-vous</span>
-              <svg
-                viewBox="0 0 24 24"
-                className="h-[16px] w-[16px]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M6 18 18 6" />
-                <path d="M8 6h10v10" />
-              </svg>
+              <ArrowUpRightIcon size={16} />
             </Link>
           </div>
         </div>

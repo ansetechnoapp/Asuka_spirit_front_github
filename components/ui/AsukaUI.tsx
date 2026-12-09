@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useCart } from "@/components/CartProvider";
-import { AsukaSpadeIcon } from "@/components/Icons";
+import { ArrowUpRightIcon, AsukaSpadeIcon } from "@/components/Icons";
 import { PRODUCTS } from "@/data/boutique";
 
 export function SpadeIcon({ className = "h-[23px] w-[23px]" }: { className?: string }) {
@@ -43,19 +43,7 @@ export function EnSavoirPlusButton({
         <br />
         plus
       </span>
-      <svg
-        viewBox="0 0 24 24"
-        className="h-[20px] w-[20px] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none sm:h-[36px] sm:w-[36px]"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.65"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M6 18 18 6" />
-        <path d="M8 6h10v10" />
-      </svg>
+      <ArrowUpRightIcon className="h-[20px] w-[20px] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none sm:h-[36px] sm:w-[36px]" />
     </>
   );
 
@@ -88,19 +76,7 @@ export function TextArrowLink({
   const content = (
     <>
       <span>{children}</span>
-      <svg
-        viewBox="0 0 24 24"
-        className="h-[18px] w-[18px] shrink-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M6 18 18 6" />
-        <path d="M8 6h10v10" />
-      </svg>
+      <ArrowUpRightIcon size={18} className="shrink-0" />
     </>
   );
 

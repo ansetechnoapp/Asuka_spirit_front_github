@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import {
   ArrowUpRightIcon,
+  HeartIcon,
   PersonIcon,
   ShieldCheckIcon,
 } from "@/components/Icons";
@@ -52,31 +53,13 @@ const TEAM_CARDS = [
   },
 ];
 
-function HeartSvg({ size = 20 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-    </svg>
-  );
-}
-
 export default function NousPage() {
   // Dégradés et icônes exacts Figma (72:18005..72:18025 : Pêche/heart, Ciel/shield-check, Rosée/person, Menthe/arrow-repeat)
   const values = [
     {
       title: "Accessible",
       desc: "Des prix justes et des solutions de paiement qui s’adaptent à chacun.",
-      icon: <HeartSvg size={18} />,
+      icon: <HeartIcon size={18} />,
       bgImage: FIGMA_GRADIENTS.peche,
     },
     {

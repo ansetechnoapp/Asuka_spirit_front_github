@@ -12,7 +12,6 @@ import { EC_NEWS_PHOTOS } from "@/data/figma-assets";
 import {
   ArrowRightIcon,
   CalendarEventIcon,
-  CartIcon,
   CloseIcon,
   GeoPinIcon,
   HeadsetIcon,
@@ -23,6 +22,7 @@ import {
 } from "@/components/Icons";
 import {
   BoxSeamIcon,
+  Cart3Icon,
   ChatDotsIcon,
   LaptopIcon,
   LayersIcon,
@@ -430,7 +430,7 @@ export function EcAccueilClient() {
                 {
                   label: "Mon panier",
                   href: "/espace-client/panier",
-                  icon: <CartIcon size={18} />,
+                  icon: <Cart3Icon size={18} />,
                 },
                 {
                   label: "Localiser",

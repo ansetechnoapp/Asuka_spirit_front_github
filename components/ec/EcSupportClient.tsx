@@ -4,7 +4,6 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRightIcon,
-  ArrowUpRightIcon,
   BagIcon,
   ChevronRightIcon,
   MinusIcon,
@@ -19,6 +18,7 @@ import {
   WhatsAppIcon,
 } from "@/components/Icons";
 import {
+  BoxArrowUpRightIcon,
   ChatTextIcon,
   EnvelopeIcon,
   ExclamationCircleIcon,
@@ -516,7 +516,7 @@ export function EcSupportClient() {
                 Assuré par docteurasuka.com
               </span>
             </div>
-            <ArrowUpRightIcon size={16} className="shrink-0 text-encre" />
+            <BoxArrowUpRightIcon size={16} className="shrink-0 text-encre" />
           </a>
         </aside>
       </div>

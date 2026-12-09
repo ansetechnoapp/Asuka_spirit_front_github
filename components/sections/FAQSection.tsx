@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MinusIcon, PlusIcon } from "@/components/Icons";
 
 const faq = [
   {
@@ -69,25 +70,9 @@ export function FAQSection() {
                   <span>{item.question}</span>
                   <span aria-hidden="true" className="shrink-0">
                     {isOpen ? (
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-[16px] w-[16px] xl:h-[22px] xl:w-[22px]"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                      >
-                        <path d="M4 10h12" strokeLinecap="round" />
-                      </svg>
+                      <MinusIcon className="h-[16px] w-[16px] xl:h-[22px] xl:w-[22px]" />
                     ) : (
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-[16px] w-[16px] xl:h-[22px] xl:w-[22px]"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                      >
-                        <path d="M10 4v12M4 10h12" strokeLinecap="round" />
-                      </svg>
+                      <PlusIcon className="h-[16px] w-[16px] xl:h-[22px] xl:w-[22px]" />
                     )}
                   </span>
                 </button>
