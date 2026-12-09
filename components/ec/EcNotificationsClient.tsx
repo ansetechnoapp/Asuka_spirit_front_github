@@ -7,11 +7,12 @@ import {
   type ClientNotification,
   type NotificationCategory,
 } from "@/data/espace-client";
-import { CheckCircleIcon, CheckIcon, TruckIcon } from "@/components/Icons";
+import { CheckIcon, TruckIcon } from "@/components/Icons";
 import {
   BatteryIcon,
   BellIcon,
   ChatDotsIcon,
+  CheckCircleOutlineIcon,
   GiftIcon,
   ShieldLockIcon,
 } from "@/components/ec/EcIcons";
@@ -88,7 +89,7 @@ function NotifIcon({ notif }: { notif: ClientNotification }) {
       {notif.icon === "shield-lock" && <ShieldLockIcon size={20} />}
       {notif.icon === "chat" && <ChatDotsIcon size={20} />}
       {notif.icon === "battery" && <BatteryIcon size={20} />}
-      {notif.icon === "check-circle" && <CheckCircleIcon size={20} />}
+      {notif.icon === "check-circle" && <CheckCircleOutlineIcon size={20} />}
       {notif.icon === "gift" && <GiftIcon size={20} />}
     </span>
   );

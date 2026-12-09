@@ -446,11 +446,11 @@ export function Header({ sticky = true }: HeaderProps) {
                   }}
                   aria-label={`Panier, ${lineCount} articles`}
                   aria-expanded={cartOpen}
-                  className="relative flex h-[31px] w-[30px] items-end justify-start text-encre transition-opacity duration-200 ease-out hover:opacity-75"
+                  className="relative flex h-[31px] w-[30px] items-center justify-start pl-[6px] text-encre transition-opacity duration-200 ease-out hover:opacity-75"
                 >
-                  <CartIcon size={20} />
+                  <CartIcon size={18} />
                   {lineCount > 0 && (
-                    <span className="absolute right-0 top-0 flex h-[16px] min-w-[20px] items-center justify-center rounded-full bg-[#F73030] px-1 text-[10px] font-semibold leading-[12.19px] text-blanc">
+                    <span className="absolute right-0 top-0 flex h-[16px] min-w-[20px] items-center justify-center rounded-full bg-[#F73030] px-[3px] text-[10px] font-semibold leading-[12px] text-blanc">
                       {badgeText}
                     </span>
                   )}
@@ -631,10 +631,10 @@ export function Header({ sticky = true }: HeaderProps) {
             aria-label={`Panier, ${lineCount} articles`}
             className="relative flex h-[40px] w-[40px] items-center justify-center text-encre"
           >
-            <span className="relative flex h-[31px] w-[30px] items-end justify-start">
+            <span className="relative flex h-[31px] w-[30px] items-center justify-start pl-[6px]">
               <CartIcon size={18} />
               {lineCount > 0 && (
-                <span className="absolute right-0 top-0 flex h-[16px] min-w-[20px] items-center justify-center rounded-full bg-[#F73030] px-1 text-[10px] font-semibold leading-[12.19px] text-blanc">
+                <span className="absolute right-0 top-0 flex h-[16px] min-w-[20px] items-center justify-center rounded-full bg-[#F73030] px-[3px] text-[10px] font-semibold leading-[12px] text-blanc">
                   {badgeText}
                 </span>
               )}

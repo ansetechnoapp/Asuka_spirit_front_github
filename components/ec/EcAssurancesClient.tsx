@@ -5,11 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRightIcon,
-  CheckCircleIcon,
   CheckIcon,
   ShieldCheckIcon,
 } from "@/components/Icons";
-import { ExclamationTriangleIcon } from "@/components/ec/EcIcons";
+import {
+  CheckCircleOutlineIcon,
+  ExclamationTriangleIcon,
+} from "@/components/ec/EcIcons";
 
 const PROTECTIONS = [
   {
@@ -122,7 +124,7 @@ export function EcAssurancesClient() {
             label: "Garanties actives",
             value: "03",
             note: "Une expire bientôt",
-            icon: <CheckCircleIcon size={18} />,
+            icon: <CheckCircleOutlineIcon size={18} />,
           },
           {
             label: "Sinistres en cours",
