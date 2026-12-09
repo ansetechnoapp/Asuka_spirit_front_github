@@ -15,7 +15,6 @@ import {
   AsukaLockup,
   AsukaSpadeIcon,
   BurgerIcon,
-  CartIcon,
   CloseIcon,
   CreditCardIcon,
   GeoPinIcon,
@@ -28,11 +27,12 @@ import {
 import {
   BellIcon,
   BoxSeamIcon,
+  Cart3Icon,
   ChatDotsIcon,
+  GearIcon,
   LaptopIcon,
   LayersIcon,
   LogoutIcon,
-  PrivacyEyeIcon,
   ShieldLockIcon,
 } from "@/components/ec/EcIcons";
 
@@ -43,7 +43,7 @@ function NavIcon({ icon, size = 18 }: { icon: EcNavIconKey; size?: number }) {
     case "bell":
       return <BellIcon size={size} />;
     case "cart":
-      return <CartIcon size={size} />;
+      return <Cart3Icon size={size} />;
     case "orders":
       return <BoxSeamIcon size={size} />;
     case "card":
@@ -65,7 +65,7 @@ function NavIcon({ icon, size = 18 }: { icon: EcNavIconKey; size?: number }) {
     case "lock":
       return <ShieldLockIcon size={size} />;
     case "privacy":
-      return <PrivacyEyeIcon size={size} />;
+      return <GearIcon size={size} />;
   }
 }
 
@@ -405,7 +405,7 @@ export function EspaceClientShell({ children }: { children: React.ReactNode }) {
             aria-label={`Panier (${lineCount})`}
             className="relative flex h-[44px] w-[44px] items-center justify-center rounded-full border border-ligne bg-blanc text-encre transition-colors hover:border-encre"
           >
-            <CartIcon size={18} />
+            <Cart3Icon size={18} />
             {lineCount > 0 && (
               <span className="absolute right-[10px] top-[9px] h-[9px] w-[9px] rounded-full border-2 border-blanc bg-[#F73030]" />
             )}
