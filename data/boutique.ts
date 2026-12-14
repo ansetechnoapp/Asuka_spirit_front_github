@@ -423,27 +423,8 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Montres", href: "/boutique" },
   { label: "Moniteurs", href: "/boutique" },
   { label: "Accessoires", href: "/boutique" },
-  {
-    label: "Services",
-    href: "/services",
-    hasChevron: false,
-    subItems: [
-      { label: "Tous nos services", href: "/services" },
-      { label: "Dr. Asuka", href: "/services#docteur-asuka" },
-      { label: "AS Pay", href: "/as-pay" },
-      { label: "AS Assur", href: "/services#assuk-assur" },
-    ],
-  },
-  {
-    label: "Programmes",
-    href: "/programmes",
-    hasChevron: false,
-    subItems: [
-      { label: "Africa Connected", href: "/programmes" },
-      { label: "AS for business", href: "/programmes" },
-      { label: "AS tech for kids", href: "/programmes" },
-    ],
-  },
+  { label: "Services", href: "/services" },
+  { label: "Programmes", href: "/programmes" },
   { label: "Nous", href: "/nous" },
   { label: "Actualités", href: "/actualites" },
 ];

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ToggleSwitch } from "@/components/ToggleSwitch";
 import {
   ArrowRightIcon,
@@ -22,6 +22,20 @@ interface DeliveryAddress {
   icon: "home" | "work";
   isDefault: boolean;
 }
+
+const CURRENCY_OPTIONS = [
+  { code: "XOF", label: "Franc CFA" },
+  { code: "XAF", label: "Franc CFA (CEMAC)" },
+  { code: "EUR", label: "Euro" },
+  { code: "USD", label: "Dollar américain" },
+  { code: "GBP", label: "Livre sterling" },
+  { code: "CAD", label: "Dollar canadien" },
+  { code: "CHF", label: "Franc suisse" },
+  { code: "NGN", label: "Naira nigérian" },
+  { code: "GHS", label: "Cedi ghanéen" },
+] as const;
+
+type CurrencyCode = (typeof CURRENCY_OPTIONS)[number]["code"];
 
 const INITIAL_ADDRESSES: DeliveryAddress[] = [
   {
@@ -49,9 +63,35 @@ export function EcProfilClient() {
   const [city, setCity] = useState("Cotonou, Bénin");
 
   const [language, setLanguage] = useState<"Français" | "English">("Français");
-  const [currency, setCurrency] = useState<"XOF" | "EUR">("XOF");
+  const [currency, setCurrency] = useState<CurrencyCode>("XOF");
+  const [currencyOpen, setCurrencyOpen] = useState(false);
+  const currencyRef = useRef<HTMLDivElement | null>(null);
   const [newsletter, setNewsletter] = useState(true);
   const [usageTips, setUsageTips] = useState(false);
+
+  useEffect(() => {
+    if (!currencyOpen) return;
+    function handleOutside(e: MouseEvent) {
+      if (
+        currencyRef.current &&
+        !currencyRef.current.contains(e.target as Node)
+      ) {
+        setCurrencyOpen(false);
+      }
+    }
+    function handleEsc(e: KeyboardEvent) {
+      if (e.key === "Escape") setCurrencyOpen(false);
+    }
+    document.addEventListener("mousedown", handleOutside);
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, [currencyOpen]);
+
+  const currentCurrencyLabel =
+    CURRENCY_OPTIONS.find((opt) => opt.code === currency)?.label ?? currency;
 
   const [addresses, setAddresses] =
     useState<DeliveryAddress[]>(INITIAL_ADDRESSES);
@@ -311,19 +351,61 @@ export function EcProfilClient() {
                     Devise
                   </span>
                   <span className="text-[12px] font-normal leading-[16.8px] text-encre-70">
-                    {currency === "XOF" ? "Franc CFA" : "Euro"}
+                    {currentCurrencyLabel}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setCurrency((prev) => (prev === "XOF" ? "EUR" : "XOF"))
-                  }
-                  className="inline-flex h-[44px] items-center gap-[8px] rounded-[10px] border border-encre bg-blanc px-[20px] text-[14px] font-semibold leading-[14px] text-encre transition-colors hover:bg-surface"
-                >
-                  <ChevronDownIcon size={16} />
-                  <span>{currency}</span>
-                </button>
+                <div ref={currencyRef} className="relative shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setCurrencyOpen((prev) => !prev)}
+                    aria-haspopup="listbox"
+                    aria-expanded={currencyOpen}
+                    aria-label="Choisir la devise"
+                    className="inline-flex h-[44px] items-center gap-[8px] rounded-[10px] border border-encre bg-blanc px-[20px] text-[14px] font-semibold leading-[14px] text-encre transition-colors hover:bg-surface"
+                  >
+                    <ChevronDownIcon
+                      size={16}
+                      className={`shrink-0 transition-transform duration-150 ${
+                        currencyOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                    <span>{currency}</span>
+                  </button>
+
+                  {currencyOpen && (
+                    <ul
+                      role="listbox"
+                      aria-label="Options de devise"
+                      className="animate-figma-dissolve shadow-figma-card absolute right-0 top-full z-20 mt-2 max-h-[260px] w-[230px] overflow-y-auto rounded-[12px] border border-ligne bg-blanc p-1.5"
+                    >
+                      {CURRENCY_OPTIONS.map((option) => (
+                        <li key={option.code}>
+                          <button
+                            type="button"
+                            role="option"
+                            aria-selected={currency === option.code}
+                            onClick={() => {
+                              setCurrency(option.code);
+                              setCurrencyOpen(false);
+                            }}
+                            className={`flex w-full items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-left text-[14px] transition-colors ${
+                              currency === option.code
+                                ? "bg-fond font-semibold text-encre"
+                                : "font-normal text-encre-70 hover:bg-fond hover:text-encre"
+                            }`}
+                          >
+                            <span className="font-semibold text-encre">
+                              {option.code}
+                            </span>
+                            <span className="truncate text-[12px] text-encre-70">
+                              {option.label}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
 
               <div className="flex items-center justify-between gap-[14px] py-[12px]">

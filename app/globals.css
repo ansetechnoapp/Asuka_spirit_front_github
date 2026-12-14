@@ -58,10 +58,12 @@ body {
   overflow-x: clip;
 }
 
-/* Focus accessible uniforme selon le design system */
-:focus-visible {
-  outline: 2px solid #222222;
-  outline-offset: 3px;
+@layer base {
+  /* Focus accessible uniforme selon le design system */
+  :focus-visible {
+    outline: 2px solid #222222;
+    outline-offset: 3px;
+  }
 }
 
 /* Masquer la scrollbar horizontale sur la barre de filtres mobile */
