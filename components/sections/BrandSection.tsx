@@ -9,8 +9,8 @@ export function BrandSection() {
       className="relative overflow-hidden bg-[#F8F8F8] xl:h-[940px]"
     >
       <div className="relative mx-auto flex w-full flex-col xl:block xl:h-full">
-        {/* Photo pleine largeur : Mobile 390x215 (66:11088) / Tablette 768x431 (66:10863) / Desktop backdrop */}
-        <div className="relative order-1 aspect-[390/215] w-full overflow-hidden md:aspect-[768/431] xl:pointer-events-none xl:absolute xl:bottom-0 xl:left-1/2 xl:top-[160px] xl:order-none xl:aspect-auto xl:h-auto xl:w-full xl:-translate-x-1/2">
+        {/* Photo pleine largeur : Mobile 390x215 (66:11088) / Tablette 768x431 (66:10863) / Desktop backdrop (Figma 1:84 : débordement bord à bord + 10px sous DR. ASUKA) */}
+        <div className="relative order-1 aspect-[390/215] w-full overflow-hidden md:aspect-[768/431] xl:pointer-events-none xl:absolute xl:-inset-x-[2px] xl:bottom-0 xl:top-[88px] xl:order-none xl:aspect-auto xl:h-auto xl:w-[calc(100%+4px)]">
           <Image
             src="/images/services/repair-service.png"
             alt="Réparation de précision d’un appareil électronique par Dr. Asuka"
