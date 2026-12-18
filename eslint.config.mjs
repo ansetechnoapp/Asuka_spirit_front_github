@@ -6,6 +6,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores([
+    "backend_rest_api/**",
     ".next/**",
     "out/**",
     "build/**",

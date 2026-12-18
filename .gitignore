@@ -69,3 +69,4 @@ scripts/figma-plugin-receiver.mjs
 .freebuff/
 figma.md
 design/
+backend_rest_api/
